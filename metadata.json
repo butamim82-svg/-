@@ -1,0 +1,6 @@
+{
+  "name": "الحظيرة — Alhadeera",
+  "description": "منصة الحظيرة لإدارة المزارع والقطيع والتغذية والإنتاج والمبيعات.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

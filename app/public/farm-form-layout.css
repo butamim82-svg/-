@@ -1,0 +1,261 @@
+/* Shared farm measurements. The approved palettes, illustrations and admin
+   console remain owned by their existing stylesheets. */
+.farm-workspace {
+  --farm-control-height:44px;
+  --farm-control-radius:12px;
+  --farm-field-gap:6px;
+  --farm-column-gap:14px;
+  --farm-banner-height:220px;
+  --farm-button-gradient:linear-gradient(to left,#184e38,#0f3324);
+}
+@media screen {
+  /* Dialog content remains scrollable by touch, wheel and keyboard. Keep a
+     visible drag handle on scrollable tables and navigation strips. */
+  .farm-workspace :is(dialog,.sidebar) { scrollbar-width:none; }
+  .farm-workspace :is(dialog,.sidebar)::-webkit-scrollbar { display:none; }
+  .farm-workspace :is(.herd-table-scroll,.team-table-scroll,.feed-table-scroll,.purchase-receipt-scroll,
+    .herd-table-wrap,.herd-export-report,.pos-table-scroll,.sub-renewal-scroll,.pen-use-menu,.milk-roster-list,
+    .pos-cart-lines,.pos-customer-matches,.intake-review ol,.feed-tabs,.purchases-tabs,.production-tabs,.settings-cards,.standards-index) {
+    scrollbar-width:thin;scrollbar-color:#9cb4a4 transparent;
+  }
+  .farm-workspace .team-table { min-width:920px; }
+  .farm-workspace .team-table :is(th,td) { padding-inline:clamp(8px,1vw,14px); }
+}
+.farm-workspace label.farm-field {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto auto auto;
+  align-content:start;
+  align-items:start;
+  gap:var(--farm-field-gap);
+  min-width:0;
+  line-height:20px;
+}
+.farm-workspace .farm-field-caption { display:block;min-width:0;min-height:20px;font:inherit;line-height:20px;color:inherit; }
+.farm-workspace .farm-field-caption :is(b,.required,small) { display:inline;margin-block:0; }
+.farm-workspace .farm-field-caption small { margin-inline-start:5px;font-size:11px;font-weight:500; }
+.farm-workspace :is(.pen-fields,.records-filters,.settings-form-grid,.settings-contact,.feed-form-fields,.feed-time-grid) {
+  align-items:start;
+  column-gap:var(--farm-column-gap);
+  row-gap:8px;
+}
+/* Share caption, control and help rows between neighbours, including a wrapped
+   heading. The fallback above also fixes stretched controls in older browsers. */
+@supports (grid-template-rows:subgrid) {
+  .farm-workspace :is(.pen-fields,.records-filters,.settings-form-grid,.settings-contact,.feed-form-fields,.feed-time-grid)>label.farm-field {
+    grid-row:span 3;
+    grid-template-rows:subgrid;
+  }
+}
+.farm-workspace :is(.farm-field,.pen-fields,.records-filters,.settings-detail,.feed-dialog,.team-edit-dialog,.team-invite-form)
+ :is(input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=reset]):not([type=range]):not([type=color]):not([type=file]),select) {
+  display:block;
+  box-sizing:border-box;
+  width:100%;min-width:0;
+  height:var(--farm-control-height)!important;
+  min-height:var(--farm-control-height)!important;
+  margin-block:0!important;
+  padding:9px 12px!important;
+  border:1px solid var(--line,#e7e8e2);
+  border-radius:var(--farm-control-radius)!important;
+  background-color:var(--field-surface,#f8faf7);
+  color:#18372b;
+  font:inherit;font-size:13px;line-height:20px;
+  align-self:start;
+}
+.farm-workspace .farm-field>textarea {
+  min-width:0;width:100%;min-height:88px;height:auto;margin:0;
+  resize:vertical;align-self:start;border-radius:var(--farm-control-radius);
+}
+#routine-audit-form .routine-audit-fields :is(input,select) {
+  font-family:inherit;
+  font-size:13px;
+  font-weight:700;
+  line-height:20px;
+}
+.farm-workspace .farm-field>small { margin:0;line-height:1.6; }
+.farm-workspace .farm-field :is(input,select,textarea):focus {
+  outline:2px solid transparent;border-color:var(--field-focus-border)!important;
+  box-shadow:var(--field-focus-ring)!important;
+}
+.farm-workspace .pen-use-field { display:grid;grid-template-rows:auto auto auto;gap:6px;align-content:start; }
+.farm-workspace .pen-field-label { min-height:20px;line-height:20px;margin:0; }
+@supports (grid-template-rows:subgrid) {
+  .farm-workspace .pen-fields>.pen-use-field { grid-row:span 3;grid-template-rows:subgrid; }
+}
+.farm-workspace .pen-use-trigger { height:44px;min-height:44px;padding:5px 12px;gap:9px;border-radius:12px; }
+.farm-workspace .pen-use-trigger-icon { width:30px;height:30px; }
+.farm-workspace .pen-use-trigger-copy { gap:0; }
+.farm-workspace .pen-use-trigger-copy small { font-size:10px;line-height:12px; }
+.farm-workspace .farm-file-picker {
+  position:relative;display:flex;align-items:center;justify-content:center;min-width:0;
+  height:44px;border:1px solid var(--line,#e7e8e2);border-radius:12px;
+  background:var(--field-surface,#f8faf7);color:var(--forest,#1b4332);
+}
+.farm-workspace .farm-file-prompt { font-size:13px;font-weight:700;pointer-events:none; }
+.farm-workspace .farm-file-picker>input[type=file] {
+  position:absolute;inset:0;z-index:1;width:100%;height:100%;min-height:0;
+  margin:0;padding:0;border:0;opacity:0;cursor:pointer;
+}
+.farm-workspace .farm-file-picker:has(input:focus-visible) { border-color:var(--field-focus-border);box-shadow:var(--field-focus-ring); }
+.farm-workspace .farm-file-picker:has(input:disabled) { opacity:.55; }
+.farm-workspace .farm-file-name { min-width:0;font-size:11px;font-weight:500;line-height:1.6;color:var(--muted,#718077);overflow-wrap:anywhere; }
+.farm-workspace :is(.page-banner,#welcome-banner) {
+  display:flex;flex-direction:column;justify-content:space-between;
+  min-height:var(--farm-banner-height);height:auto;gap:12px;padding:18px;
+}
+.farm-workspace :is(.page-banner,#welcome-banner) h1 { font-size:clamp(24px,2.8vw,34px);line-height:1.15; }
+.farm-workspace .overview-priorities { margin-top:18px; }
+.farm-workspace .support-compose { display:grid;grid-column:1/-1;gap:16px;min-width:0; }
+.farm-workspace .support-compose>label.farm-field { grid-template-columns:72px minmax(0,1fr);grid-template-rows:auto;column-gap:12px; }
+.farm-workspace .support-compose .farm-field-caption { display:flex;align-items:center;min-height:44px; }
+.farm-workspace .support-compose textarea { min-height:180px; }
+.farm-workspace .expense-mode-field,.farm-workspace .expense-recurrence-note { grid-column:1/-1; }
+.farm-workspace .expense-recurrence-options { grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px; }
+.farm-workspace .finance-head-actions { display:flex;flex-wrap:wrap;gap:8px; }
+.farm-workspace .finance-head-actions>button { margin:0; }
+.farm-workspace .finance-recurring-list { grid-column:1/-1;display:grid;gap:12px;min-width:0; }
+.farm-workspace .finance-recurring-card { display:grid;gap:10px;padding:16px;border:1px solid #e7e8e2;border-radius:14px;min-width:0; }
+.farm-workspace .finance-recurring-heading { display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;overflow-wrap:anywhere; }
+.farm-workspace .finance-recurring-card>:is(span,small) { font-size:12px;color:#718077; }
+.farm-workspace .finance-recurring-card>button { min-height:44px;justify-self:start;margin:0; }
+/* Settings share the same actions as the rest of the farm workspace. Keep the
+   primary gradient even where older settings rules used a solid green. */
+.farm-workspace .settings-detail .settings-form-footer .save-pen {
+  background:var(--farm-button-gradient)!important;
+  color:#fff;border-color:#184e38;
+  box-shadow:0 4px 10px #14382c26;
+}
+.farm-workspace .settings-detail .settings-form-footer .save-pen:hover {
+  box-shadow:0 5px 14px #14382c40;
+}
+.farm-workspace .settings-detail .settings-form-footer :is(.save-pen,.settings-cancel):not(.standard-icon-action) {
+  width:auto;min-height:44px;border-radius:12px;padding:9px 16px;
+}
+.farm-workspace .settings-export-form>button {
+  display:inline-flex;align-items:center;justify-content:center;
+  box-sizing:border-box;height:44px;min-height:44px;margin:0;padding:9px 16px;
+  border-radius:12px;font-size:13px;line-height:20px;align-self:start;
+}
+.farm-workspace .settings-export-form>.save-pen { background:var(--farm-button-gradient); }
+.farm-workspace .settings-export-form>.small-action {
+  box-shadow:0 3px 8px #19392d17;
+  transition:background .18s,border-color .18s,box-shadow .18s,transform .18s;
+}
+.farm-workspace .settings-export-form>.small-action:not(:disabled):hover {
+  transform:translateY(-2px);box-shadow:0 6px 14px #19392d26;
+}
+.farm-workspace .settings-export-form>button:focus-visible { outline:3px solid #1e5e4430;outline-offset:3px; }
+.farm-workspace .standards-content .settings-farm-form { gap:16px; }
+.farm-workspace .standards-content .settings-form-footer {
+  margin-top:0;padding-top:16px;gap:12px;align-items:center;
+}
+.farm-workspace .standards-content .settings-form-footer>div { gap:8px;flex-wrap:nowrap; }
+.farm-workspace .standards-content .standard-icon-action {
+  box-sizing:border-box;width:44px!important;min-width:44px!important;
+  height:44px!important;min-height:44px!important;padding:12px!important;border-radius:12px!important;
+  border:1px solid #dfe8df;align-self:start;justify-self:start;line-height:1;
+  box-shadow:0 3px 8px #19392d17;
+  transition:background .18s,border-color .18s,box-shadow .18s,transform .18s;
+}
+.farm-workspace .standards-content .standard-icon-action--cancel { background:#fff;color:#718077; }
+.farm-workspace .standards-content .standard-icon-action--reset { background:#f0f5ee;color:#315b45; }
+.farm-workspace .standards-content .standard-icon-action--delete { background:#fff;color:#956d64;border-color:#e9e3df; }
+.farm-workspace .standards-content .standard-icon-action--delete:not(:disabled):hover { background:#fff1ed;color:#a34a37;border-color:#dab5aa; }
+.farm-workspace .standards-content .standard-icon-action:not(:disabled):hover {
+  transform:translateY(-2px);box-shadow:0 6px 14px #19392d26;
+}
+.farm-workspace .standards-content .standard-icon-action--save:not(:disabled):hover { box-shadow:0 5px 14px #14382c40; }
+.farm-workspace .standards-content .standard-icon-action--cancel:not(:disabled):hover { background:#f3f7f2;border-color:#aebfb1; }
+.farm-workspace .standards-content .standard-icon-action--reset:not(:disabled):hover { background:#e3eee2;border-color:#aebfb1; }
+.farm-workspace :is(.standards-content .standard-icon-action,.settings-export-form>button):not(:disabled):active {
+  transform:translateY(0) scale(.98);
+}
+.farm-workspace .standards-content .standard-icon-action:disabled { opacity:.4;cursor:default;transform:none;box-shadow:none; }
+.farm-workspace .cleaning-standard-row {
+  grid-template-columns:24px minmax(0,1fr) minmax(160px,200px) 44px;align-items:start;
+}
+.farm-workspace .routine-standard-row { grid-template-columns:24px minmax(0,1fr) minmax(160px,200px); }
+.farm-workspace #routine-inspection-form .routine-standard-row { grid-template-columns:24px minmax(0,1fr); }
+/* Align row actions to the first input, not to its label or the total height
+   of a recurrence group that may reveal a second (custom days) field. */
+.farm-workspace .cleaning-standard-row>:is(.standard-icon-action,.cleaning-standard-number,.date-pill) { margin-block-start:26px; }
+.farm-workspace .cleaning-standard-number { display:grid;place-items:center;min-height:44px; }
+.farm-workspace .cleaning-standard-row>.date-pill { align-self:start;justify-self:center;line-height:24px;padding-block:10px;margin-block-end:0; }
+.farm-workspace .standard-recurrence { gap:12px; }
+.farm-workspace .routine-items { container-type:inline-size; }
+.farm-workspace .routine-item-row {
+  grid-template-columns:minmax(0,1fr) minmax(125px,17%) minmax(110px,14%) minmax(260px,29%) 44px;align-items:start;
+}
+.farm-workspace .routine-item-dates { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px; }
+.farm-workspace .routine-item-row>.standard-icon-action { margin-block-start:26px; }
+.farm-workspace :is(.cleaning-standards-rows,.routine-standards-form) { container-type:inline-size; }
+.farm-workspace .cleaning-standard-row.scheduled-standard-row {
+  grid-template-columns:24px minmax(0,1fr) minmax(130px,18%) minmax(260px,31%) 44px;
+}
+.farm-workspace .routine-standard-row.scheduled-standard-row {
+  grid-template-columns:24px minmax(0,1fr) minmax(130px,18%) minmax(260px,31%);
+}
+@container (max-width:760px) {
+  .farm-workspace .routine-item-row { grid-template-columns:repeat(2,minmax(0,1fr)) 44px; }
+  .farm-workspace .routine-item-row>label:first-child { grid-column:1/-1; }
+  .farm-workspace .routine-item-dates { grid-column:1/3;grid-row:3; }
+  .farm-workspace .routine-item-row>.standard-icon-action { grid-column:3;grid-row:3; }
+}
+@container (max-width:345px) {
+  .farm-workspace .routine-item-row { grid-template-columns:minmax(0,1fr) 44px; }
+  .farm-workspace .routine-item-row>:is(label,.standard-recurrence) { grid-column:1/-1; }
+  .farm-workspace .routine-item-dates { grid-column:1;grid-row:auto;grid-template-columns:minmax(0,1fr); }
+  .farm-workspace .routine-item-row>.standard-icon-action { grid-column:2;grid-row:auto;align-self:end;margin-block-start:0; }
+}
+@container (max-width:680px) {
+  .farm-workspace .cleaning-standard-row.scheduled-standard-row { grid-template-columns:22px minmax(0,1fr) 44px; }
+  .farm-workspace .routine-standard-row.scheduled-standard-row { grid-template-columns:22px minmax(0,1fr); }
+  .farm-workspace .scheduled-standard-row>.cleaning-standard-number { grid-column:1;grid-row:1; }
+  .farm-workspace .scheduled-standard-row>label { grid-column:2/-1;grid-row:1; }
+  .farm-workspace .scheduled-standard-row>.standard-recurrence { grid-column:2/-1;grid-row:2; }
+  .farm-workspace .scheduled-standard-row>.routine-item-dates { grid-column:2;grid-row:3; }
+  .farm-workspace .scheduled-standard-row>:is(.standard-icon-action,.date-pill) { grid-column:3;grid-row:3; }
+}
+@container (max-width:425px) {
+  .farm-workspace .scheduled-standard-row>.routine-item-dates { grid-template-columns:minmax(0,1fr); }
+  .farm-workspace .scheduled-standard-row>:is(.standard-icon-action,.date-pill) { align-self:end;margin-block-start:0; }
+}
+.farm-workspace .care-standard-list { display:grid;gap:12px; }
+.farm-workspace .care-standard-row {
+  grid-template-columns:repeat(3,minmax(0,1fr)) 44px;
+  padding:12px;border:1px solid #e7e8e2;border-radius:14px;background:#fff;
+}
+.farm-workspace .care-standard-row>.standard-icon-action { grid-column:4;align-self:end; }
+@supports (grid-template-rows:subgrid) {
+  .farm-workspace .care-standard-row { grid-template-rows:auto 44px auto; }
+  .farm-workspace .care-standard-row>.standard-icon-action { grid-row:2;align-self:start; }
+}
+.farm-workspace #care-standards-form>.surface-head { margin:0;padding:0;border:0; }
+.farm-workspace #care-standards-source { align-self:center;margin:0; }
+.farm-workspace .manure-standards-grid { margin-block:0; }
+.farm-workspace .standards-content .settings-form-grid:has(>label:only-child) { grid-template-columns:minmax(0,320px); }
+@media(prefers-reduced-motion:reduce) {
+  .farm-workspace :is(.standards-content .standard-icon-action,.settings-export-form>button) { transition:none; }
+  .farm-workspace :is(.standards-content .standard-icon-action,.settings-export-form>button):is(:hover,:active) { transform:none; }
+}
+@media(max-width:650px) {
+  .farm-workspace .cleaning-standard-row { grid-template-columns:22px minmax(0,1fr) 44px;gap:10px;padding:12px; }
+  .farm-workspace .routine-standard-row { grid-template-columns:22px minmax(0,1fr); }
+  .farm-workspace .standards-content .care-standard-row { grid-template-columns:minmax(0,1fr) 44px; }
+  .farm-workspace .care-standard-row>label { grid-column:1; }
+  .farm-workspace .care-standard-row>.standard-icon-action { grid-column:2; }
+  .farm-workspace .standards-content .settings-form-footer { align-items:flex-start;flex-direction:column; }
+  .farm-workspace .standards-content .settings-form-footer>div { align-self:flex-end; }
+}
+@media(max-width:900px) { .farm-workspace { --farm-banner-height:240px; } }
+@media(max-width:600px) {
+  .farm-workspace { --farm-banner-height:260px; }
+  .farm-workspace :is(.pen-fields,.feed-form-fields,.feed-time-grid) { grid-template-columns:minmax(0,1fr); }
+  .farm-workspace :is(.page-banner,#welcome-banner) { padding:14px; }
+  .farm-workspace :is(.page-banner,#welcome-banner) h1 { font-size:24px;line-height:1.25; }
+  .farm-workspace :is(.page-banner,#welcome-banner) p { font-size:12px;line-height:1.6; }
+  .farm-workspace :is(.farm-field,.feed-component-row) :is(input,select,textarea) { font-size:16px!important; }
+  .farm-workspace .pen-use-trigger { min-height:44px; }
+  .farm-workspace .expense-recurrence-options { grid-template-columns:minmax(0,1fr); }
+}

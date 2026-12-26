@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الحظيرة | بداية التجربة المحلية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <style nonce="__CSP_NONCE__"></style>
+  <script src="/app.js" nonce="__CSP_NONCE__" type="module"></script>
+</head>
+<body class="guest-mode">
+  <header class="topbar">
+    <a href="/" class="topbar-brand-link" aria-label="الحظيرة — الرئيسية"><img class="topbar-logo" src="/logo.png?v=copper" alt="الحظيرة"></a>
+    <div class="topbar-actions">
+      <button id="logout" class="outline topbar-logout" type="button" hidden>تسجيل الخروج</button>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow">الخطوة الأولى</div>
+      <h1>ابدأ بمزرعتك.</h1>
+      <p>أنشئ حسابك، ثم سجل المزرعة وموقعها الأول. هذه شاشة تطوير محلية لتجربة المسار الأول.</p>
+      <div class="steps"><span>١ · الحساب</span><span>٢ · التحقق</span><span>٣ · المزرعة</span></div>
+    </section>
+    <section class="panel" aria-live="polite">
+      <div id="message" class="message" hidden></div>
+      <div id="guest-view">
+        <template id="google-auth-template"><div class="social-row"><button class="social-button" type="button">المتابعة عبر Google <svg class="social-icon" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.7-.3-4.1H24v7.7h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-14.9Z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.8v5.2C9.1 37.8 16 44 24 44Z"/><path fill="#FBBC05" d="M12.6 27.5a12 12 0 0 1 0-7V15H5.8a20.1 20.1 0 0 0 0 17.5l6.8-5Z"/><path fill="#EA4335" d="M24 11.1c3-.1 5.8 1.1 8 3.1l5.8-5.8A19.7 19.7 0 0 0 24 4C16 4 9.1 10.2 5.8 18.2l6.8 5.3c1.6-8.8 6.1-12.4 11.4-12.4Z"/></svg></button><div class="auth-divider"><span>أو عبر حسابك المباشر</span></div></div></template>
+        <div class="tabs"><button id="register-tab" class="tab active" type="button">إنشاء حساب جديد</button><button id="login-tab" class="tab" type="button">تسجيل الدخول</button></div>
+        <a class="preview-link" href="/onboarding-preview.html">معاينة تصميم الخطوتين ٢ و٣ دون إنشاء حساب</a>
+        <form id="register-form" class="form">
+          <div class="auth-steps"><span class="current"><b>01</b> الحساب</span><span><b>02</b> التحقق</span><span><b>03</b> المزرعة</span></div>
+          <div class="auth-heading"><h2>إنشاء حساب مزرعة جديد</h2><p id="register-hint">انضم إلى منصة الحظيرة بخطوات بسيطة</p></div>
+          <div class="google-auth" hidden></div>
+          <div class="method-tabs" role="group" aria-label="طريقة إنشاء الحساب"><span>طريقة التسجيل:</span><button id="register-email" class="method active" type="button">البريد الإلكتروني</button><button id="register-phone" class="method" type="button">رقم الهاتف</button></div>
+          <label><span class="field-label">الاسم الكامل</span><input name="displayName" autocomplete="name" required minlength="2" maxlength="120" placeholder="مثال: سالم المنصوري"></label>
+          <label id="register-identifier-label"><span class="field-label">البريد الإلكتروني</span><input id="register-identifier" name="email" type="email" autocomplete="email" required placeholder="name@farm.com" dir="ltr"></label>
+          <label id="register-password-label"><span class="field-label">تعيين كلمة المرور</span><div class="password-field"><input id="new-password" name="password" type="password" autocomplete="new-password" required placeholder="8 أحرف على الأقل"><button class="password-toggle" type="button" data-password-target="new-password" aria-label="إظهار كلمة المرور">◉</button></div></label>
+          <ul id="password-rules" class="rules"><li data-rule="length">٨ أحرف على الأقل</li><li data-rule="letter">حرف واحد على الأقل</li><li data-rule="number">رقم واحد على الأقل</li><li data-rule="symbol">رمز واحد على الأقل</li></ul>
+          <div class="policy-consent">
+            <label class="policy-consent-check">
+              <input id="register-policies-accepted" name="policiesAccepted" type="checkbox" required>
+              <span>بالتسجيل في المنصة، أوافق على <button type="button" class="policy-link" data-policy="terms">الشروط والأحكام</button> و<button type="button" class="policy-link" data-policy="privacy">السياسات</button>.</span>
+            </label>
+          </div>
+          <button class="primary" type="submit">متابعة للتحقق <span>←</span></button>
+        </form>
+        <form id="login-form" class="form" hidden>
+          <div class="auth-heading"><h2>مرحبًا بعودتك!</h2><p id="login-hint">سجّل دخولك لمتابعة مزرعتك ومهامك</p></div>
+          <div class="google-auth" hidden></div>
+          <label><span class="field-label">البريد الإلكتروني أو رقم الهاتف</span><input name="identifier" autocomplete="username" required placeholder="name@farm.com أو ‎+9715…" dir="ltr"></label>
+          <label><span class="field-label">كلمة المرور</span><div class="password-field"><input id="login-password" name="password" type="password" autocomplete="current-password" required><button class="password-toggle" type="button" data-password-target="login-password" aria-label="إظهار كلمة المرور">◉</button></div></label>
+          <button id="forgot-password" class="text-button" type="button">نسيت كلمة المرور؟</button>
+          <button class="primary" type="submit">دخول المنصة <span>←</span></button>
+        </form>
+        <form id="verify-form" class="form" hidden>
+          <div class="auth-steps"><span><b>01</b> الحساب</span><span class="current"><b>02</b> التحقق</span><span><b>03</b> المزرعة</span></div>
+          <div class="verify-icon" aria-hidden="true"><svg class="verify-email-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg><svg class="verify-phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18.5h4"/></svg></div>
+          <div class="auth-heading"><h2 id="verify-heading">التحقق من الحساب</h2><p id="verify-hint">أدخل رمز التأكيد المكوّن من ٦ أرقام.</p><span id="verify-target" class="verify-target" dir="ltr"></span></div>
+          <div class="otp-heading"><span>رمز التأكيد <span class="required-star" aria-hidden="true">*</span></span><span class="otp-expiry">الوقت المتبقي <time id="verification-countdown" dir="ltr">05:00</time></span></div>
+          <div id="verification-digits" class="otp-digits" dir="ltr" role="group" aria-label="رمز التأكيد المكوّن من ستة أرقام"><input class="otp-digit" aria-label="الرقم الأول" inputmode="numeric" autocomplete="one-time-code" maxlength="1" pattern="[0-9]" required><input class="otp-digit" aria-label="الرقم الثاني" inputmode="numeric" maxlength="1" pattern="[0-9]" required><input class="otp-digit" aria-label="الرقم الثالث" inputmode="numeric" maxlength="1" pattern="[0-9]" required><input class="otp-digit" aria-label="الرقم الرابع" inputmode="numeric" maxlength="1" pattern="[0-9]" required><input class="otp-digit" aria-label="الرقم الخامس" inputmode="numeric" maxlength="1" pattern="[0-9]" required><input class="otp-digit" aria-label="الرقم السادس" inputmode="numeric" maxlength="1" pattern="[0-9]" required></div>
+          <input id="verification-token" name="token" type="hidden"><input id="verification-user-id" name="userId" type="hidden">
+          <p class="demo-code-note">في هذه النسخة المحلية لا تُرسل رسالة. رمز التجربة: <strong id="demo-verification-code" dir="ltr"></strong></p>
+          <button id="renew-verification" class="text-button" type="button" hidden>إصدار رمز جديد</button>
+          <button class="primary" type="submit">تأكيد الحساب ومتابعة إعداد المزرعة <span>←</span></button>
+        </form>
+        <form id="reset-request-form" class="form" hidden>
+          <div class="auth-heading"><h2>استعادة كلمة المرور</h2><p>أدخل البريد الإلكتروني أو رقم الهاتف المسجل</p></div>
+          <label><span class="field-label">البريد الإلكتروني أو رقم الهاتف</span><input name="identifier" autocomplete="username" required placeholder="name@farm.com أو ‎+9715…" dir="ltr"></label>
+          <button class="primary" type="submit">طلب رمز الاستعادة <span>←</span></button>
+          <button class="text-button back-to-login" type="button">العودة إلى تسجيل الدخول</button>
+        </form>
+        <form id="reset-confirm-form" class="form" hidden>
+          <div class="auth-heading"><h2>تعيين كلمة مرور جديدة</h2><p>رمز التجربة المحلية صالح لمدة ١٥ دقيقة ويُستخدم مرة واحدة.</p></div>
+          <label><span class="field-label">رمز الاستعادة</span><input id="reset-token" name="token" required dir="ltr" readonly></label>
+          <label><span class="field-label">كلمة المرور الجديدة</span><div class="password-field"><input id="reset-password" name="password" type="password" autocomplete="new-password" required><button class="password-toggle" type="button" data-password-target="reset-password" aria-label="إظهار كلمة المرور">◉</button></div></label>
+          <button class="primary" type="submit">حفظ كلمة المرور <span>←</span></button>
+          <button class="text-button back-to-login" type="button">العودة إلى تسجيل الدخول</button>
+        </form>
+      </div>
+      <div id="member-view" hidden>
+        <div class="member-head"><div><div class="eyebrow">حسابك</div><h2 id="user-name"></h2></div></div>
+        <p id="verification-status" class="verification-status"></p>
+        <div id="farms-list"></div>
+        <section id="location-dialog" class="map-panel" aria-labelledby="map-title" hidden>
+          <div class="map-head"><div><h2 id="map-title" tabindex="-1">حدّد موقع المزرعة</h2><p class="hint">حرّك الخريطة حتى يصبح الدبوس على الموقع، ثم اعتمده.</p></div></div>
+          <div id="map-search" class="map-link-row" hidden><label for="map-search-query"><span class="field-label">ابحث باسم المكان أو عنوانه</span></label><div><input id="map-search-query" type="search" maxlength="120" autocomplete="off" placeholder="مثال: الخوانيج"><button id="map-search-submit" class="outline" type="button">بحث</button></div><p id="map-search-status" class="hint" role="status"></p><ul id="map-search-results" hidden></ul></div>
+          <div id="map-canvas" aria-label="خريطة تحديد موقع المزرعة"><div id="map-fallback"></div><div id="map-google" hidden></div><div class="map-pin" aria-hidden="true">●</div><div class="map-controls"><button id="map-zoom-in" type="button" aria-label="تكبير">+</button><button id="map-zoom-out" type="button" aria-label="تصغير">−</button></div><a id="map-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div>
+          <p id="map-error" class="map-error" role="status" hidden></p>
+          <div class="map-link-row"><label for="google-map-url"><span class="field-label">أو استخدم رابط Google Maps</span></label><div><input id="google-map-url" type="text" inputmode="url" dir="ltr" placeholder="https://www.google.com/maps/..."><button id="use-google-link" class="outline" type="button">استخدام الرابط</button></div></div>
+          <div class="map-bottom"><span id="map-coordinates"></span><div class="map-actions"><button id="my-location" class="outline" type="button">موقعي الحالي</button><button id="confirm-location" class="primary" type="button">اعتماد الموقع</button></div></div>
+          <p class="hint map-note" role="status"></p>
+        </section>
+        <form id="farm-form" class="form">
+          <div class="auth-steps"><span><b>01</b> الحساب</span><span><b>02</b> التحقق</span><span class="current"><b>03</b> المزرعة</span></div>
+          <div class="auth-heading"><span class="auth-kicker">الخطوة الأخيرة لبدء الإدارة الذكية</span><h2 id="farm-form-title">أضف مزرعتك</h2><p>أكمل بيانات التواصل والقطيع، ثم حدّد موقع المزرعة على الخريطة.</p></div>
+          <label id="farm-country-label" hidden><span class="field-label">الدولة</span><select name="countryCode" id="farm-country"><option value="AE">الإمارات العربية المتحدة</option></select></label><div class="form-grid"><label><span class="field-label">اسم المزرعة</span><input name="name" required minlength="2" maxlength="160" placeholder="مثال: مزرعة الحظيرة"></label><label><span class="field-label">المدينة</span><input name="city" required minlength="2" maxlength="120" placeholder="مثال: أبوظبي"></label></div>
+          <div class="form-grid"><label id="secondary-contact-label"><span class="field-label">رقم الهاتف للتواصل</span><input id="secondary-contact" name="contactPhone" type="tel" autocomplete="tel" dir="ltr" required placeholder="+971501234567"></label><label><span class="field-label">عدد الرؤوس الحالي أو المتوقع</span><input name="estimatedHeadCount" type="number" min="0" step="1" required placeholder="مثال: 80"></label></div>
+          <p class="hint">وسيلة التواصل الإضافية لا تُستخدم للدخول أو استعادة كلمة المرور قبل التحقق منها.</p>
+          <fieldset class="species-field"><legend>الأصناف في مزرعتك <span class="required-star" aria-hidden="true">*</span> <small>يمكن اختيار أكثر من صنف</small></legend><span id="species-count" class="species-count" aria-live="polite">لم تحدد أصنافًا</span><div class="species-options"><label><input type="checkbox" name="species" value="goat"><span class="species-icon" aria-hidden="true">🐐</span><span>الماعز</span><span class="species-check" aria-hidden="true">✓</span></label><label><input type="checkbox" name="species" value="sheep"><span class="species-icon" aria-hidden="true">🐑</span><span>الضأن</span><span class="species-check" aria-hidden="true">✓</span></label><label><input type="checkbox" name="species" value="cattle"><span class="species-icon" aria-hidden="true">🐄</span><span>البقر</span><span class="species-check" aria-hidden="true">✓</span></label><label><input type="checkbox" name="species" value="camel"><span class="species-icon" aria-hidden="true">🐪</span><span>الجمال</span><span class="species-check" aria-hidden="true">✓</span></label></div></fieldset>
+          <label><span class="field-label">الباقة التجريبية <small class="plan-upgrade">قابلة للترقية لاحقًا</small></span><select name="planCode" id="plan-select" required></select></label>
+          <p id="site-limit-note" class="hint"></p>
+          <div id="sites-editor" class="sites-editor"></div>
+          <button id="add-site" class="outline" type="button" hidden>+ إضافة موقع آخر</button>
+          <button id="farm-submit" class="primary" type="submit">إنشاء المزرعة <span>←</span></button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <dialog id="auth-policy-dialog" class="policy-modal" aria-labelledby="auth-policy-title">
+    <div class="policy-modal-head">
+      <div>
+        <span class="policy-modal-kicker">منصة الحظيرة · الوثائق والسياسات</span>
+        <h2 id="auth-policy-title">الشروط والسياسات</h2>
+      </div>
+      <button id="auth-policy-close" class="outline policy-modal-close" type="button" aria-label="إغلاق">×</button>
+    </div>
+    <nav id="auth-policy-tabs" class="policy-modal-tabs" aria-label="أقسام السياسات">
+      <button type="button" class="policy-tab is-active" data-policy-tab="terms">الشروط والأحكام</button>
+      <button type="button" class="policy-tab" data-policy-tab="privacy">الخصوصية</button>
+      <button type="button" class="policy-tab" data-policy-tab="retention">حفظ البيانات</button>
+      <button type="button" class="policy-tab" data-policy-tab="transactions">المعاملات والمرتجعات</button>
+    </nav>
+    <div id="auth-policy-body" class="policy-modal-body"></div>
+    <div class="policy-modal-foot">
+      <button id="auth-policy-done" class="primary" type="button">فهمت، إغلاق</button>
+    </div>
+  </dialog>
+  <footer>التجربة المحلية على جهازك فقط · الخدمات التجارية والبريد الفعلي غير مفعلة</footer>
+</body>
+</html>

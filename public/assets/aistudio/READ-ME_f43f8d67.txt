@@ -1,0 +1,39 @@
+ALHADEERA ENCRYPTED BACKUP / نسخة الحظيرة المشفرة
+
+Requires Node.js 24 or newer. No npm installation is needed.
+يتطلب Node.js 24 أو أحدث، دون تثبيت حزم إضافية.
+
+Decrypt / فك التشفير:
+node backup-crypto.mjs decrypt BACKUP.tar.gz.enc RESTORED.tar.gz RECOVERY-PRIVATE-KEY.pem
+
+Encrypt with public key / التشفير بالمفتاح العام:
+node backup-crypto.mjs encrypt SOURCE.tar.gz BACKUP.tar.gz.enc RECIPIENT-PUBLIC-KEY.pem
+
+Use quoted full paths if a filename contains spaces. The destination must not
+already exist. Do not open/extract the restored archive until the command exits
+successfully with "authenticated":true. Temporary plaintext is protected and
+removed automatically on authentication failure; the final destination is
+published atomically only after verification, without replacing existing files.
+
+ضع المسارات بين علامتي اقتباس إذا احتوت مسافات. يجب أن يكون ملف الناتج جديداً.
+لا تفك الأرشيف الناتج قبل نجاح التحقق وظهور authenticated:true.
+
+KEEP THE PRIVATE KEY SEPARATELY from the encrypted archive and keep a second
+private offline copy. Losing it makes recovery impossible. Never put the private
+key, decrypted archive, passwords, or application secrets in GitHub or reports.
+احفظ المفتاح الخاص منفصلاً عن الأرشيف ومع نسخة إضافية آمنة خارج الإنترنت.
+فقدانه يمنع الاستعادة. لا تضع المفتاح أو الأرشيف المفكوك أو أسرار المنصة في GitHub.
+
+The server needs ONLY the public key for encryption. The private key stays with
+the owner. No password or key material is supplied in a shell command: only the
+path to a protected key file. Protect that file with account-only permissions.
+يحتاج الخادم المفتاح العام فقط؛ المفتاح الخاص يبقى لدى المالك داخل ملف محمي.
+
+Format v1: ALHBAK1 + bounded authenticated JSON header, RSA-OAEP-SHA256 key wrap,
+AES-256-GCM ciphertext, and a 16-byte authentication tag. Maximum individual
+plaintext archive size is 64 GiB minus 32 bytes. RSA keys must be 3072 or 4096 bits.
+GCM authentication detects damage and incorrect keys; this envelope is not a
+digital signature. Verify the separately supplied SHA-256 backup fingerprint
+using the trusted transfer report before restoring.
+Restore the application/database only into the intended NEW environment after
+reviewing the separate hosting migration instructions. This tool only decrypts.

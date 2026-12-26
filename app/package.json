@@ -1,0 +1,24 @@
+{
+  "name": "alhadeera-app",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.mjs",
+    "start": "node src/server.mjs",
+    "migrate": "node src/migrate.mjs",
+    "test": "node scripts/run-postgres-tests.mjs",
+    "postgres:local": "node scripts/start-local-postgres.mjs",
+    "release:pilot": "node scripts/build-pilot-release.mjs"
+  },
+  "dependencies": {
+    "jose": "6.2.17",
+    "nodemailer": "10.3.1",
+    "pg": "8.23.1",
+    "qrcode": "1.5.4",
+    "read-excel-file": "9.3.10",
+    "write-excel-file": "4.1.1"
+  }
+}

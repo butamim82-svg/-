@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>معاينة نتائج مسح QR للحظيرة والحيوان | الحظيرة</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="/owner-preview.css">
+  <link rel="stylesheet" href="/feed-preview.css">
+  <link rel="stylesheet" href="/alhadeera-design-system.css">
+  <style nonce="__CSP_NONCE__">
+    .sp-bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 20px;background:#123527;color:#fff;border-bottom:1px solid #245340}
+    .sp-bar-title{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800}
+    .sp-badge{padding:3px 9px;border-radius:99px;background:#e9d8a6;color:#18372b;font-size:11px;font-weight:800}
+    .sp-tabs{display:flex;gap:6px;flex-wrap:wrap}
+    .sp-tab{min-height:36px;padding:6px 14px;border:1px solid rgba(255,255,255,.22);border-radius:10px;background:transparent;color:#e4efe9;font:700 13px Tajawal,'IBM Plex Sans Arabic',sans-serif;cursor:pointer}
+    .sp-tab[aria-selected="true"]{background:#fff;color:#123527;border-color:#fff}
+    .sp-links{display:flex;gap:14px;align-items:center}
+    .sp-link{color:#d8e8df;font-size:12px;font-weight:700;text-decoration:underline}
+    .sp-stage{display:grid;place-items:center;padding:28px 16px 56px;min-height:calc(100vh - 64px)}
+    .sp-card{width:min(100%,640px);background:#fff;border:1px solid #dce5dc;border-radius:22px;padding:24px;box-shadow:0 20px 54px #183b2718}
+    .sp-card .field-actions-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #e7ece6}
+    .sp-card .field-actions-head h2{margin:2px 0 0;font-size:21px;color:#143829}
+    .sp-card .field-actions-head p{margin:4px 0 0;font-size:13px;color:#586d62;font-weight:700}
+    .sp-role-note{margin:16px 0 0;padding:11px 14px;border-radius:12px;background:#f5f8f5;border:1px solid #e1ebe2;color:#3c584a;font-size:12.5px;line-height:1.65}
+    .sp-mode-switch{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+    .sp-mode-btn{min-height:34px;padding:5px 12px;border:1px solid #d5e1d7;border-radius:9px;background:#f7faf7;color:#274a3a;font:700 12.5px Tajawal,'IBM Plex Sans Arabic',sans-serif;cursor:pointer}
+    .sp-mode-btn[aria-pressed="true"]{background:#174734;color:#fff;border-color:#174734}
+    .sp-subpanel{display:grid;gap:12px}
+    .sp-subhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .sp-subhead h3{margin:0;font-size:17px;color:#143829}
+    .sp-task-list{display:grid;gap:10px}
+    .sp-toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:60;padding:10px 18px;border-radius:12px;background:#123527;color:#fff;font-size:13px;font-weight:700;box-shadow:0 12px 30px #00000028}
+  </style>
+</head>
+<body class="farm-workspace">
+  <header class="sp-bar">
+    <div class="sp-bar-title">
+      <span class="sp-badge">معاينة مسح QR</span>
+      <span>نتيجة مسح باركود الحظيرة والحيوان</span>
+    </div>
+    <nav class="sp-tabs" role="tablist" aria-label="نتائج المسح">
+      <button class="sp-tab" type="button" role="tab" data-stage="pen" aria-selected="true">1. مسح باركود الحظيرة</button>
+      <button class="sp-tab" type="button" role="tab" data-stage="animal-staff" aria-selected="false">2. مسح باركود الحيوان (المزرعة)</button>
+      <button class="sp-tab" type="button" role="tab" data-stage="animal-vet" aria-selected="false">3. مسح باركود الحيوان (الطبيب الزائر)</button>
+    </nav>
+    <div class="sp-links">
+      <a class="sp-link" href="/vet-preview">شاشة الطبيب</a>
+      <a class="sp-link" href="/owner-preview.html">لوحة المالك</a>
+    </div>
+  </header>
+
+  <main class="sp-stage">
+    <!-- 1. PEN QR SCAN RESULT -->
+    <section id="stage-pen" class="sp-card">
+      <div class="field-actions-head">
+        <div>
+          <span class="section-kicker">وضع الميدان</span>
+          <h2>ماذا تريد أن تنجز؟</h2>
+          <p>حظيرة الأمهات 1 · P-001</p>
+        </div>
+        <span class="site-chip">باركود حظيرة</span>
+      </div>
+
+      <div id="pen-grid" class="field-action-grid">
+        <button type="button" class="field-action-tile" data-pen-sub="audit">
+          <svg viewBox="0 0 88 72" aria-hidden="true"><rect x="18" y="12" width="48" height="52" rx="7" fill="#E8EFEA" stroke="#2E654C" stroke-width="2"/><rect x="28" y="7" width="28" height="12" rx="5" fill="#2E654C"/><path d="m29 32 5 5 9-11m-14 27 5 5 9-11" fill="none" stroke="#2E654C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M49 32h10M49 53h10" stroke="#A7B9AA" stroke-width="3" stroke-linecap="round"/></svg>
+          <strong>جرد الحظيرة</strong>
+          <span>طابق القطيع الموجود</span>
+        </button>
+        <button type="button" class="field-action-tile" data-pen-sub="feeding">
+          <svg viewBox="0 0 88 72" aria-hidden="true"><path d="M17 39h54l-7 22H24z" fill="#B98757"/><path d="M21 39h46" stroke="#805B3D" stroke-width="3"/><path d="M23 35q5-20 13-10 7-12 15-1 9-9 15 11" fill="#D8BA79"/><path d="M33 24q-2-7 3-10m12 9q3-8 1-13m12 19q6-7 5-12" fill="none" stroke="#86A272" stroke-width="3" stroke-linecap="round"/></svg>
+          <strong>توزيع العلف</strong>
+          <span>اعرض الحصص المستحقة</span>
+        </button>
+        <button type="button" class="field-action-tile" data-pen-sub="cleaning">
+          <svg viewBox="0 0 88 72" aria-hidden="true"><path d="M25 15 53 58" stroke="#805B3D" stroke-width="6" stroke-linecap="round"/><path d="M43 51q11 4 23-5l7 13q-15 10-27 2z" fill="#C69A62"/><path d="M16 47h22l-3 16H19z" fill="#A6C4B2" stroke="#2E654C" stroke-width="2"/><path d="M20 44q0-8 7-8t7 8" fill="none" stroke="#2E654C" stroke-width="3"/><path d="m65 14 2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#D8BA79"/></svg>
+          <strong>التنظيف</strong>
+          <span>اعرض أعمال النظافة</span>
+        </button>
+        <button type="button" class="field-action-tile" data-pen-sub="inspection">
+          <svg viewBox="0 0 88 72" aria-hidden="true"><path d="M43 7c-8 12-16 20-16 29a16 16 0 0 0 32 0c0-9-8-17-16-29Z" fill="#97C9D8" stroke="#39738C" stroke-width="2"/><path d="M35 35a9 9 0 0 0 8 10" fill="none" stroke="#E9F8FC" stroke-width="3" stroke-linecap="round"/><path d="M14 54h60l-6 12H20z" fill="#C8DBD0" stroke="#416652" stroke-width="2"/><path d="M22 58q6-5 11 0t11 0 11 0 11 0" fill="none" stroke="#4C96AC" stroke-width="2" stroke-linecap="round"/></svg>
+          <strong>المياه والتجهيزات</strong>
+          <span>اعرض مهام التفقد</span>
+        </button>
+        <button type="button" class="field-action-tile" data-demo-msg="يفتح نموذج بلاغ ميداني سريع (مثال: تسرّب ماء) مع حفظ تلقائي حتى بدون إنترنت.">
+          <svg viewBox="0 0 88 72" aria-hidden="true"><rect x="22" y="9" width="44" height="54" rx="7" fill="#F3E8D5" stroke="#8B6847" stroke-width="2.5"/><path d="M31 9v54m7-41h18m-18 9h10m-10 9h7" fill="none" stroke="#8B6847" stroke-width="2.5" stroke-linecap="round"/><circle cx="61" cy="53" r="12" fill="#D8BA79" stroke="#2E654C" stroke-width="2"/><path d="M61 47v7m0 4h.01" fill="none" stroke="#2E654C" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <strong>بلاغ</strong>
+          <span>بلّغ عن مشكلة في الحظيرة</span>
+        </button>
+        <button type="button" class="field-action-tile" data-demo-msg="يفتح كاميرا الإدخال الجماعي لمسح أقراط الحيوانات وإضافتها للحظيرة.">
+          <svg viewBox="0 0 88 72" aria-hidden="true"><rect x="12" y="45" width="64" height="5" rx="2" fill="#B98757"/><rect x="17" y="36" width="5" height="26" rx="2" fill="#B98757"/><rect x="66" y="36" width="5" height="26" rx="2" fill="#B98757"/><ellipse cx="43" cy="33" rx="20" ry="14" fill="#F3E8D5"/><circle cx="62" cy="31" r="10" fill="#263B32"/><ellipse cx="70" cy="37" rx="5" ry="4" fill="#263B32"/><circle cx="65" cy="28" r="1.5" fill="#fff"/><rect x="31" y="42" width="4" height="15" rx="2" fill="#263B32"/><rect x="49" y="42" width="4" height="15" rx="2" fill="#263B32"/><path d="M27 28q-5-7-9 0M34 20q-4-8-9-1M43 18q-2-8-8-4M51 20q3-7-4-8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+          <strong>إدخال القطيع</strong>
+          <span>امسح ملصقات الحيوانات</span>
+        </button>
+      </div>
+
+      <div id="pen-subpanel" class="sp-subpanel" hidden>
+        <div class="sp-subhead">
+          <h3 id="pen-sub-title"></h3>
+          <button id="pen-sub-back" type="button" class="pen-qr-button">رجوع</button>
+        </div>
+        <div id="pen-sub-list" class="sp-task-list"></div>
+      </div>
+
+      <p class="sp-role-note">
+        <strong>لمن تظهر؟</strong> للمالك، المدير، والراعي / عامل المزرعة (جرب الضغط على أي بطاقة بالأعلى لمشاهدة المهام المستحقة).<br>
+        <strong>ملاحظة للطبيب الزائر:</strong> لو مسح الطبيب الزائر باركود حظيرة تظهر له رسالة: «مسح الطبيب الزائر مخصص لرموز الحيوانات المخوّلة فقط».
+      </p>
+    </section>
+
+    <!-- 2. ANIMAL QR SCAN RESULT (FARM STAFF / OWNER) -->
+    <section id="stage-animal-staff" class="sp-card" hidden>
+      <div class="field-actions-head">
+        <div>
+          <span class="section-kicker">فريق المزرعة (المالك / المدير / العامل)</span>
+          <h2>إجراءات الحيوان</h2>
+          <p id="staff-animal-meta">SH-014 · الضأن · أنثى · حامل</p>
+        </div>
+        <span class="site-chip">باركود حيوان</span>
+      </div>
+
+      <div class="sp-mode-switch" role="group" aria-label="حالة الحيوان للمعاينة">
+        <button type="button" class="sp-mode-btn" data-animal-state="pregnant-sick" aria-pressed="true">أنثى حامل + إصابة مفتوحة</button>
+        <button type="button" class="sp-mode-btn" data-animal-state="healthy" aria-pressed="false">حيوان سليم عادي</button>
+      </div>
+
+      <div class="field-action-grid">
+        <button type="button" class="field-action-tile" data-demo-msg="يفتح نموذج تسجيل الوزن السريع للحيوان SH-014.">
+          <svg viewBox="0 0 88 72" aria-hidden="true"><path d="M20 36h48l7 19a5 5 0 0 1-5 7H18a5 5 0 0 1-5-7z" fill="#A6C4B2" stroke="#2E654C" stroke-width="2"/><rect x="22" y="11" width="44" height="34" rx="10" fill="#E8EFEA" stroke="#2E654C" stroke-width="2"/><path d="M31 33a13 13 0 0 1 26 0z" fill="#D8BA79"/><path d="m44 33 7-8M26 53h36" fill="none" stroke="#2E654C" stroke-width="3" stroke-linecap="round"/></svg>
+          <strong>تسجيل الوزن</strong>
+        </button>
+        <button type="button" class="field-action-tile" data-demo-msg="يفتح نموذج تسجيل إصابة مرضية مع خيار العزل الطبي ودرجة الحرارة.">
+          <svg viewBox="0 0 88 72" aria-hidden="true"><path d="M19 17v12a14 14 0 0 0 28 0V17m-14 26v4a12 12 0 0 0 24 0v-4" fill="none" stroke="#2E654C" stroke-width="4" stroke-linecap="round"/><rect x="14" y="13" width="10" height="7" rx="3" fill="#A6C4B2" stroke="#2E654C" stroke-width="2"/><rect x="42" y="13" width="10" height="7" rx="3" fill="#A6C4B2" stroke="#2E654C" stroke-width="2"/><circle cx="57" cy="40" r="8" fill="#D8BA79" stroke="#2E654C" stroke-width="2"/><path d="M65 18h12m-6-6v12" stroke="#B98757" stroke-width="3" stroke-linecap="round"/></svg>
+          <strong>تسجيل إصابة مرضية</strong>
+        </button>
+        <button type="button" class="field-action-tile" data-cond="sick" data-demo-msg="يظهر تلقائياً عند وجود إصابة مفتوحة لصرف جرعة علاج وتسجيل فترة السحب.">
+          <svg viewBox="0 0 88 72" aria-hidden="true"><rect x="25" y="8" width="26" height="10" rx="3" fill="#2E654C"/><path d="M27 18h22v7l6 5v25a7 7 0 0 1-7 7H28a7 7 0 0 1-7-7V30l6-5z" fill="#A6C4B2" stroke="#2E654C" stroke-width="2"/><path d="M22 35h32v17H22z" fill="#E8EFEA"/><path d="M32 43.5h12m-6-6v12" fill="none" stroke="#2E654C" stroke-width="2.5" stroke-linecap="round"/><path d="M51 54l14-10a7 7 0 1 1 8 11L59 65a7 7 0 0 1-8-11z" fill="#D8BA79" stroke="#805B3D" stroke-width="2"/><path d="m59 49 8 11" fill="none" stroke="#805B3D" stroke-width="2"/></svg>
+          <strong>صرف علاج</strong>
+        </button>
+        <button type="button" class="field-action-tile" data-demo-msg="يفتح نموذج تطعيم الحيوان ويربطه بأقرب موعد تطعيم مجدول إن وجد.">
+          <svg viewBox="0 0 88 72" aria-hidden="true"><path d="m51 31 18 7v12c0 9-7 15-18 19-11-4-18-10-18-19V38z" fill="#A6C4B2" stroke="#2E654C" stroke-width="2" stroke-linejoin="round"/><path d="m44 50 5 5 9-10" fill="none" stroke="#2E654C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(42 34 29)" stroke="#2E654C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="27" y="16" width="14" height="29" rx="3" fill="#E8EFEA"/><path d="M28 30h12v12H28z" fill="#D8BA79" stroke="none"/><path d="M34 16V7m-6 0h12m-16 9h20m-10 29v13m0-34h6m-6 6h6" fill="none"/></g></svg>
+          <strong>تطعيم</strong>
+        </button>
+        <button type="button" class="field-action-tile" data-demo-msg="ينقل الحيوان إلى حظيرة أخرى أو يغيّر استخدامه (تسمين، إرضاع، عزل...).">
+          <svg viewBox="0 0 88 72" aria-hidden="true"><path d="M20 31 44 13l24 18v30H20z" fill="#A6C4B2" stroke="#2E654C" stroke-width="2" stroke-linejoin="round"/><path d="m16 31 28-21 28 21" fill="none" stroke="#2E654C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 61V38h16v23" fill="#F3E8D5" stroke="#2E654C" stroke-width="2" stroke-linejoin="round"/><path d="M8 46h20m-7-7 7 7-7 7" fill="none" stroke="#B98757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <strong>تغيير الحظيرة أو الاستخدام</strong>
+        </button>
+        <button type="button" class="field-action-tile field-action-tile--danger" data-demo-msg="يوثّق النفوق وسببه وتاريخه ويلغي المهام المستقبلية للحيوان تلقائياً.">
+          <svg viewBox="0 0 88 72" aria-hidden="true"><path d="M23 35a21 21 0 1 1 42 0v7a7 7 0 0 1-7 7h-5l-2 11H37l-2-11h-5a7 7 0 0 1-7-7z" fill="#F1DDD7" stroke="#843E39" stroke-width="2.5" stroke-linejoin="round"/><circle cx="35" cy="35" r="4" fill="#843E39"/><circle cx="53" cy="35" r="4" fill="#843E39"/><path d="m41 44 3-4 3 4m-3 9v6" fill="none" stroke="#843E39" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <strong>تسجيل النفوق</strong>
+        </button>
+        <div class="field-action-pair" data-cond="pregnant">
+          <button type="button" class="field-action-tile" data-demo-msg="يظهر للأنثى الحامل فقط: يسجل الولادة والمواليد وأوزانهم وحظيرتهم.">
+            <svg viewBox="0 0 88 72" aria-hidden="true"><path d="M41 53 19 33a12 12 0 0 1 18-16l5 6 5-6a12 12 0 0 1 18 16L42 55z" fill="#DCEBE1" stroke="#2E654C" stroke-width="2.2" stroke-linejoin="round"/><path d="M42 43 32.5 34.5a5.2 5.2 0 0 1 7.6-7L42 29.8l1.9-2.3a5.2 5.2 0 0 1 7.6 7L42 43z" fill="#D8BA79" stroke="#2E654C" stroke-width="1.8" stroke-linejoin="round"/><path d="m17 12 1.6 4.4 4.4 1.6-4.4 1.6L17 24l-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#D8BA79"/><circle cx="63" cy="49" r="12" fill="#2E654C" stroke="#F7FAF7" stroke-width="2"/><path d="M63 44v10M58 49h10" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/></svg>
+            <strong>تسجيل الولادة</strong>
+          </button>
+          <button type="button" class="field-action-tile field-action-tile--danger" data-demo-msg="يظهر للأنثى الحامل فقط: يوثّق حالة الإجهاض ويحدث دورة التكاثر.">
+            <svg viewBox="0 0 88 72" aria-hidden="true"><path d="M41 53 19 33a12 12 0 0 1 18-16l5 6 5-6a12 12 0 0 1 18 16L42 55z" fill="#F1DDD7" stroke="#843E39" stroke-width="2" stroke-linejoin="round"/><path d="M21 33h12l4-6 6 12 4-6h9" fill="none" stroke="#843E39" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63" cy="49" r="12" fill="#B6645C" stroke="#FFF8F6" stroke-width="2"/><path d="M58 49h10" stroke="#FFF8F6" stroke-width="3" stroke-linecap="round"/></svg>
+            <strong>تسجيل الإجهاض</strong>
+          </button>
+        </div>
+      </div>
+
+      <p class="sp-role-note">
+        <strong>ميزة ذكية:</strong> إن كانت هناك مهام مستحقة اليوم لهذا الحيوان (مثل قياس وزن مجدول)، تظهر في أعلى الشبكة تلقائياً لتنفيذها بلمسة واحدة.
+      </p>
+    </section>
+
+    <!-- 3. ANIMAL QR SCAN RESULT (VISITING VET) -->
+    <section id="stage-animal-vet" class="sp-card" hidden>
+      <div class="field-actions-head">
+        <div>
+          <span class="section-kicker">الطبيب البيطري الزائر (حيوان مخوّل)</span>
+          <h2>إجراءات الحيوان</h2>
+          <p>SH-014 · الضأن · أنثى · حظيرة العزل الطبي 1</p>
+        </div>
+        <span class="site-chip">صلاحية بيطرية</span>
+      </div>
+
+      <div class="field-action-grid">
+        <button type="button" class="field-action-tile" data-demo-msg="يفتح الملف الصحي الكامل وتاريخ العلاجات والتطعيمات للحيوان SH-014.">
+          <svg viewBox="0 0 88 72" aria-hidden="true"><rect x="20" y="10" width="48" height="54" rx="8" fill="#E8EFEA" stroke="#2E654C" stroke-width="2"/><rect x="31" y="6" width="26" height="10" rx="4" fill="#A6C4B2" stroke="#2E654C" stroke-width="2"/><path d="M44 26v14M37 33h14" stroke="#B98757" stroke-width="3" stroke-linecap="round"/><path d="M30 48h28M30 55h18" stroke="#2E654C" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <strong>عرض الملف الصحي</strong>
+        </button>
+        <button type="button" class="field-action-tile" data-demo-msg="يفتح نموذج الفحص البيطري مع درجة الحرارة والملاحظات الطبية باسم الطبيب.">
+          <svg viewBox="0 0 88 72" aria-hidden="true"><circle cx="38" cy="34" r="18" fill="#E8EFEA" stroke="#2E654C" stroke-width="2.5"/><path d="M38 25v18M29 34h18" stroke="#2E654C" stroke-width="3" stroke-linecap="round"/><path d="m52 48 14 14" stroke="#B98757" stroke-width="5" stroke-linecap="round"/></svg>
+          <strong>تسجيل فحص بيطري</strong>
+        </button>
+        <button type="button" class="field-action-tile" data-demo-msg="يفتح نموذج تسجيل إصابة مرضية جديدة باسم الطبيب.">
+          <svg viewBox="0 0 88 72" aria-hidden="true"><path d="M19 17v12a14 14 0 0 0 28 0V17m-14 26v4a12 12 0 0 0 24 0v-4" fill="none" stroke="#2E654C" stroke-width="4" stroke-linecap="round"/><rect x="14" y="13" width="10" height="7" rx="3" fill="#A6C4B2" stroke="#2E654C" stroke-width="2"/><rect x="42" y="13" width="10" height="7" rx="3" fill="#A6C4B2" stroke="#2E654C" stroke-width="2"/><circle cx="57" cy="40" r="8" fill="#D8BA79" stroke="#2E654C" stroke-width="2"/><path d="M65 18h12m-6-6v12" stroke="#B98757" stroke-width="3" stroke-linecap="round"/></svg>
+          <strong>تسجيل إصابة مرضية</strong>
+        </button>
+        <button type="button" class="field-action-tile" data-demo-msg="يفتح نموذج صرف العلاج وتحديد أيام سحب اللحم والحليب.">
+          <svg viewBox="0 0 88 72" aria-hidden="true"><rect x="25" y="8" width="26" height="10" rx="3" fill="#2E654C"/><path d="M27 18h22v7l6 5v25a7 7 0 0 1-7 7H28a7 7 0 0 1-7-7V30l6-5z" fill="#A6C4B2" stroke="#2E654C" stroke-width="2"/><path d="M22 35h32v17H22z" fill="#E8EFEA"/><path d="M32 43.5h12m-6-6v12" fill="none" stroke="#2E654C" stroke-width="2.5" stroke-linecap="round"/><path d="M51 54l14-10a7 7 0 1 1 8 11L59 65a7 7 0 0 1-8-11z" fill="#D8BA79" stroke="#805B3D" stroke-width="2"/><path d="m59 49 8 11" fill="none" stroke="#805B3D" stroke-width="2"/></svg>
+          <strong>صرف علاج</strong>
+        </button>
+        <button type="button" class="field-action-tile" data-demo-msg="يفتح نموذج تسجيل الشفاء وإغلاق الحالة المرضية المفتوحة.">
+          <svg viewBox="0 0 88 72" aria-hidden="true"><circle cx="44" cy="36" r="24" fill="#E3F2E9" stroke="#2E654C" stroke-width="2.5"/><path d="m32 37 8 8 17-18" fill="none" stroke="#1E6B47" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <strong>تسجيل شفاء</strong>
+        </button>
+        <button type="button" class="field-action-tile" data-demo-msg="يفتح نموذج التطعيم ورقم التشغيلة وفترة السحب باسم الطبيب.">
+          <svg viewBox="0 0 88 72" aria-hidden="true"><path d="m51 31 18 7v12c0 9-7 15-18 19-11-4-18-10-18-19V38z" fill="#A6C4B2" stroke="#2E654C" stroke-width="2" stroke-linejoin="round"/><path d="m44 50 5 5 9-10" fill="none" stroke="#2E654C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(42 34 29)" stroke="#2E654C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="27" y="16" width="14" height="29" rx="3" fill="#E8EFEA"/><path d="M28 30h12v12H28z" fill="#D8BA79" stroke="none"/><path d="M34 16V7m-6 0h12m-16 9h20m-10 29v13m0-34h6m-6 6h6" fill="none"/></g></svg>
+          <strong>تطعيم</strong>
+        </button>
+      </div>
+
+      <p class="sp-role-note">
+        <strong>محصور طبياً فقط:</strong> لا تظهر للطبيب أزرار الوزن أو نقل الحظيرة أو النفوق أو الولادة، وإذا مسح حيواناً خارج تفويضه تُرفض القراءة برسالة واضحة.
+      </p>
+    </section>
+  </main>
+
+  <div id="sp-toast" class="sp-toast" role="status" hidden></div>
+
+  <script nonce="__CSP_NONCE__">
+    const stages = ['pen', 'animal-staff', 'animal-vet'];
+    const tabs = document.querySelectorAll('.sp-tab');
+    const toast = document.getElementById('sp-toast');
+    const penGrid = document.getElementById('pen-grid');
+    const penSub = document.getElementById('pen-subpanel');
+    const penSubTitle = document.getElementById('pen-sub-title');
+    const penSubList = document.getElementById('pen-sub-list');
+    let timer = null;
+
+    const penSubData = {
+      audit: {
+        title: 'جرد الحظيرة',
+        tasks: [{ title: 'جرد حظيرة الأمهات 1', detail: 'T-0104 · خلال اليوم', msg: 'يفتح شاشة مطابقة القطيع بمسح أقراط الحيوانات في الحظيرة.' }],
+      },
+      feeding: {
+        title: 'توزيع العلف',
+        tasks: [
+          { title: 'وجبة الصباح — خلطة الأمهات', detail: 'T-0112 · 07:00 ص', msg: 'يفتح شاشة تأكيد صرف حصة العلف الصباحية.' },
+          { title: 'وجبة المساء — خلطة الأمهات', detail: 'T-0118 · 04:30 م', msg: 'يفتح شاشة تأكيد صرف حصة العلف المسائية.' },
+        ],
+      },
+      cleaning: {
+        title: 'التنظيف',
+        tasks: [{ title: 'تنظيف وإزالة الروث — حظيرة الأمهات 1', detail: 'T-0109 · خلال اليوم', msg: 'يؤكد إتمام النظافة ويحسب تقدير الروث تلقائياً.' }],
+      },
+      inspection: {
+        title: 'المياه والتجهيزات',
+        tasks: [{ title: 'تفقد المشارب والتهوية', detail: 'T-0107 · 09:00 ص', msg: 'يفتح قائمة فحص سريعة للمشارب والتجهيزات.' }],
+      },
+    };
+
+    function notify(msg) {
+      toast.textContent = msg;
+      toast.hidden = false;
+      clearTimeout(timer);
+      timer = setTimeout(() => { toast.hidden = true; }, 3400);
+    }
+
+    function showStage(name) {
+      for (const s of stages) document.getElementById('stage-' + s).hidden = s !== name;
+      for (const t of tabs) t.setAttribute('aria-selected', String(t.dataset.stage === name));
+      penGrid.hidden = false;
+      penSub.hidden = true;
+    }
+
+    for (const t of tabs) t.addEventListener('click', () => showStage(t.dataset.stage));
+
+    document.getElementById('pen-sub-back').addEventListener('click', () => {
+      penSub.hidden = true;
+      penGrid.hidden = false;
+    });
+
+    document.querySelectorAll('[data-animal-state]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isPregSick = btn.dataset.animalState === 'pregnant-sick';
+        document.querySelectorAll('[data-animal-state]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        document.getElementById('staff-animal-meta').textContent = isPregSick
+          ? 'SH-014 · الضأن · أنثى · حامل'
+          : 'SH-031 · الضأن · ذكر · حظيرة التسمين 2';
+        document.querySelectorAll('[data-cond="sick"],[data-cond="pregnant"]').forEach((el) => {
+          el.hidden = !isPregSick;
+        });
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      const penBtn = e.target.closest('[data-pen-sub]');
+      if (penBtn) {
+        const info = penSubData[penBtn.dataset.penSub];
+        penSubTitle.textContent = info.title;
+        penSubList.replaceChildren(...info.tasks.map((task) => {
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'field-action-tile';
+          item.style.gridTemplateColumns = '1fr';
+          item.style.textAlign = 'start';
+          item.style.justifyItems = 'start';
+          item.style.padding = '14px 16px';
+          const strong = document.createElement('strong');
+          strong.textContent = task.title;
+          const span = document.createElement('span');
+          span.textContent = task.detail;
+          item.append(strong, span);
+          item.addEventListener('click', () => notify(task.msg));
+          return item;
+        }));
+        penGrid.hidden = true;
+        penSub.hidden = false;
+        return;
+      }
+      const msg = e.target.closest('[data-demo-msg]');
+      if (msg) { e.preventDefault(); notify(msg.dataset.demoMsg); }
+    });
+  </script>
+</body>
+</html>

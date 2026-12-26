@@ -1,0 +1,21 @@
+[Unit]
+Description=Watch Alhadeera release switches and server settings
+
+[Path]
+PathChanged=/opt/alhadeera-pilot
+PathChanged=/etc/alhadeera-pilot
+PathChanged=/etc/alhadeera-pilot/runtime.env
+PathChanged=/etc/alhadeera-pilot/migration.env
+PathChanged=/etc/alhadeera-pilot/backup.env
+PathChanged=/etc/alhadeera-pilot/restic-password
+PathChanged=/etc/caddy/Caddyfile
+PathChanged=/etc/systemd/system/alhadeera-pilot.service
+PathChanged=/etc/systemd/system/alhadeera-pilot-backup.service
+PathChanged=/etc/systemd/system/alhadeera-pilot-backup.timer
+PathChanged=/etc/systemd/system/alhadeera-pilot-restore-check.service
+PathChanged=/etc/systemd/system/alhadeera-pilot-restore-check.timer
+PathChanged=/etc/systemd/system/alhadeera-pilot-system-backup.service
+PathChanged=/etc/systemd/system/alhadeera-pilot-system-backup.path
+
+[Install]
+WantedBy=multi-user.target

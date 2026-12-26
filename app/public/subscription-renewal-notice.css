@@ -1,0 +1,19 @@
+.sub-renewal-notice{margin:18px 0;padding:22px 24px;background:var(--renewal-surface,#fffcf4);border:1px solid var(--renewal-border,#dacba8);border-radius:16px;color:var(--renewal-text,#18372b);box-shadow:0 6px 22px #18372b0a;line-height:1.8}
+.sub-renewal-notice h3{margin:10px 0 5px;font-size:20px;line-height:1.5;color:inherit}
+.sub-renewal-notice p{margin:8px 0;font-size:14px;color:inherit}
+.sub-renewal-notice small{display:block;margin-top:10px;font-size:12px;color:var(--renewal-muted,#57675c)}
+.sub-renewal-notice .sub-badge{display:inline-block;padding:4px 10px;background:var(--renewal-tint,#f3e8cc);color:var(--renewal-accent,#654b1d);border-radius:8px;font-size:12px;font-weight:700}
+.sub-renewal-scroll{max-width:100%;overflow-x:auto;margin-top:14px;border:1px solid var(--renewal-border,#e5dfcf);border-radius:10px;background:var(--renewal-table,#fff)}
+.sub-renewal-notice table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7}
+.sub-renewal-notice :is(th,td){padding:10px 14px;text-align:start;border-bottom:1px solid var(--renewal-border,#e5dfcf);color:inherit}
+.sub-renewal-notice thead{background:var(--renewal-tint,#f5f3eb)}
+.sub-renewal-notice tbody th{font-weight:500}
+.sub-renewal-notice tbody tr:last-child :is(th,td){border-bottom:0}
+.sub-renewal-notice .is-changed{background:var(--renewal-highlight,#f0f6ed);font-weight:700}
+.sub-renewal-notice .is-changed th{font-weight:700}
+.sub-renewal-warning{padding:12px;border-inline-start:3px solid var(--renewal-accent,#866329);background:var(--renewal-tint,#f3e8cc);border-radius:6px}
+.sub-renewal-notice a{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;text-decoration:none}
+.platform-admin .sub-renewal-notice{--renewal-surface:var(--admin-surface);--renewal-border:var(--admin-border);--renewal-text:var(--admin-text);--renewal-muted:var(--admin-muted);--renewal-tint:var(--admin-raised);--renewal-accent:var(--admin-accent);--renewal-table:var(--admin-field);--renewal-highlight:var(--admin-green-bg)}
+.admin-renewal-example{grid-column:1/-1;min-width:0}
+.admin-renewal-example summary{cursor:pointer;padding:12px 0;color:var(--admin-accent)}
+@media(max-width:560px){.sub-renewal-notice{padding:16px}.sub-renewal-notice h3{font-size:18px}.sub-renewal-notice :is(th,td){padding:9px 7px;font-size:12px}}

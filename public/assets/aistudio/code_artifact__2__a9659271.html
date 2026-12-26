@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مراعي - مخطط مواسم بيع المواشي وخطة التسمين السنوية</title>
+    <!-- استيراد خط القاهرة (Cairo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- استيراد Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        olive: {
+                            50: '#f5f7f2',
+                            100: '#e6ebe0',
+                            200: '#cdd8c2',
+                            600: '#4a6332',
+                            700: '#3b5027',
+                            800: '#2f4020',
+                            900: '#1f2b15',
+                        },
+                        sand: {
+                            50: '#fbf9f5',
+                            100: '#f5efe4',
+                            200: '#eadcc3',
+                            500: '#c69c53',
+                            600: '#b0833b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* تخصيص شريط التمرير الأفقي */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* مؤشر السحب بالماوس */
+        .grab-cursor {
+            cursor: grab;
+        }
+        .grab-cursor:active {
+            cursor: grabbing;
+        }
+
+        /* حركة ظهور نقاط السعر */
+        .price-point {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+        }
+        .month-col:hover .price-point {
+            transform: scale(1.3);
+        }
+    </style>
+</head>
+<body class="bg-sand-50 text-slate-800 min-h-screen p-3 sm:p-6 lg:p-8 select-none">
+
+    <div class="max-w-7xl mx-auto space-y-6">
+
+        <!-- ===================================================================== -->
+        <!-- الترويسة الرئيسية واختيار نوع المواشي وتاريخ المحاكاة -->
+        <!-- ===================================================================== -->
+        <header class="bg-white rounded-3xl shadow-sm border border-sand-200/80 p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div class="flex items-start sm:items-center gap-4">
+                <div class="w-14 h-14 rounded-2xl bg-olive-800 text-sand-100 flex items-center justify-center shrink-0 shadow-md">
+                    <!-- أيقونة مزرعة / مواشي SVG -->
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h1 class="text-xl sm:text-2xl font-black text-olive-900">مراعي | تخطيط مواسم بيع المواشي والتسمين</h1>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-olive-100 text-olive-800">خطة 12 شهراً</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">راقب منحنى الأسعار المتوقعة، مواسم الذروة والأعياد، واحسب موعد بدء التسمين بدقة</p>
+                </div>
+            </div>
+
+            <!-- أدوات التحكم العلوية: اختيار الفئة + تاريخ اليوم للمحاكاة -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <!-- محدد تاريخ اليوم لمحاكاة التخطيط -->
+                <div class="bg-sand-50 border border-sand-200 rounded-2xl px-3.5 py-2 flex items-center justify-between sm:justify-start gap-2">
+                    <label for="sim-date" class="text-xs font-bold text-slate-500 whitespace-nowrap">تاريخ اليوم (محاكاة):</label>
+                    <input type="date" id="sim-date" class="bg-transparent text-xs sm:text-sm font-extrabold text-olive-900 focus:outline-none cursor-pointer">
+                </div>
+
+                <!-- أزرار التبديل بين فئات المواشي -->
+                <div class="flex items-center bg-slate-100 p-1.5 rounded-2xl" id="livestock-switcher">
+                    <button data-type="sheep" class="livestock-btn active flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-olive-700 text-white shadow-sm">
+                        خراف / نعيمي
+                    </button>
+                    <button data-type="goats" class="livestock-btn flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all">
+                        تيوس / ماعز
+                    </button>
+                    <button data-type="calves" class="livestock-btn flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all">
+                        عجول / أبقار
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ===================================================================== -->
+        <!-- القسم الأول: المخطط البياني القابل للتمرير (Scrolling Season Chart) -->
+        <!-- ===================================================================== -->
+        <section class="bg-white rounded-3xl shadow-sm border border-sand-200/80 p-5 sm:p-7">
+            
+            <!-- شريط العنوان ودليل ألوان المواسم وأزرار التمرير -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+                <div>
+                    <h2 class="text-lg font-extrabold text-olive-900 flex items-center gap-2">
+                        <span>منحنى الأسعار المتوقعة ومواسم الذروة على مدار السنة</span>
+                    </h2>
+                    <!-- دليل ألوان خلفيات المواسم -->
+                    <div class="flex flex-wrap items-center gap-3 mt-2 text-xs font-bold">
+                        <span class="flex items-center gap-1.5 text-slate-600">
+                            <span class="w-3.5 h-3.5 rounded-md bg-emerald-100 border border-emerald-300 inline-block"></span>
+                            موسم رمضان وعيد الفطر
+                        </span>
+                        <span class="flex items-center gap-1.5 text-slate-600">
+                            <span class="w-3.5 h-3.5 rounded-md bg-amber-100 border border-amber-300 inline-block"></span>
+                            موسم الحج وعيد الأضحى (الذروة الكبرى)
+                        </span>
+                        <span class="flex items-center gap-1.5 text-slate-600">
+                            <span class="w-3.5 h-3.5 rounded-md bg-sky-100 border border-sky-300 inline-block"></span>
+                            موسم الشتاء والمخيمات
+                        </span>
+                        <span class="flex items-center gap-1.5 text-slate-600">
+                            <span class="w-3.5 h-3.5 rounded-md bg-slate-50 border border-slate-200 inline-block"></span>
+                            أشهر عادية (فترة التسمين والتجميع)
+                        </span>
+                    </div>
+                </div>
+
+                <!-- أزرار التحكم بالتمرير الأفقي -->
+                <div class="flex items-center gap-2 self-end md:self-auto">
+                    <span class="text-xs text-slate-400 font-semibold hidden sm:inline ml-1">اسحب المخطط أفقياً</span>
+                    <button id="scroll-right-btn" title="بداية السنة (يناير)" class="p-2.5 rounded-xl bg-sand-100 hover:bg-sand-200 text-olive-900 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                    <button id="scroll-left-btn" title="نهاية السنة (ديسمبر)" class="p-2.5 rounded-xl bg-sand-100 hover:bg-sand-200 text-olive-900 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- حاوية المخطط المكونة من: محور الأسعار المثبت يميناً + منطقة التمرير للأشهر -->
+            <div class="relative flex border border-slate-200 rounded-2xl overflow-hidden bg-white">
+                
+                <!-- 1. محور القراءات الرأسي المثبت على الجهة اليمنى (Y-Axis Sticky Right) -->
+                <div class="w-24 sm:w-28 shrink-0 bg-olive-900 text-white z-20 flex flex-col justify-between py-4 px-2.5 border-l border-olive-800 shadow-lg">
+                    <div class="text-center border-b border-olive-700/80 pb-2">
+                        <span class="block text-[11px] text-sand-200 font-semibold">السعر المتوقع</span>
+                        <span class="block text-xs font-extrabold text-amber-400">(ر.س / للرأس)</span>
+                    </div>
+                    
+                    <!-- تدريجات الأسعار الرأسية (تُحدّث ديناميكياً حسب نوع الماشية) -->
+                    <div id="y-axis-ticks" class="flex-1 flex flex-col justify-between py-6 text-left pl-1 font-extrabold text-xs sm:text-sm text-sand-100">
+                        <!-- يتم توليد التدريجات عبر JS -->
+                    </div>
+
+                    <div class="text-center border-t border-olive-700/80 pt-2">
+                        <span class="text-[11px] text-sand-200 font-bold">الأشهر</span>
+                    </div>
+                </div>
+
+                <!-- 2. منطقة المخطط القابلة للتمرير الأفقي (12 شهراً) -->
+                <div id="chart-scroll-area" class="flex-1 overflow-x-auto custom-scrollbar grab-cursor relative bg-white">
+                    <!-- الحاوية الداخلية بعرض مرن يتسع لـ 12 شهراً بوضوح -->
+                    <div id="chart-canvas-wrapper" class="relative min-w-[1140px] h-[380px] flex">
+                        
+                        <!-- خطوط الشبكة الأفقية (Grid Lines) -->
+                        <div class="absolute inset-x-0 top-[68px] bottom-[56px] flex flex-col justify-between pointer-events-none z-10">
+                            <div class="border-b border-dashed border-slate-300/70 w-full"></div>
+                            <div class="border-b border-dashed border-slate-300/70 w-full"></div>
+                            <div class="border-b border-dashed border-slate-300/70 w-full"></div>
+                            <div class="border-b border-dashed border-slate-300/70 w-full"></div>
+                            <div class="border-b border-slate-300 w-full"></div>
+                        </div>
+
+                        <!-- طبقة SVG لرسم خط ومنحنى السعر المتوقع فوق الأشهر -->
+                        <svg id="price-line-svg" class="absolute inset-0 w-full h-full pointer-events-none z-20" preserveAspectRatio="none">
+                            <defs>
+                                <linearGradient id="priceAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#3b5027" stop-opacity="0.22"/>
+                                    <stop offset="100%" stop-color="#3b5027" stop-opacity="0.0"/>
+                                </linearGradient>
+                            </defs>
+                            <path id="price-area-path" fill="url(#priceAreaGrad)" d=""></path>
+                            <path id="price-stroke-path" fill="none" stroke="#3b5027" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d=""></path>
+                        </svg>
+
+                        <!-- أعمدة الأشهر الـ 12 (تحتوي على الخلفية الملونة للموسم + شارة الموسم + نقطة السعر) -->
+                        <div id="months-columns-container" class="relative z-30 flex w-full h-full">
+                            <!-- يتم توليد الأشهر الـ 12 عبر JavaScript -->
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط تفاصيل الشهر المحدد عند النقر -->
+            <div id="month-detail-banner" class="mt-4 bg-olive-50 border border-olive-200 rounded-2xl p-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span id="detail-month-badge" class="px-3.5 py-1.5 rounded-xl bg-olive-700 text-white font-extrabold text-sm">يناير</span>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h3 id="detail-month-title" class="text-sm sm:text-base font-extrabold text-olive-900">توقعات شهر يناير</h3>
+                            <span id="detail-season-tag" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800">موسم الشتاء</span>
+                        </div>
+                        <p id="detail-month-advice" class="text-xs sm:text-sm text-slate-600 mt-0.5">نصيحة التسمين والتجهيز لهذا الشهر...</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 self-end md:self-center">
+                    <div class="text-left">
+                        <span class="block text-[11px] text-slate-500 font-bold">متوسط سعر الرأس المتوقع</span>
+                        <span id="detail-month-price" class="text-lg font-black text-olive-800">1,450 ر.س</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- القسم الثاني: حاسبة التجهيز وخطة تسمين المواشي للموسم القادم -->
+        <!-- ===================================================================== -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- بطاقة مدخلات المزرعة وخطة التسمين (5 أعمدة) -->
+            <div class="lg:col-span-5 bg-white rounded-3xl shadow-sm border border-sand-200/80 p-5 sm:p-7 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-2.5 pb-4 border-b border-slate-100">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                        </div>
+                        <div>
+                            <h2 class="text-lg font-extrabold text-olive-900">حاسبة خطة التسمين والتجهيز</h2>
+                            <p class="text-xs text-slate-500">أدخل بيانات قطيعك لمعرفة جاهزيتك قبل الموسم</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 mt-5">
+                        <!-- اختيار الموسم المستهدف -->
+                        <div>
+                            <label for="target-season-select" class="block text-xs font-extrabold text-slate-700 mb-1.5">الموسم المستهدف للبيع:</label>
+                            <select id="target-season-select" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold text-olive-900 focus:outline-none focus:ring-2 focus:ring-olive-600">
+                                <!-- يتم تعبئة المواسم عبر JS -->
+                            </select>
+                        </div>
+
+                        <!-- صف مزدوج: العدد الجاهز حالياً + العدد المستهدف -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="ready-heads-input" class="block text-xs font-extrabold text-slate-700 mb-1.5">المواشي الجاهزة حالياً (رأس):</label>
+                                <input type="number" id="ready-heads-input" min="0" value="85" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-extrabold text-olive-900 focus:outline-none focus:ring-2 focus:ring-olive-600">
+                            </div>
+                            <div>
+                                <label for="target-heads-input" class="block text-xs font-extrabold text-slate-700 mb-1.5">العدد المستهدف للبيع (رأس):</label>
+                                <input type="number" id="target-heads-input" min="1" value="150" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-extrabold text-olive-900 focus:outline-none focus:ring-2 focus:ring-olive-600">
+                            </div>
+                        </div>
+
+                        <!-- مدة دورة التسمين المطلوبة -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="fattening-days-input" class="text-xs font-extrabold text-slate-700">مدة دورة التسمين المطلوبة (بالأيام):</label>
+                                <span id="fattening-days-label" class="text-xs font-black text-olive-700 bg-olive-100 px-2 py-0.5 rounded-lg">75 يوماً</span>
+                            </div>
+                            <input type="range" id="fattening-days-input" min="30" max="150" step="5" value="75" class="w-full accent-olive-700 cursor-pointer">
+                            <div class="flex justify-between text-[11px] text-slate-400 font-semibold mt-1">
+                                <span>30 يوم (تسمين سريع)</span>
+                                <span>90 يوم (متوسط)</span>
+                                <span>150 يوم (تأسيس كامل)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ملخص الفجوة العددية -->
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between bg-sand-50 p-3.5 rounded-2xl">
+                    <span class="text-xs font-bold text-slate-600">المطلوب إضافته وتسمينه للوصول للهدف:</span>
+                    <span id="heads-gap-badge" class="text-sm font-black text-amber-700 bg-amber-100 px-3 py-1 rounded-xl">+65 رأس</span>
+                </div>
+            </div>
+
+            <!-- لوحة النتائج والعد التنازلي وحالة التسمين (7 أعمدة) -->
+            <div class="lg:col-span-7 bg-white rounded-3xl shadow-sm border border-sand-200/80 p-5 sm:p-7 flex flex-col justify-between">
+                
+                <!-- بطاقة التنبيه الذكي لحالة التسمين -->
+                <div id="plan-status-card" class="rounded-2xl p-4 sm:p-5 border transition-all bg-emerald-50 border-emerald-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-start gap-3">
+                            <div id="plan-status-icon" class="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <div>
+                                <span id="plan-status-badge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-600 text-white mb-1">الوقت مثالي للتجهيز</span>
+                                <h3 id="plan-status-title" class="text-base sm:text-lg font-black text-slate-900">موعد بدء التسمين المثالي: 15 مارس</h3>
+                                <p id="plan-status-desc" class="text-xs sm:text-sm text-slate-600 mt-1">لديك متسع من الوقت لإدخال المواشي المتبقية في دورة التسمين قبل ذروة الموسم.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- شبكة المؤشرات الأربعة للخطة -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-5">
+                    <!-- الوقت المتبقي للموسم -->
+                    <div class="bg-slate-50 border border-slate-100 rounded-2xl p-3.5 text-center">
+                        <span class="block text-[11px] font-bold text-slate-400">الوقت المتبقي للموسم</span>
+                        <span id="kpi-days-left" class="block text-xl sm:text-2xl font-black text-olive-800 mt-1">142 يوم</span>
+                        <span id="kpi-weeks-left" class="block text-[11px] font-bold text-slate-500 mt-0.5">(20 أسبوعاً)</span>
+                    </div>
+
+                    <!-- نسبة الجاهزية الحالية -->
+                    <div class="bg-slate-50 border border-slate-100 rounded-2xl p-3.5 text-center">
+                        <span class="block text-[11px] font-bold text-slate-400">جاهزية القطيع الحالية</span>
+                        <span id="kpi-readiness-pct" class="block text-xl sm:text-2xl font-black text-emerald-600 mt-1">57%</span>
+                        <span id="kpi-readiness-sub" class="block text-[11px] font-bold text-slate-500 mt-0.5">85 من 150 رأس</span>
+                    </div>
+
+                    <!-- سعر البيع المتوقع في الموسم -->
+                    <div class="bg-slate-50 border border-slate-100 rounded-2xl p-3.5 text-center">
+                        <span class="block text-[11px] font-bold text-slate-400">سعر الذروة المتوقع</span>
+                        <span id="kpi-peak-price" class="block text-xl sm:text-2xl font-black text-amber-600 mt-1">2,150</span>
+                        <span class="block text-[11px] font-bold text-slate-500 mt-0.5">ر.س / للرأس</span>
+                    </div>
+
+                    <!-- العائد الإجمالي المتوقع -->
+                    <div class="bg-olive-900 text-white rounded-2xl p-3.5 text-center shadow-sm">
+                        <span class="block text-[11px] font-bold text-sand-200">العائد المتوقع للهدف</span>
+                        <span id="kpi-total-revenue" class="block text-lg sm:text-xl font-black text-amber-400 mt-1">322,500</span>
+                        <span class="block text-[11px] font-bold text-sand-100 mt-0.5">ريال سعودي</span>
+                    </div>
+                </div>
+
+                <!-- شريط التقدم البصري لجاهزية المواشي للتسمين -->
+                <div>
+                    <div class="flex justify-between items-center text-xs font-extrabold mb-2">
+                        <span class="text-olive-900">تقدم تجهيز القطيع لخطة البيع</span>
+                        <span id="progress-text-label" class="text-olive-700">85 جاهز / 65 قيد التسمين</span>
+                    </div>
+                    <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200 flex">
+                        <div id="progress-bar-ready" style="width: 57%" class="h-full bg-olive-600 rounded-full transition-all duration-500"></div>
+                        <div id="progress-bar-fattening" style="width: 43%" class="h-full bg-amber-400 rounded-r-full transition-all duration-500 opacity-75"></div>
+                    </div>
+                    <div class="flex items-center gap-4 mt-2 text-[11px] font-bold text-slate-500">
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-olive-600"></span> جاهز للبيع حالياً</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> مطلوب تسمينه قبل الموسم</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * 1. قاعدة بيانات المواشي والأسعار المتوقعة والمواسم على مدار 12 شهراً
+         * ============================================================================
+         */
+        const livestockData = {
+            sheep: {
+                name: 'خراف / نعيمي',
+                minPrice: 1000,
+                maxPrice: 2400,
+                months: [
+                    { index: 0, name: 'يناير', dateStr: '2026-01-15', price: 1450, seasonType: 'winter', seasonName: 'موسم الشتاء والمخيمات', advice: 'طلب مرتفع على الذبائح للرحلات والمخيمات؛ ابدأ بشراء البهم الصغير لتسمينه لموسم رمضان.' },
+                    { index: 1, name: 'فبراير', dateStr: '2026-02-15', price: 1550, seasonType: 'winter', seasonName: 'تجهيز ما قبل رمضان', advice: 'بدء تصاعد الأسعار تدريجياً؛ ركّز على العلف عالي البروتين لرفع أوزان دفعة رمضان.' },
+                    { index: 2, name: 'مارس', dateStr: '2026-03-15', price: 1850, seasonType: 'ramadan', seasonName: 'موسم شهر رمضان', advice: 'ذروة الطلب الرمضاني على الخراف المتوسطة؛ الوقت المثالي لبيع الدفعة الأولى.' },
+                    { index: 3, name: 'أبريل', dateStr: '2026-04-15', price: 1950, seasonType: 'ramadan', seasonName: 'عيد الفطر المبارك', advice: 'أسعار ممتازة خلال أسبوع العيد؛ ابدأ فوراً بفرز وتجهيز قطيع عيد الأضحى.' },
+                    { index: 4, name: 'مايو', dateStr: '2026-05-15', price: 1700, seasonType: 'normal', seasonName: 'فترة التسمين المكثف', advice: 'هدوء نسبي في السوق؛ ركز على التحصينات البيطرية وتكثيف التسمين للأضاحي.' },
+                    { index: 5, name: 'يونيو', dateStr: '2026-06-15', price: 2300, seasonType: 'adha', seasonName: 'موسم الحج وعيد الأضحى', advice: 'أعلى سعر في السنة (ذروة الأضاحي)؛ تأكد من مطابقة المواشي لشروط الأضحية وعرضها مبكراً.' },
+                    { index: 6, name: 'يوليو', dateStr: '2026-07-15', price: 1350, seasonType: 'normal', seasonName: 'ركود ما بعد العيد', advice: 'انخفاض الأسعار بعد الموسم؛ أفضل وقت في السنة لشراء صغار المواشي بأسعار منخفضة.' },
+                    { index: 7, name: 'أغسطس', dateStr: '2026-08-15', price: 1300, seasonType: 'normal', seasonName: 'بناء وتأسيس القطيع', advice: 'استمر في التجميع والتأسيس مع مراعاة التبريد والظل بسبب حرارة الصيف.' },
+                    { index: 8, name: 'سبتمبر', dateStr: '2026-09-15', price: 1400, seasonType: 'normal', seasonName: 'تسمين الخريف', advice: 'اعتدال الأجواء يحسّن شهية المواشي ومعدل التحويل الغذائي.' },
+                    { index: 9, name: 'أكتوبر', dateStr: '2026-10-15', price: 1480, seasonType: 'normal', seasonName: 'تجهيز الشتاء', advice: 'بداية تحسن الأسعار مع اقتراب موسم الأمطار والربيع.' },
+                    { index: 10, name: 'نوفمبر', dateStr: '2026-11-15', price: 1580, seasonType: 'winter', seasonName: 'موسم الشتاء والمخيمات', advice: 'انتعاش الطلب على الذبائح للولائم والمخيمات الشتوية.' },
+                    { index: 11, name: 'ديسمبر', dateStr: '2026-12-15', price: 1650, seasonType: 'winter', seasonName: 'ذروة الشتاء والإجازات', advice: 'أسعار قوية خلال إجازة منتصف العام؛ خطط لبيع الفائض والاحتفاظ بأمهات الإنتاج.' }
+                ]
+            },
+            goats: {
+                name: 'تيوس / ماعز',
+                minPrice: 700,
+                maxPrice: 1700,
+                months: [
+                    { index: 0, name: 'يناير', dateStr: '2026-01-15', price: 1050, seasonType: 'winter', seasonName: 'موسم الشتاء والمخيمات', advice: 'طلب جيد على التيوس اللباني والعارضي في الاستراحات والمخيمات.' },
+                    { index: 1, name: 'فبراير', dateStr: '2026-02-15', price: 1150, seasonType: 'winter', seasonName: 'تجهيز ما قبل رمضان', advice: 'جهز التيوس بعمر 4-6 أشهر للطلب الرمضاني المرتفع.' },
+                    { index: 2, name: 'مارس', dateStr: '2026-03-15', price: 1450, seasonType: 'ramadan', seasonName: 'موسم شهر رمضان', advice: 'ذروة استهلاك التيوس في الموائد الرمضانية؛ بيع تدريجي طوال الشهر.' },
+                    { index: 3, name: 'أبريل', dateStr: '2026-04-15', price: 1500, seasonType: 'ramadan', seasonName: 'عيد الفطر المبارك', advice: 'أسعار مرتفعة في العيد؛ حافظ على نظافة وصحة القطيع.' },
+                    { index: 4, name: 'مايو', dateStr: '2026-05-15', price: 1250, seasonType: 'normal', seasonName: 'تسمين ما قبل الأضحى', advice: 'تسمين التيوس التي ستكمل السن الشرعي للأضحية (سنة فأكثر).' },
+                    { index: 5, name: 'يونيو', dateStr: '2026-06-15', price: 1620, seasonType: 'adha', seasonName: 'موسم الحج وعيد الأضحى', advice: 'ذروة أسعار الماعز المستوفي لسن الأضحية.' },
+                    { index: 6, name: 'يوليو', dateStr: '2026-07-15', price: 950, seasonType: 'normal', seasonName: 'ما بعد الموسم', advice: 'فرصة ممتازة لشراء الجفار والتيوس الصغيرة للتربية.' },
+                    { index: 7, name: 'أغسطس', dateStr: '2026-08-15', price: 920, seasonType: 'normal', seasonName: 'رعاية الصيف', advice: 'توفير الأملاح المعدنية والفيتامينات لتعويض إجهاد الحرارة.' },
+                    { index: 8, name: 'سبتمبر', dateStr: '2026-09-15', price: 980, seasonType: 'normal', seasonName: 'تحسن السوق', advice: 'بداية ارتفاع معدل النمو اليومي للقطيع.' },
+                    { index: 9, name: 'أكتوبر', dateStr: '2026-10-15', price: 1050, seasonType: 'normal', seasonName: 'تجهيز الشتاء', advice: 'إدخال دفعات جديدة في برنامج التسمين المكثف.' },
+                    { index: 10, name: 'نوفمبر', dateStr: '2026-11-15', price: 1120, seasonType: 'winter', seasonName: 'موسم الشتاء والمخيمات', advice: 'ارتفاع الطلب من المطاعم والمطابخ الشعبية.' },
+                    { index: 11, name: 'ديسمبر', dateStr: '2026-12-15', price: 1180, seasonType: 'winter', seasonName: 'ذروة الشتاء', advice: 'استقرار الأسعار عند مستويات مربحة للمربي.' }
+                ]
+            },
+            calves: {
+                name: 'عجول / أبقار',
+                minPrice: 3500,
+                maxPrice: 7500,
+                months: [
+                    { index: 0, name: 'يناير', dateStr: '2026-01-15', price: 4800, seasonType: 'winter', seasonName: 'موسم الشتاء', advice: 'معدل تحويل غذائي ممتاز للعجول في الأجواء الباردة.' },
+                    { index: 1, name: 'فبراير', dateStr: '2026-02-15', price: 5100, seasonType: 'winter', seasonName: 'تجهيز رمضان', advice: 'توريد العجول للملاحم الكبرى استعداداً لشهر رمضان.' },
+                    { index: 2, name: 'مارس', dateStr: '2026-03-15', price: 5800, seasonType: 'ramadan', seasonName: 'موسم شهر رمضان', advice: 'طلب مرتفع على اللحوم البقرية الطازجة طوال الشهر.' },
+                    { index: 3, name: 'أبريل', dateStr: '2026-04-15', price: 6000, seasonType: 'ramadan', seasonName: 'عيد الفطر المبارك', advice: 'استمرار الطلب القوي من الملاحم وشركات التموين.' },
+                    { index: 4, name: 'مايو', dateStr: '2026-05-15', price: 6300, seasonType: 'normal', seasonName: 'تسمين الأضاحي', advice: 'المرحلة النهائية لتسمين عجول الأضاحي وزيادة نسبة التصافي.' },
+                    { index: 5, name: 'يونيو', dateStr: '2026-06-15', price: 7200, seasonType: 'adha', seasonName: 'موسم الحج وعيد الأضحى', advice: 'أعلى سعر سنوي لعجول الأضاحي والمشاركات (السبع).' },
+                    { index: 6, name: 'يوليو', dateStr: '2026-07-15', price: 4600, seasonType: 'normal', seasonName: 'إعادة التأسيس', advice: 'شراء عجول التسمين بعمر 6-8 أشهر لبدء دورة جديدة.' },
+                    { index: 7, name: 'أغسطس', dateStr: '2026-08-15', price: 4500, seasonType: 'normal', seasonName: 'تأسيس القطيع', advice: 'التركيز على الأعلاف المالئة والمركزة لبناء الهيكل العضلي.' },
+                    { index: 8, name: 'سبتمبر', dateStr: '2026-09-15', price: 4700, seasonType: 'normal', seasonName: 'نمو الخريف', advice: 'بداية زيادة الوزن اليومي بشكل ملحوظ.' },
+                    { index: 9, name: 'أكتوبر', dateStr: '2026-10-15', price: 4900, seasonType: 'normal', seasonName: 'تسمين متوسط', advice: 'فرز العجول حسب الأوزان لتوحيد العليقة.' },
+                    { index: 10, name: 'نوفمبر', dateStr: '2026-11-15', price: 5200, seasonType: 'winter', seasonName: 'موسم الشتاء', advice: 'طلب جيد من الملاحم والمطاعم.' },
+                    { index: 11, name: 'ديسمبر', dateStr: '2026-12-15', price: 5400, seasonType: 'winter', seasonName: 'نهاية العام', advice: 'بيع الدفعات الجاهزة والاستعداد لخطة العام الجديد.' }
+                ]
+            }
+        };
+
+        // تعريف المواسم الرئيسية لحاسبة التجهيز والتسمين
+        const majorSeasons = [
+            { id: 'ramadan', name: 'موسم رمضان وعيد الفطر', monthIndex: 2, targetDate: '2026-03-01', peakMonthIndex: 3 },
+            { id: 'adha', name: 'موسم الحج وعيد الأضحى (الذروة الكبرى)', monthIndex: 5, targetDate: '2026-06-05', peakMonthIndex: 5 },
+            { id: 'winter', name: 'موسم الشتاء والمخيمات', monthIndex: 10, targetDate: '2026-11-15', peakMonthIndex: 11 }
+        ];
+
+        // أنماط ألوان الخلفية والشارات حسب نوع الموسم
+        const seasonStyles = {
+            ramadan: {
+                bgClass: 'bg-emerald-50/90 hover:bg-emerald-100/70',
+                borderClass: 'border-emerald-200',
+                badgeClass: 'bg-emerald-600 text-white shadow-sm',
+                tagClass: 'bg-emerald-100 text-emerald-800'
+            },
+            adha: {
+                bgClass: 'bg-amber-50/95 hover:bg-amber-100/80',
+                borderClass: 'border-amber-300',
+                badgeClass: 'bg-amber-600 text-white shadow-sm',
+                tagClass: 'bg-amber-100 text-amber-900'
+            },
+            winter: {
+                bgClass: 'bg-sky-50/85 hover:bg-sky-100/70',
+                borderClass: 'border-sky-200',
+                badgeClass: 'bg-sky-600 text-white shadow-sm',
+                tagClass: 'bg-sky-100 text-sky-800'
+            },
+            normal: {
+                bgClass: 'bg-white hover:bg-slate-50',
+                borderClass: 'border-slate-100',
+                badgeClass: 'bg-slate-200 text-slate-700',
+                tagClass: 'bg-slate-100 text-slate-700'
+            }
+        };
+
+        /**
+         * ============================================================================
+         * 2. الحالة العامة وعناصر الواجهة (State & DOM Elements)
+         * ============================================================================
+         */
+        let currentLivestock = 'sheep';
+        let selectedMonthIdx = 5; // افتراضياً شهر يونيو (عيد الأضحى)
+
+        const simDateInput = document.getElementById('sim-date');
+        const targetSeasonSelect = document.getElementById('target-season-select');
+        const readyHeadsInput = document.getElementById('ready-heads-input');
+        const targetHeadsInput = document.getElementById('target-heads-input');
+        const fatteningDaysInput = document.getElementById('fattening-days-input');
+        const chartScrollArea = document.getElementById('chart-scroll-area');
+
+        const formatNum = (n) => new Intl.NumberFormat('ar-SA').format(Math.round(n));
+
+        // ضبط تاريخ اليوم الافتراضي للمحاكاة (بداية فبراير 2026 لإظهار المواسم القادمة بوضوح)
+        simDateInput.value = '2026-02-01';
+
+        /**
+         * ============================================================================
+         * 3. رسم المخطط البياني بالشهور وخلفيات المواسم ومحور الأسعار الأيمن
+         * ============================================================================
+         */
+        function renderSeasonChart() {
+            const dataset = livestockData[currentLivestock];
+            const { minPrice, maxPrice, months } = dataset;
+
+            // 1. بناء تدريجات محور الأسعار المثبت على اليمين (5 تدريجات)
+            const yAxisContainer = document.getElementById('y-axis-ticks');
+            yAxisContainer.innerHTML = '';
+            const steps = 4;
+            for (let i = steps; i >= 0; i--) {
+                const val = minPrice + ((maxPrice - minPrice) / steps) * i;
+                const tickEl = document.createElement('div');
+                tickEl.className = 'flex items-center justify-between w-full';
+                tickEl.innerHTML = `
+                    <span class="w-2 h-[1px] bg-sand-200/50"></span>
+                    <span>${formatNum(val)}</span>
+                `;
+                yAxisContainer.appendChild(tickEl);
+            }
+
+            // 2. بناء أعمدة الأشهر الـ 12 مع خلفيات المواسم
+            const colsContainer = document.getElementById('months-columns-container');
+            colsContainer.innerHTML = '';
+
+            // أبعاد منطقة الرسم الفعلية داخل العمود
+            const topPad = 68;
+            const bottomPad = 56;
+            const totalHeight = 380;
+            const plotHeight = totalHeight - topPad - bottomPad;
+
+            const pointsCoords = [];
+
+            months.forEach((m, idx) => {
+                const style = seasonStyles[m.seasonType];
+                const isSelected = idx === selectedMonthIdx;
+
+                // حساب الإحداثي الرأسي Y لنقطة السعر
+                const ratio = (m.price - minPrice) / (maxPrice - minPrice);
+                const clampedRatio = Math.max(0.05, Math.min(0.95, ratio));
+                const yPos = topPad + plotHeight * (1 - clampedRatio);
+
+                // حساب الإحداثي الأفقي X لمركز العمود (من اليمين لليسار في RTL)
+                const colWidth = 1140 / 12;
+                // في نظام SVG الإحداثي X يبدأ من اليسار (0) إلى اليمين (1140)
+                // وبما أن الجدول RTL فالشهر 0 (يناير) أقصى اليمين
+                const xPos = 1140 - (idx * colWidth + colWidth / 2);
+                pointsCoords.push({ x: xPos, y: yPos });
+
+                const colEl = document.createElement('div');
+                colEl.className = `month-col flex-1 h-full border-l ${style.borderClass} ${style.bgClass} relative flex flex-col justify-between items-center py-3 px-1.5 cursor-pointer transition-colors ${isSelected ? 'ring-2 ring-inset ring-olive-700' : ''}`;
+
+                // شارة الموسم في أعلى الخلفية (تظهر بوضوح للمواسم والأعياد)
+                const isPeakSeason = m.seasonType !== 'normal';
+                colEl.innerHTML = `
+                    <!-- أعلى العمود: شارة الموسم -->
+                    <div class="w-full flex flex-col items-center z-20">
+                        <span class="px-2 py-1 rounded-lg text-[10px] font-extrabold text-center leading-tight line-clamp-2 ${isPeakSeason ? style.badgeClass : 'text-slate-400 font-semibold'}">
+                            ${m.seasonName}
+                        </span>
+                    </div>
+
+                    <!-- نقطة السعر المتوقع وبطاقة السعر العائمة -->
+                    <div style="top: ${yPos}px" class="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-30">
+                        <span class="mb-1.5 px-2 py-0.5 rounded-md text-[11px] font-black shadow-sm transition-all
+                            ${isSelected ? 'bg-olive-900 text-amber-300 scale-110' : 'bg-white/95 text-olive-900 border border-slate-200'}">
+                            ${formatNum(m.price)}
+                        </span>
+                        <div class="price-point w-4 h-4 rounded-full border-[3px] border-white shadow-md ${isSelected ? 'bg-amber-500 scale-125' : 'bg-olive-700'}"></div>
+                    </div>
+
+                    <!-- أسفل العمود: اسم الشهر -->
+                    <div class="w-full text-center pt-2 border-t border-slate-200/60 z-20">
+                        <span class="text-xs sm:text-sm font-black ${isSelected ? 'text-olive-900 underline decoration-amber-500 decoration-2 underline-offset-4' : 'text-slate-700'}">
+                            ${m.name}
+                        </span>
+                    </div>
+                `;
+
+                colEl.addEventListener('click', () => {
+                    selectedMonthIdx = idx;
+                    renderSeasonChart();
+                    updateMonthDetailBanner();
+                });
+
+                colsContainer.appendChild(colEl);
+            });
+
+            // 3. رسم مسار المنحنى (SVG Path) الواصل بين أسعار الأشهر
+            drawPriceCurve(pointsCoords, totalHeight - bottomPad);
+            updateMonthDetailBanner();
+        }
+
+        function drawPriceCurve(coords, baselineY) {
+            if (!coords.length) return;
+
+            // بناء منحنى ناعم (Smooth Bezier Curve)
+            let strokeD = `M ${coords[0].x} ${coords[0].y}`;
+            for (let i = 0; i < coords.length - 1; i++) {
+                const curr = coords[i];
+                const next = coords[i + 1];
+                const midX = (curr.x + next.x) / 2;
+                strokeD += ` C ${midX} ${curr.y}, ${midX} ${next.y}, ${next.x} ${next.y}`;
+            }
+
+            // إغلاق المسار لرسم التدرج اللوني أسفل الخط
+            const areaD = `${strokeD} L ${coords[coords.length - 1].x} ${baselineY} L ${coords[0].x} ${baselineY} Z`;
+
+            document.getElementById('price-stroke-path').setAttribute('d', strokeD);
+            document.getElementById('price-area-path').setAttribute('d', areaD);
+        }
+
+        function updateMonthDetailBanner() {
+            const dataset = livestockData[currentLivestock];
+            const month = dataset.months[selectedMonthIdx];
+            const style = seasonStyles[month.seasonType];
+
+            document.getElementById('detail-month-badge').textContent = month.name;
+            document.getElementById('detail-month-title').textContent = `خطة وتوقعات شهر ${month.name} (${dataset.name})`;
+            
+            const tagEl = document.getElementById('detail-season-tag');
+            tagEl.textContent = month.seasonName;
+            tagEl.className = `px-2.5 py-0.5 rounded-full text-xs font-extrabold ${style.tagClass}`;
+
+            document.getElementById('detail-month-advice').textContent = month.advice;
+            document.getElementById('detail-month-price').textContent = `${formatNum(month.price)} ر.س`;
+        }
+
+        /**
+         * ============================================================================
+         * 4. حاسبة التجهيز وخطة التسمين والعد التنازلي للمواسم
+         * ============================================================================
+         */
+        function populateSeasonsDropdown() {
+            const simDate = new Date(simDateInput.value || '2026-02-01');
+            targetSeasonSelect.innerHTML = '';
+
+            majorSeasons.forEach((season) => {
+                const sDate = new Date(season.targetDate);
+                const diffDays = Math.ceil((sDate - simDate) / (1000 * 60 * 60 * 24));
+                const statusLabel = diffDays > 0 ? `(متبقي ${diffDays} يوم)` : '(انتهى هذا العام)';
+                
+                const opt = document.createElement('option');
+                opt.value = season.id;
+                opt.textContent = `${season.name} ${statusLabel}`;
+                targetSeasonSelect.appendChild(opt);
+            });
+
+            // اختيار أقرب موسم قادم تلقائياً
+            const upcoming = majorSeasons.find(s => new Date(s.targetDate) > simDate);
+            if (upcoming) {
+                targetSeasonSelect.value = upcoming.id;
+            }
+        }
+
+        function calculateFatteningPlan() {
+            const simDate = new Date(simDateInput.value || '2026-02-01');
+            const selectedSeasonId = targetSeasonSelect.value;
+            const season = majorSeasons.find(s => s.id === selectedSeasonId) || majorSeasons[1];
+
+            const readyHeads = Math.max(0, parseInt(readyHeadsInput.value) || 0);
+            const targetHeads = Math.max(1, parseInt(targetHeadsInput.value) || 1);
+            const fatteningDays = parseInt(fatteningDaysInput.value) || 75;
+
+            document.getElementById('fattening-days-label').textContent = `${fatteningDays} يوماً`;
+
+            // حساب الوقت المتبقي للموسم بالأيام والأسابيع
+            const seasonDate = new Date(season.targetDate);
+            const msPerDay = 1000 * 60 * 60 * 24;
+            const daysLeft = Math.ceil((seasonDate - simDate) / msPerDay);
+            const weeksLeft = Math.max(0, Math.floor(daysLeft / 7));
+
+            // حساب تاريخ بدء التسمين المثالي = تاريخ الموسم - مدة دورة التسمين
+            const idealStartDate = new Date(seasonDate.getTime() - fatteningDays * msPerDay);
+            const daysUntilStart = Math.ceil((idealStartDate - simDate) / msPerDay);
+
+            const idealStartFormatted = idealStartDate.toLocaleDateString('ar-SA', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+
+            // حساب الفجوة العددية ونسبة الجاهزية
+            const gapHeads = Math.max(0, targetHeads - readyHeads);
+            const readinessPct = Math.min(100, Math.round((readyHeads / targetHeads) * 100));
+
+            // السعر المتوقع في ذروة الموسم المختار
+            const dataset = livestockData[currentLivestock];
+            const peakPrice = dataset.months[season.peakMonthIndex].price;
+            const expectedRevenue = targetHeads * peakPrice;
+
+            // تحديث بطاقات الأرقام (KPIs)
+            document.getElementById('kpi-days-left').textContent = daysLeft > 0 ? `${daysLeft} يوم` : 'حلّ الموسم';
+            document.getElementById('kpi-weeks-left').textContent = daysLeft > 0 ? `(${weeksLeft} أسبوعاً)` : '(موسم حالي/سابق)';
+            
+            document.getElementById('kpi-readiness-pct').textContent = `${readinessPct}%`;
+            document.getElementById('kpi-readiness-sub').textContent = `${formatNum(readyHeads)} من ${formatNum(targetHeads)} رأس`;
+            
+            document.getElementById('kpi-peak-price').textContent = formatNum(peakPrice);
+            document.getElementById('kpi-total-revenue').textContent = formatNum(expectedRevenue);
+
+            // تحديث شارة الفجوة العددية وشريط التقدم
+            const gapBadge = document.getElementById('heads-gap-badge');
+            if (gapHeads > 0) {
+                gapBadge.textContent = `+${formatNum(gapHeads)} رأس للتسمين`;
+                gapBadge.className = 'text-xs sm:text-sm font-black text-amber-800 bg-amber-100 px-3 py-1 rounded-xl';
+            } else {
+                gapBadge.textContent = 'العدد مكتمل وجاهز!';
+                gapBadge.className = 'text-xs sm:text-sm font-black text-emerald-800 bg-emerald-100 px-3 py-1 rounded-xl';
+            }
+
+            const readyBarWidth = Math.min(100, (readyHeads / targetHeads) * 100);
+            const fatteningBarWidth = Math.max(0, 100 - readyBarWidth);
+            document.getElementById('progress-bar-ready').style.width = `${readyBarWidth}%`;
+            document.getElementById('progress-bar-fattening').style.width = `${fatteningBarWidth}%`;
+            document.getElementById('progress-text-label').textContent = `${formatNum(readyHeads)} جاهز / ${formatNum(gapHeads)} قيد التسمين`;
+
+            // تحديث بطاقة الحالة الذكية (Status Alert)
+            const statusCard = document.getElementById('plan-status-card');
+            const statusIcon = document.getElementById('plan-status-icon');
+            const statusBadge = document.getElementById('plan-status-badge');
+            const statusTitle = document.getElementById('plan-status-title');
+            const statusDesc = document.getElementById('plan-status-desc');
+
+            if (gapHeads === 0 && daysLeft >= 0) {
+                // الحالة 1: القطيع مكتمل وجاهز
+                statusCard.className = 'rounded-2xl p-4 sm:p-5 border transition-all bg-emerald-50 border-emerald-200';
+                statusIcon.className = 'w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5';
+                statusBadge.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-600 text-white mb-1';
+                statusBadge.textContent = 'القطيع مكتمل وجاهز للبيع';
+                statusTitle.textContent = `أنت مستعد بالكامل لموسم ${season.name}`;
+                statusDesc.textContent = `لديك ${formatNum(readyHeads)} رأس جاهز. حافظ على عليقة الثبات للحفاظ على الوزن حتى موعد البيع.`;
+            } else if (daysLeft <= 0) {
+                // الحالة 2: الموسم حلّ أو مضى
+                statusCard.className = 'rounded-2xl p-4 sm:p-5 border transition-all bg-slate-100 border-slate-300';
+                statusIcon.className = 'w-11 h-11 rounded-2xl bg-slate-600 text-white flex items-center justify-center shrink-0 mt-0.5';
+                statusBadge.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-600 text-white mb-1';
+                statusBadge.textContent = 'الموسم حالي أو منتهي';
+                statusTitle.textContent = `تاريخ الموسم المحدد (${season.name}) قد حلّ بالفعل`;
+                statusDesc.textContent = 'اختر الموسم القادم من القائمة أعلاه للبدء في تخطيط دورة تسمين جديدة.';
+            } else if (daysUntilStart > 10) {
+                // الحالة 3: لا يزال هناك وقت كافٍ قبل بدء دورة التسمين
+                statusCard.className = 'rounded-2xl p-4 sm:p-5 border transition-all bg-emerald-50 border-emerald-200';
+                statusIcon.className = 'w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5';
+                statusBadge.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-600 text-white mb-1';
+                statusBadge.textContent = 'توقيت مريح للتخطيط';
+                statusTitle.textContent = `موعد بدء التسمين المثالي: ${idealStartFormatted}`;
+                statusDesc.textContent = `متبقي ${daysUntilStart} يوماً قبل موعد إدخال ${formatNum(gapHeads)} رأس إضافي في دورة تسمين مدتها ${fatteningDays} يوماً.`;
+            } else if (daysUntilStart >= -7) {
+                // الحالة 4: يجب بدء التسمين الآن فوراً
+                statusCard.className = 'rounded-2xl p-4 sm:p-5 border transition-all bg-amber-50 border-amber-300';
+                statusIcon.className = 'w-11 h-11 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0 mt-0.5 animate-pulse';
+                statusBadge.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-600 text-white mb-1';
+                statusBadge.textContent = 'تنبيه: ابدأ التسمين الآن!';
+                statusTitle.textContent = `حان وقت إدخال ${formatNum(gapHeads)} رأس في دورة التسمين فوراً`;
+                statusDesc.textContent = `موعد البدء المثالي هو ${idealStartFormatted} لتصل المواشي للوزن المثالي قبل ذروة ${season.name}.`;
+            } else {
+                // الحالة 5: متأخر عن دورة التسمين الكاملة
+                statusCard.className = 'rounded-2xl p-4 sm:p-5 border transition-all bg-rose-50 border-rose-200';
+                statusIcon.className = 'w-11 h-11 rounded-2xl bg-rose-600 text-white flex items-center justify-center shrink-0 mt-0.5';
+                statusBadge.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-600 text-white mb-1';
+                statusBadge.textContent = 'متأخر عن الدورة الكاملة';
+                statusTitle.textContent = `تجاوزت موعد البدء (${idealStartFormatted}) بـ ${Math.abs(daysUntilStart)} يوماً`;
+                statusDesc.textContent = `ننصح بشراء مواشي نصف مسمنة (أوزان متقدمة) لتعويض فارق الـ ${formatNum(gapHeads)} رأس قبل حلول الموسم.`;
+            }
+        }
+
+        /**
+         * ============================================================================
+         * 5. مستمعات الأحداث والتمرير بالسحب (Event Listeners & Drag-to-Scroll)
+         * ============================================================================
+         */
+        // التبديل بين فئات المواشي
+        document.querySelectorAll('.livestock-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const type = btn.getAttribute('data-type');
+                if (type === currentLivestock) return;
+
+                currentLivestock = type;
+                document.querySelectorAll('.livestock-btn').forEach(b => {
+                    b.className = 'livestock-btn flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all';
+                });
+                btn.className = 'livestock-btn active flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-olive-700 text-white shadow-sm';
+
+                renderSeasonChart();
+                calculateFatteningPlan();
+            });
+        });
+
+        // تحديث الحسابات عند تغيير المدخلات
+        simDateInput.addEventListener('change', () => {
+            populateSeasonsDropdown();
+            calculateFatteningPlan();
+        });
+        targetSeasonSelect.addEventListener('change', () => {
+            const season = majorSeasons.find(s => s.id === targetSeasonSelect.value);
+            if (season) {
+                selectedMonthIdx = season.peakMonthIndex;
+                renderSeasonChart();
+            }
+            calculateFatteningPlan();
+        });
+        readyHeadsInput.addEventListener('input', calculateFatteningPlan);
+        targetHeadsInput.addEventListener('input', calculateFatteningPlan);
+        fatteningDaysInput.addEventListener('input', calculateFatteningPlan);
+
+        // السحب بالماوس للتمرير الأفقي في المخطط
+        let isDragging = false;
+        let startX = 0;
+        let initialScrollLeft = 0;
+
+        chartScrollArea.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            startX = e.pageX - chartScrollArea.offsetLeft;
+            initialScrollLeft = chartScrollArea.scrollLeft;
+        });
+        chartScrollArea.addEventListener('mouseleave', () => { isDragging = false; });
+        chartScrollArea.addEventListener('mouseup', () => { isDragging = false; });
+        chartScrollArea.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            e.preventDefault();
+            const x = e.pageX - chartScrollArea.offsetLeft;
+            const walk = (x - startX) * 1.6;
+            chartScrollArea.scrollLeft = initialScrollLeft - walk;
+        });
+
+        // أزرار التمرير السريع يميناً ويساراً
+        document.getElementById('scroll-right-btn').addEventListener('click', () => {
+            chartScrollArea.scrollBy({ left: 320, behavior: 'smooth' });
+        });
+        document.getElementById('scroll-left-btn').addEventListener('click', () => {
+            chartScrollArea.scrollBy({ left: -320, behavior: 'smooth' });
+        });
+
+        // التهيئة الأولية عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', () => {
+            populateSeasonsDropdown();
+            renderSeasonChart();
+            calculateFatteningPlan();
+        });
+    </script>
+</body>
+</html>

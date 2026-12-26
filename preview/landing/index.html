@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173f35">
+  <meta name="description" content="الحظيرة — منظومة متكاملة لإدارة مزرعتك عن بُعد ومتابعة القطيع وفريق العمل والإنتاج والمصروفات.">
+  <title>الحظيرة — حظيرتك بين يديك</title>
+  <link rel="preload" href="assets/tajawal-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pricing.css">
+  <script type="module" src="app.js" nonce="__CSP_NONCE__"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-ar="انتقل إلى المحتوى" data-en="Skip to content">انتقل إلى المحتوى</a>
+  <svg class="symbol-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5M3 12h18"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 21V8m8 13V8m8 13V8M2 11h20M2 17h20M3 5l9-3 9 3"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5 5 0 0 0-7.1 0L12 6.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21l8.8-9.3a5 5 0 0 0 0-7.1Z"/></symbol>
+    <symbol id="i-feed" viewBox="0 0 24 24"><path d="M4 21V6h16v15H4Zm0-12h16M8 3h8M8 13h8m-8 4h5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4v11l-9 4-9-4V7Zm0 0 9 4 9-4m-9 4v11M7 5l10 4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v17h17M8 16v-4m5 4V8m5 8V5"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M19 3C7 2 2 8 5 15c7 4 15-1 14-12ZM4 21l10-11"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 1-9 6 6 0 0 1 11 2 3.5 3.5 0 0 1-1 7H7Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-6 5-6 13 0 18 6-5 6-13 0-18Z"/></symbol>
+    <symbol id="i-barn" viewBox="0 0 24 24"><path d="M3 21V10l9-7 9 7v11H3Z"/><path d="M8 21V11h8v10M1 10l11-9 11 9"/></symbol>
+    <symbol id="i-business" viewBox="0 0 24 24"><rect x="4" y="3" width="11" height="18" rx="1"/><path d="M15 9h5v12H4M8 7h3M8 11h3M8 15h3M9 21v-3"/></symbol>
+    <symbol id="i-location" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-3a7 7 0 0 1 14 0v3M17 4a4 4 0 0 1 0 8m2 3a6 6 0 0 1 3 6"/></symbol>
+    <symbol id="i-shop" viewBox="0 0 24 24"><path d="M3 10V6l2-3h14l2 3v4M4 11v10h16V11M8 21v-7h5v7M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M9 3v7m6-7v7"/></symbol>
+  </defs></svg>
+
+  <header class="topbar wrap">
+    <img class="brand-logo entrance" src="assets/logo.webp" alt="الحظيرة" width="290" height="97">
+    <nav class="header-nav" aria-label="أقسام الصفحة" data-nav-label>
+      <a href="#features" data-ar="المميزات" data-en="Features">المميزات</a>
+      <a href="#workspace" data-ar="جرّب المعاينة" data-en="Live preview">جرّب المعاينة</a>
+      <a href="#pricing" data-ar="الباقات والأسعار" data-en="Plans & pricing">الباقات والأسعار</a>
+    </nav>
+    <div class="header-actions">
+      <a class="login-button" id="landing-login" href="/?view=login" data-ar="تسجيل الدخول" data-en="Log in">تسجيل الدخول</a>
+      <button class="language-button" id="language" aria-label="Switch language to English"><svg><use href="#i-globe"/></svg><span>EN</span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow entrance" data-content-key="heroEyebrow" data-ar="قريب من مزرعتك، أينما كنت." data-en="Closer to your farm. Wherever you are.">قريب من مزرعتك، أينما كنت.</div>
+        <h1 id="hero-title" class="entrance"><span data-content-key="heroTitle" data-ar="حظيرتك" data-en="Your farm,">حظيرتك</span><br><span data-content-key="heroAccent" data-ar="بين يديك" data-en="in your hands.">بين يديك</span><i class="headline-dot"></i></h1>
+        <p class="hero-description entrance" data-content-key="heroDescription" data-ar="منظومة متكاملة لإدارة مزرعتك عن بُعد؛ تابع القطيع وفريق العمل والإنتاج والمصروفات، بدقة وكفاءة عالية." data-en="An integrated system for managing your farm remotely. Monitor your herd, team, production and expenses with precision and efficiency.">منظومة متكاملة لإدارة مزرعتك عن بُعد؛ تابع القطيع وفريق العمل والإنتاج والمصروفات، بدقة وكفاءة عالية.</p>
+        <div class="hero-actions entrance">
+          <button class="button primary" data-trial><span data-content-key="trialAction" data-ar="جرّب مجانًا 30 يومًا" data-en="Try free for 30 days">جرّب مجانًا 30 يومًا</span><svg><use href="#i-arrow"/></svg></button>
+          <a class="text-link" href="#journey"><span data-ar="اكتشف الحظيرة" data-en="Explore Alhadeera">اكتشف الحظيرة</span><svg><use href="#i-down"/></svg></a>
+        </div>
+        <div class="hero-notes entrance"><span><i></i><span data-ar="للكمبيوتر والجوال" data-en="Desktop & mobile">للكمبيوتر والجوال</span></span><span><i></i><span data-ar="تسجيل دون اتصال" data-en="Record offline">تسجيل دون اتصال</span></span></div>
+      </div>
+      <div class="hero-art entrance">
+        <img src="assets/hero.webp" srcset="assets/hero-800.webp 800w, assets/hero.webp 1536w" sizes="(max-width: 800px) 100vw, 68vw" class="farm-art" width="1536" height="1024" alt="مشهد مزرعة من طبقات الكرتون، ومتابعة المهام بالجوال" fetchpriority="high">
+        <div class="scene-note note-top"><span class="live-dot"></span><span data-ar="من الميدان، إلى قرارك" data-en="From the field to your decisions">من الميدان، إلى قرارك</span></div>
+        <div class="scene-note task-toast"><span class="toast-icon"><svg><use href="#i-check"/></svg></span><div><strong data-ar="حصة العلف، تمت" data-en="Feed ration completed">حصة العلف، تمت</strong><small data-ar="تأكيد من الميدان" data-en="Confirmed in the field">تأكيد من الميدان</small></div></div>
+        <span class="art-caption" data-ar="تصوّر توضيحي لتجربة الحظيرة" data-en="An illustration of the Alhadeera experience">تصوّر توضيحي لتجربة الحظيرة</span>
+      </div>
+    </section>
+
+    <section id="journey" class="section journey wrap">
+      <div class="section-heading reveal"><div class="eyebrow" data-ar="إدارة المزرعة" data-en="Farm management">إدارة المزرعة</div><h2><span data-ar="خطّط بثقة." data-en="Plan with confidence.">خطّط بثقة.</span><br><span class="serif-accent" data-ar="وتابع الإنجاز." data-en="Track every action.">وتابع الإنجاز.</span></h2></div>
+      <div class="journey-grid">
+        <div class="journey-steps reveal" role="tablist" aria-label="رحلة العمل">
+          <button class="journey-step is-active" role="tab" id="step-0" aria-selected="true" aria-controls="journey-panel" data-step="0"><span class="step-number">01</span><span><strong data-ar="نظّم العمل" data-en="Plan the day">نظّم العمل</strong><small data-ar="برامج عمل وحصص ومهام محددة توضّح مسؤوليات الفريق ومواعيد التنفيذ." data-en="Clear programmes, rations and tasks define team responsibilities and scheduled times.">برامج عمل وحصص ومهام محددة توضّح مسؤوليات الفريق ومواعيد التنفيذ.</small></span><svg><use href="#i-arrow"/></svg></button>
+          <button class="journey-step" role="tab" id="step-1" aria-selected="false" aria-controls="journey-panel" tabindex="-1" data-step="1"><span class="step-number">02</span><span><strong data-ar="تابع التنفيذ" data-en="Follow the work">تابع التنفيذ</strong><small data-ar="تسجيل ميداني مباشر للإجراءات، مع الوصول لسجلات الحيوان والحظيرة بمسح QR." data-en="Record actions in the field and access animal and pen records by scanning their QR codes.">تسجيل ميداني مباشر للإجراءات، مع الوصول لسجلات الحيوان والحظيرة بمسح QR.</small></span><svg><use href="#i-arrow"/></svg></button>
+          <button class="journey-step" role="tab" id="step-2" aria-selected="false" aria-controls="journey-panel" tabindex="-1" data-step="2"><span class="step-number">03</span><span><strong data-ar="اعرف النتائج" data-en="See the results">اعرف النتائج</strong><small data-ar="تقارير للإنتاج والتكاليف والأداء لكل صنف، تساعدك على اتخاذ قرارات مدروسة." data-en="Production, cost and performance reports for each species support informed decisions.">تقارير للإنتاج والتكاليف والأداء لكل صنف، تساعدك على اتخاذ قرارات مدروسة.</small></span><svg><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="journey-picture reveal" id="journey-panel" role="tabpanel" aria-labelledby="step-0"><img src="assets/workflow-tablet-v3.webp" srcset="assets/workflow-tablet-v3-800.webp 800w, assets/workflow-tablet-v3.webp 1536w" sizes="(max-width: 800px) 100vw, 68vw" width="1536" height="1024" alt="عامل عربي يتابع ملف الحيوان ويؤكد المهام بجهاز لوحي" loading="lazy"><div class="journey-caption" aria-live="polite"><span class="mini-label" data-ar="هكذا تترابط التفاصيل" data-en="Every detail connects">هكذا تترابط التفاصيل</span><strong id="journey-text">برامج تشغيل واضحة ومهام محددة.</strong><span class="caption-rule"></span></div></div>
+      </div>
+    </section>
+
+    <section class="section story-section story-section--reverse wrap" id="production" aria-labelledby="production-title">
+      <div class="story-copy reveal">
+        <div class="eyebrow" data-ar="الإنتاج" data-en="Production">الإنتاج</div>
+        <h2 id="production-title"><span data-content-key="productionTitle" data-ar="إنتاج مزرعتك،" data-en="Your farm’s production,">إنتاج مزرعتك،</span><br><span class="serif-accent" data-content-key="productionAccent" data-ar="أمام عينيك." data-en="clearly in view.">أمام عينيك.</span></h2>
+        <p class="story-description" data-content-key="productionDescription" data-ar="استثمر موارد مزرعتك وعزّز عوائدك؛ تابع إنتاج الحليب والأسمدة وسائر المنتجات حسب الصنف، وتحكّم بالكميات المتاحة للبيع وأحجام العبوات وأسعارها، مع متابعة جاهزية حيواناتك للبيع." data-en="Make more of your farm’s resources and grow your returns. Follow milk, fertiliser and other products by species, manage available quantities, pack sizes and prices, and keep track of animals ready for sale.">استثمر موارد مزرعتك وعزّز عوائدك؛ تابع إنتاج الحليب والأسمدة وسائر المنتجات حسب الصنف، وتحكّم بالكميات المتاحة للبيع وأحجام العبوات وأسعارها، مع متابعة جاهزية حيواناتك للبيع.</p>
+        <p class="story-plan"><span class="story-plan-dot" aria-hidden="true"></span><span data-ar="الإنتاج مشمول في جميع الباقات" data-en="Production is included in every plan">الإنتاج مشمول في جميع الباقات</span></p>
+        <a class="text-link story-link" href="#pricing"><span data-ar="اكتشف الباقة المناسبة" data-en="Find your plan">اكتشف الباقة المناسبة</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="story-art reveal"><img src="assets/production-v5.webp" srcset="assets/production-v5-800.webp 800w, assets/production-v5.webp 1536w" sizes="(max-width: 800px) 100vw, 68vw" width="1536" height="1024" alt="مزارعة بشعر متوسط الطول وكاب وملابس عمل وبوت مطاطي طويل تحلب بقرة داخل الحظيرة" data-alt-ar="مزارعة بشعر متوسط الطول وكاب وملابس عمل وبوت مطاطي طويل تحلب بقرة داخل الحظيرة" data-alt-en="A female farmer with medium-length hair, a cap, overalls and tall rubber boots milking a cow inside the barn" loading="lazy"></div>
+    </section>
+
+    <section class="section story-section wrap" id="sales" aria-labelledby="sales-title">
+      <div class="story-copy reveal">
+        <div class="eyebrow" data-ar="المبيعات" data-en="Sales">المبيعات</div>
+        <h2 id="sales-title"><span data-content-key="salesTitle" data-ar="من مزرعتك إلى عميلك،" data-en="From your farm to your customer,">من مزرعتك إلى عميلك،</span><br><span class="serif-accent" data-content-key="salesAccent" data-ar="بسهولة." data-en="with ease.">بسهولة.</span></h2>
+        <p class="story-description" data-content-key="salesDescription" data-ar="أدر مبيعات حيواناتك ومنتجات مزرعتك، وتابع عوائدك وما يتوفر للبيع، مع فواتير واضحة وتجربة سهلة لك ولعملائك." data-en="Manage sales of your livestock and farm products, follow your returns and what is available to sell, and give your customers a simple experience with clear invoices.">أدر مبيعات حيواناتك ومنتجات مزرعتك، وتابع عوائدك وما يتوفر للبيع، مع فواتير واضحة وتجربة سهلة لك ولعملائك.</p>
+        <p class="story-plan"><span class="story-plan-dot" aria-hidden="true"></span><span data-ar="متاح بإضافة وحدة المبيعات" data-en="Available with the optional sales add-on">متاح بإضافة وحدة المبيعات</span></p>
+        <a class="text-link story-link" href="#pricing"><span data-ar="اكتشف الباقة المناسبة" data-en="Find your plan">اكتشف الباقة المناسبة</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="story-art reveal"><img src="assets/sales-v6.webp" srcset="assets/sales-v6-800.webp 800w, assets/sales-v6.webp 1536w" sizes="(max-width: 800px) 100vw, 68vw" width="1536" height="1024" alt="منفذ بيع بطابع خليجي تراثي، وبائع بغترة بيضاء وكندورة بأكمام كاملة يسلّم منتجات المزرعة لعميلة" data-alt-ar="منفذ بيع بطابع خليجي تراثي، وبائع بغترة بيضاء وكندورة بأكمام كاملة يسلّم منتجات المزرعة لعميلة" data-alt-en="A traditional Gulf-style farm shop with a seller in a white headscarf and full-sleeved kandura handing products to a customer" loading="lazy"></div>
+    </section>
+
+    <section class="section features wrap" id="features">
+      <div class="section-heading split-heading reveal"><div><div class="eyebrow" data-ar="حلول رقمية لأعمال المزرعة." data-en="Digital tools for daily farm operations.">حلول رقمية لأعمال المزرعة.</div><h2 data-ar="منظومة متكاملة لكل تفاصيل مزرعتك." data-en="An integrated system for every part of your farm.">منظومة متكاملة لكل تفاصيل مزرعتك.</h2></div><p data-ar="اختر الأدوات التي تدعم أعمالك اليوم، ووسّع نطاقها مع نمو مزرعتك." data-en="Choose the tools your operation needs today and expand as your farm grows.">اختر الأدوات التي تدعم أعمالك اليوم، ووسّع نطاقها مع نمو مزرعتك.</p></div>
+      <div class="feature-list">
+        <button class="feature-row reveal" data-feature="herd"><span class="feature-icon"><svg><use href="#i-pen"/></svg></span><span><strong data-ar="القطيع والحظائر" data-en="Herd & pens">القطيع والحظائر</strong><small data-ar="إدارة متكاملة لسجلات القطيع والحظائر، مع متابعة الأوزان وحركة الحيوانات." data-en="Manage herd and pen records, with animal weights and movements in one place.">إدارة متكاملة لسجلات القطيع والحظائر، مع متابعة الأوزان وحركة الحيوانات.</small></span><svg class="feature-arrow"><use href="#i-arrow"/></svg></button>
+        <button class="feature-row reveal" data-feature="health"><span class="feature-icon"><svg><use href="#i-heart"/></svg></span><span><strong data-ar="حماية الإنتاجية والرعاية البيطرية" data-en="Productivity & veterinary care">حماية الإنتاجية والرعاية البيطرية</strong><small data-ar="جدولة التحصينات ومتابعة العلاجات وفترات سحب الأدوية لدعم صحة القطيع وسلامة الإنتاج." data-en="Schedule vaccinations and track treatments and medicine withdrawal periods to support herd health and safer production.">جدولة التحصينات ومتابعة العلاجات وفترات سحب الأدوية لدعم صحة القطيع وسلامة الإنتاج.</small></span><svg class="feature-arrow"><use href="#i-arrow"/></svg></button>
+        <button class="feature-row reveal" data-feature="feed"><span class="feature-icon"><svg><use href="#i-feed"/></svg></span><span><strong data-ar="الأعلاف والمخزون" data-en="Feed & inventory">الأعلاف والمخزون</strong><small data-ar="تنظيم الحصص الغذائية ومواعيد صرفها، ومتابعة المخزون بالتنبيه قبل النفاد." data-en="Organise ration schedules and stock usage, with alerts before supplies run out.">تنظيم الحصص الغذائية ومواعيد صرفها، ومتابعة المخزون بالتنبيه قبل النفاد.</small></span><svg class="feature-arrow"><use href="#i-arrow"/></svg></button>
+        <button class="feature-row reveal" data-feature="purchases"><span class="feature-icon"><svg><use href="#i-box"/></svg></span><span><strong data-ar="الموردون والمشتريات" data-en="Suppliers & purchasing">الموردون والمشتريات</strong><small data-ar="إدارة مورديك وطلبات الشراء بسهولة، من تأكيد الطلب حتى فحص الشحنة واستلامها." data-en="Manage suppliers and purchasing, from order confirmation to shipment inspection and receipt.">إدارة مورديك وطلبات الشراء بسهولة، من تأكيد الطلب حتى فحص الشحنة واستلامها.</small></span><svg class="feature-arrow"><use href="#i-arrow"/></svg></button>
+        <button class="feature-row reveal" data-feature="production"><span class="feature-icon"><svg><use href="#i-leaf"/></svg></span><span><strong data-ar="الإنتاج والمبيعات" data-en="Production & sales">الإنتاج والمبيعات</strong><small data-ar="متابعة الإنتاج وتنظيم بيع الحيوانات والمنتجات، مع إصدار الفواتير من شاشة واحدة." data-en="Track production and manage livestock and product sales, with invoices from a single screen.">متابعة الإنتاج وتنظيم بيع الحيوانات والمنتجات، مع إصدار الفواتير من شاشة واحدة.</small></span><svg class="feature-arrow"><use href="#i-arrow"/></svg></button>
+        <button class="feature-row reveal" data-feature="reports"><span class="feature-icon"><svg><use href="#i-chart"/></svg></span><span><strong data-ar="المصروفات والتقارير" data-en="Expenses & insights">المصروفات والتقارير</strong><small data-ar="رؤية مالية أوضح للإيرادات والمصروفات ومقارنة التكاليف المسجلة لكل صنف." data-en="A clearer view of revenue and expenses, with recorded cost comparisons for each species.">رؤية مالية أوضح للإيرادات والمصروفات ومقارنة التكاليف المسجلة لكل صنف.</small></span><svg class="feature-arrow"><use href="#i-arrow"/></svg></button>
+      </div>
+    </section>
+
+    <section class="workspace-section" id="workspace">
+      <div class="wrap workspace-grid">
+        <div class="workspace-copy reveal"><div class="eyebrow" data-ar="من المكتب إلى الميدان." data-en="From the office to the field.">من المكتب إلى الميدان.</div><h2><span data-ar="إدارة رقمية سهلة" data-en="Simple digital management">إدارة رقمية سهلة</span><br><span class="soft-text" data-ar="للميدان" data-en="for the field">للميدان</span></h2><p data-ar="سجّل حركة القطيع والأوزان والأعلاف من هاتفك الجوال بسهولة، دون الحاجة إلى خطوات تقنية معقدة أو أجهزة مكتبية، مع دعم تسجيل الإجراءات دون اتصال." data-en="Record herd movements, weights and feed from your phone, without complex technical steps or a desktop computer, with support for offline recording.">سجّل حركة القطيع والأوزان والأعلاف من هاتفك الجوال بسهولة، دون الحاجة إلى خطوات تقنية معقدة أو أجهزة مكتبية، مع دعم تسجيل الإجراءات دون اتصال.</p><div class="view-switch" role="group" aria-label="نوع المعاينة"><button class="active" data-view="desk" aria-pressed="true" data-ar="لوحة المكتب" data-en="Office view">لوحة المكتب</button><button data-view="field" aria-pressed="false" data-ar="وضع الميدان" data-en="Field mode">وضع الميدان</button></div><p class="workspace-footnote"><svg><use href="#i-cloud"/></svg><span data-ar="سجّل دون اتصال، وزامن عند فتح التطبيق مع توفر الإنترنت." data-en="Record offline. Sync when the app is open and connected.">سجّل دون اتصال، وزامن عند فتح التطبيق مع توفر الإنترنت.</span></p></div>
+        <div class="workspace-demo reveal">
+          <div class="demo-window" id="demo-window"><div class="window-top"><div class="window-dots"><i></i><i></i><i></i></div><img class="window-brand-logo" src="assets/logo.webp" width="92" height="31" alt="الحظيرة"><span class="demo-live"><i></i><span data-ar="معاينة" data-en="Demo">معاينة</span></span></div><div class="demo-content"><div class="demo-title"><div><small data-ar="نظرة على اليوم" data-en="Your day at a glance">نظرة على اليوم</small><h3 id="demo-heading">صباح الخير، يومك أوضح.</h3></div><span class="demo-scan"><svg><use href="#i-scan"/></svg></span></div><div class="demo-stats" id="demo-stats"><div><span data-ar="رؤوس القطيع" data-en="Herd size">رؤوس القطيع</span><strong>248</strong><small data-ar="الضأن والماعز" data-en="Sheep & goats">الضأن والماعز</small></div><div><span data-ar="إنجاز اليوم" data-en="Today’s progress">إنجاز اليوم</span><strong id="demo-percent">33%</strong><div class="progress-track"><i id="demo-progress"></i></div></div></div><div class="task-heading"><strong data-ar="مهام اليوم" data-en="Today’s tasks">مهام اليوم</strong><small data-ar="جرّب تأكيد مهمة" data-en="Try completing a task">جرّب تأكيد مهمة</small></div><div class="demo-tasks"><button class="demo-task completed" data-task="0" aria-pressed="true"><span class="task-check"><svg><use href="#i-check"/></svg></span><span><strong data-ar="صرف حصة العلف" data-en="Distribute feed ration">صرف حصة العلف</strong><small data-ar="حظيرة النمو · 07:00" data-en="Growth pen · 07:00">حظيرة النمو · 07:00</small></span><span class="task-tag" data-ar="تم" data-en="Done">تم</span></button><button class="demo-task" data-task="1" aria-pressed="false"><span class="task-check"><svg><use href="#i-check"/></svg></span><span><strong data-ar="متابعة الوزن" data-en="Record weight">متابعة الوزن</strong><small data-ar="حظيرة التسمين · 09:00" data-en="Fattening pen · 09:00">حظيرة التسمين · 09:00</small></span><span class="task-tag" data-ar="مستحق" data-en="Due">مستحق</span></button><button class="demo-task" data-task="2" aria-pressed="false"><span class="task-check"><svg><use href="#i-check"/></svg></span><span><strong data-ar="تنظيف المشارب" data-en="Clean water troughs">تنظيف المشارب</strong><small data-ar="حظيرة الإرضاع · 10:00" data-en="Nursing pen · 10:00">حظيرة الإرضاع · 10:00</small></span><span class="task-tag" data-ar="مستحق" data-en="Due">مستحق</span></button></div></div></div>
+          <p class="demo-caption" data-ar="تجربة توضيحية تفاعلية، ببيانات مثال فقط." data-en="An interactive illustration using sample data only.">تجربة توضيحية تفاعلية، ببيانات مثال فقط.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="getting-started wrap" id="getting-started" aria-labelledby="start-title">
+      <div class="section-heading centered reveal"><div class="eyebrow" data-ar="بداية بسيطة" data-en="A simple start">بداية بسيطة</div><h2 id="start-title" data-content-key="startTitle" data-ar="ثلاث خطوات، وتبدأ المتابعة." data-en="Three steps to start following your farm.">ثلاث خطوات، وتبدأ المتابعة.</h2></div>
+      <ol class="start-steps reveal"><li><span class="start-number">01</span><strong data-ar="سجّل مزرعتك" data-en="Set up your farm">سجّل مزرعتك</strong><p data-ar="أضف بيانات المزرعة وموقعها." data-en="Add your farm’s details and location.">أضف بيانات المزرعة وموقعها.</p></li><li><span class="start-number">02</span><strong data-ar="أضف قطيعك وفريقك" data-en="Add your herd and team">أضف قطيعك وفريقك</strong><p data-ar="أدخل السجلات أو استورد ملفك، وحدد أدوار الفريق." data-en="Enter records or import your file, then assign team roles.">أدخل السجلات أو استورد ملفك، وحدد أدوار الفريق.</p></li><li><span class="start-number">03</span><strong data-ar="ابدأ يومك بوضوح" data-en="Start each day with clarity">ابدأ يومك بوضوح</strong><p data-ar="نظّم المهام، وتابع الإنجاز والنتائج." data-en="Plan tasks and follow progress and results.">نظّم المهام، وتابع الإنجاز والنتائج.</p></li></ol>
+    </section>
+
+    <section class="section pricing wrap" id="pricing">
+      <div class="section-heading centered reveal"><div class="eyebrow" data-ar="على مقاس مزرعتك" data-en="Made to fit your farm">على مقاس مزرعتك</div><h2 data-content-key="pricingTitle" data-ar="اختر ما يناسب مزرعتك" data-en="Find the right fit for your farm">اختر ما يناسب مزرعتك</h2></div>
+      <div class="pricing-grid" id="pricing-grid" aria-live="polite"></div>
+      <div class="sales-option"><span class="sales-icon"><svg aria-hidden="true"><use href="#i-shop"/></svg></span><div class="sales-copy"><h3 data-ar="أضف المبيعات إلى باقتك" data-en="Add sales to your plan">أضف المبيعات إلى باقتك</h3><p data-ar="بع حيواناتك ومنتجاتك، وتابع عوائدك · يشمل منفذ بيع واحدًا" data-en="Sell your livestock and products, and track revenue · Includes one sales outlet">بع حيواناتك ومنتجاتك، وتابع عوائدك · يشمل منفذ بيع واحدًا</p></div><div class="sales-price"><strong>24.92</strong><span data-ar="درهم / شهر" data-en="AED / month">درهم / شهر</span><small data-ar="299 درهم سنويًا · يُدفع سنويًا (مشمولة في باقة الأعمال)" data-en="AED 299 / year · Billed annually (included in Business)">299 درهم سنويًا · يُدفع سنويًا (مشمولة في باقة الأعمال)</small></div><label class="sales-toggle"><input id="include-sales" type="checkbox" role="switch" aria-label="إضافة وحدة المبيعات"><span class="switch-track" aria-hidden="true"></span><span id="sales-switch-label">إضافة</span></label></div>
+      <div class="addons"><h3 class="addons-title" data-ar="إضافات على قدر احتياجك" data-en="A little more, when you need it">إضافات على قدر احتياجك</h3><div class="addons-grid">
+        <div class="addon-item" data-addon="sites"><span class="addon-icon"><svg aria-hidden="true"><use href="#i-location"/></svg></span><div class="addon-copy"><strong data-ar="موقع إضافي" data-en="Extra location">موقع إضافي</strong><div class="addon-price"><b>16.58</b><span data-ar="درهم / شهر" data-en="AED / month">درهم / شهر</span></div><small data-ar="199 درهم سنويًا للموقع" data-en="AED 199 / year per location">199 درهم سنويًا للموقع</small></div><div class="addon-stepper"><button type="button" data-adjust="extra-sites" data-delta="-1" aria-label="موقع إضافي: تقليل">−</button><input type="number" min="0" max="100000" step="1" value="0" id="extra-sites" inputmode="numeric" aria-label="موقع إضافي"><button type="button" data-adjust="extra-sites" data-delta="1" aria-label="موقع إضافي: زيادة">+</button></div></div>
+        <div class="addon-item" data-addon="outlets"><span class="addon-icon"><svg aria-hidden="true"><use href="#i-shop"/></svg></span><div class="addon-copy"><strong data-ar="منفذ بيع إضافي" data-en="Extra sales outlet">منفذ بيع إضافي</strong><div class="addon-price"><b>16.58</b><span data-ar="درهم / شهر" data-en="AED / month">درهم / شهر</span></div><small data-ar="199 درهم سنويًا للمنفذ" data-en="AED 199 / year per outlet">199 درهم سنويًا للمنفذ</small><em data-ar="مع تفعيل المبيعات أو باقة الأعمال" data-en="With sales add-on or Business plan">مع تفعيل المبيعات أو باقة الأعمال</em></div><div class="addon-stepper"><button type="button" data-adjust="extra-outlets" data-delta="-1" aria-label="منفذ بيع إضافي: تقليل">−</button><input type="number" min="0" max="100000" step="1" value="0" id="extra-outlets" inputmode="numeric" aria-label="منفذ بيع إضافي"><button type="button" data-adjust="extra-outlets" data-delta="1" aria-label="منفذ بيع إضافي: زيادة">+</button></div></div>
+        <div class="addon-item" data-addon="users"><span class="addon-icon"><svg aria-hidden="true"><use href="#i-users"/></svg></span><div class="addon-copy"><strong data-ar="5 مستخدمين إضافيين" data-en="5 extra users">5 مستخدمين إضافيين</strong><div class="addon-price"><b>8.25</b><span data-ar="درهم / شهر" data-en="AED / month">درهم / شهر</span></div><small data-ar="99 درهم سنويًا للمجموعة" data-en="AED 99 / year per pack">99 درهم سنويًا للمجموعة</small></div><div class="addon-stepper"><button type="button" data-adjust="extra-users" data-delta="-1" aria-label="5 مستخدمين إضافيين: تقليل">−</button><input type="number" min="0" max="100000" step="1" value="0" id="extra-users" inputmode="numeric" aria-label="5 مستخدمين إضافيين"><button type="button" data-adjust="extra-users" data-delta="1" aria-label="5 مستخدمين إضافيين: زيادة">+</button></div></div>
+      </div></div>
+      <div class="pricing-notes"><button class="text-link" data-dialog="custom"><span data-ar="أكثر من 1,000 رأس؟ اطلب عرضًا خاصًا" data-en="More than 1,000 head? Request a tailored offer">أكثر من 1,000 رأس؟ اطلب عرضًا خاصًا</span><svg><use href="#i-arrow"/></svg></button></div>
+      <div class="pricing-faq reveal" aria-labelledby="faq-title"><div><div class="eyebrow" data-ar="قبل أن تبدأ" data-en="Before you begin">قبل أن تبدأ</div><h2 id="faq-title" data-content-key="faqTitle" data-ar="إجابات تساعدك على الاختيار." data-en="Answers to help you choose.">إجابات تساعدك على الاختيار.</h2></div><div><div id="landing-faq"></div><button class="text-link faq-more" data-dialog="faq" data-ar="جميع الأسئلة الشائعة" data-en="All frequently asked questions">جميع الأسئلة الشائعة</button></div></div>
+    </section>
+
+    <section class="closing wrap reveal"><div class="closing-line"></div><svg class="closing-icon"><use href="#i-pen"/></svg><h2 data-content-key="closingTitle" data-ar="ابدأ إدارة مزرعتك عن بُعد." data-en="Start managing your farm remotely.">ابدأ إدارة مزرعتك عن بُعد.</h2><button class="button primary" data-trial><span data-ar="ابدأ تجربتك المجانية" data-en="Start your free trial">ابدأ تجربتك المجانية</span><svg><use href="#i-arrow"/></svg></button><small data-ar="اكتشف أدوات الحظيرة مع تجربة مجانية لمدة 30 يومًا." data-en="Explore Alhadeera’s tools with a 30-day free trial.">اكتشف أدوات الحظيرة مع تجربة مجانية لمدة 30 يومًا.</small></section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-landscape" aria-hidden="true"></div>
+    <div class="wrap footer-main">
+      <div class="footer-brand"><p data-ar="تفاصيل مزرعتك، أقرب إليك." data-en="Your farm’s details, closer to you.">تفاصيل مزرعتك، أقرب إليك.</p></div>
+      <nav aria-label="روابط التذييل"><button data-dialog="about" data-ar="من نحن" data-en="About us">من نحن</button><button data-dialog="faq" data-ar="الأسئلة الشائعة" data-en="FAQs">الأسئلة الشائعة</button><button data-dialog="contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</button><button data-dialog="privacy" data-ar="سياسة الخصوصية" data-en="Privacy">سياسة الخصوصية</button><button data-dialog="terms" data-ar="شروط الاستخدام" data-en="Terms">شروط الاستخدام</button></nav>
+    </div>
+    <div class="wrap footer-bottom"><span data-ar="الحظيرة · إدارة المزرعة، ببساطة" data-en="Alhadeera · Farm management, made simpler">الحظيرة · إدارة المزرعة، ببساطة</span><span class="preview-label" data-ar="معاينة تفاعلية للتصميم" data-en="Interactive design preview">معاينة تفاعلية للتصميم</span></div>
+  </footer>
+
+  <dialog id="modal" aria-labelledby="modal-title"><button class="modal-close" aria-label="إغلاق"><svg><use href="#i-close"/></svg></button><div class="modal-icon"><svg><use href="#i-pen"/></svg></div><h2 id="modal-title"></h2><div id="modal-body"></div></dialog>
+  <div class="status-toast" id="status-toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+.subscription-return{min-height:100vh;background:#f6f3ed;color:#18372b}
+.return-top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px max(24px,calc((100vw - 1250px)/2));background:#fffefa;border-bottom:1px solid #e7e8e2}
+.return-top img{display:block;object-fit:contain}.return-main{max-width:1250px;margin:auto;padding:48px 24px 80px}
+.return-card{max-width:640px;margin:30px auto 0;padding:40px;border:1px solid #e7e8e2;border-radius:24px;background:#fff;box-shadow:var(--card-shadow);text-align:center}
+.return-symbol{display:grid;place-items:center;margin:0 auto 20px;width:70px;height:70px;border-radius:22px;background:#edf3ed;color:#2d6a4f}.return-symbol svg{width:36px;height:36px}
+.return-card>.sub-badge{margin:auto}.return-card h1{font-size:30px;line-height:1.5;margin:18px 0 10px;font-weight:800}.return-card p{font-size:16px;line-height:1.9;color:#617269}
+.return-dates{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;padding:18px 0;font-size:14px;color:#53685c}.return-data-note{padding:16px;border-radius:14px;background:#f8faf7;font-size:14px!important}
+.return-card>.save-pen{display:inline-flex;gap:18px;align-items:center;justify-content:center;min-height:48px;min-width:220px;margin-top:16px;background:linear-gradient(to left,#184e38,#0f3324);box-shadow:0 6px 18px #14382c26;transition:transform .18s,box-shadow .18s}.return-card>.save-pen:hover{transform:translateY(-2px);box-shadow:0 9px 22px #14382c38}
+#return-message{max-width:720px;margin:20px auto;line-height:1.8;text-align:center}#settings-subscription-panel{margin-top:30px}.subscription-return .sub-layout{min-width:0}.subscription-return .feed-dialog{max-width:min(700px,calc(100vw - 32px))}
+@media(max-width:600px){.return-main{padding:20px 14px 50px}.return-top{padding:14px 18px}.return-card{margin-top:18px;padding:28px 20px}.return-card h1{font-size:25px}.return-card>.save-pen{width:100%}.return-dates{flex-direction:column;gap:10px}}
+@media(prefers-reduced-motion:reduce){.return-card>.save-pen{transition:none}.return-card>.save-pen:hover{transform:none}}

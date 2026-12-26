@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1e1916">
+    <meta name="description" content="الدليل الإرشادي النصي والبصري الكامل لإعداد وتشغيل مزرعتك على منصة الحظيرة خطوة بخطوة.">
+    <title>الحظيرة | دليل المستخدم خطوة بخطوة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preload" href="/landing/assets/tajawal-regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="/landing/assets/tajawal-bold.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        brand: ['Tajawal', 'Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        stoneware: {
+                            50: '#faf8f5',
+                            100: '#f4f0ea',
+                            200: '#ece5dc',
+                            300: '#e2d8cb',
+                            400: '#cfc2b2',
+                        },
+                        espresso: {
+                            950: '#15110f',
+                            900: '#1e1916',
+                            800: '#2b241f',
+                            700: '#3f352e',
+                            600: '#5a4e45',
+                            500: '#786b61',
+                            400: '#9c8f84',
+                        },
+                        terracotta: {
+                            700: '#8f411e',
+                            600: '#b45a2e',
+                            500: '#cb6f42',
+                            400: '#d89364',
+                            200: '#ebd2c3',
+                            100: '#f8ece5',
+                            50: '#fcf5f0',
+                        },
+                        bronze: {
+                            500: '#c79355',
+                            200: '#ead8be',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @font-face {
+            font-family: 'Tajawal';
+            src: url('/landing/assets/tajawal-regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Tajawal';
+            src: url('/landing/assets/tajawal-medium.ttf') format('truetype');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Tajawal';
+            src: url('/landing/assets/tajawal-bold.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            background-color: #faf8f5;
+            color: #1e1916;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+        .headline-balance { text-wrap: balance; }
+
+        .guide-stage-nav {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .guide-stage-nav::-webkit-scrollbar { display: none; }
+
+        .guide-step-card {
+            scroll-margin-top: 120px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .guide-step-card:hover {
+            border-color: #d89364;
+            box-shadow: 0 14px 32px rgba(30, 25, 22, 0.06);
+        }
+
+        .nav-page-link {
+            position: relative;
+            transition: color 0.2s ease;
+        }
+        .nav-page-link.is-active {
+            color: #1e1916;
+            font-weight: 700;
+        }
+        .nav-page-link.is-active::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            left: 0;
+            bottom: -6px;
+            height: 2px;
+            background: #b45a2e;
+            border-radius: 2px;
+        }
+
+        .stage-anchor {
+            scroll-margin-top: 96px;
+        }
+
+        .map-grid-bg {
+            background-color: #f4efe7;
+            background-image:
+                linear-gradient(to right, rgba(180, 90, 46, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(180, 90, 46, 0.08) 1px, transparent 1px);
+            background-size: 22px 22px;
+        }
+
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+        details[open] summary .faq-chevron { transform: rotate(180deg); }
+
+        .landing-policy-meta {
+            margin: 0 0 0.25rem;
+            padding: 0.55rem 0.75rem;
+            border-radius: 0.75rem;
+            background: #faf7f3;
+            border: 1px solid #e7dfd4;
+            color: #6b5d52;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .landing-policy-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.4rem 0;
+            font-size: 0.8125rem;
+            border: 1px solid #e7dfd4;
+            border-radius: 0.75rem;
+            overflow: hidden;
+        }
+        .landing-policy-table th,
+        .landing-policy-table td {
+            padding: 0.55rem 0.7rem;
+            border-bottom: 1px solid #efe8de;
+            text-align: right;
+            vertical-align: top;
+        }
+        .landing-policy-table th {
+            background: #faf7f3;
+            color: #1e1916;
+            font-weight: 800;
+        }
+        .landing-policy-table tbody tr:last-child td { border-bottom: 0; }
+        .policy-scroll-clean {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
+        }
+        .policy-scroll-clean::-webkit-scrollbar { display: none; }
+        .landing-policy-tab {
+            padding: 0.45rem 0.75rem;
+            border-radius: 0.65rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #6b5d52;
+            background: transparent;
+            border: 1px solid transparent;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+        }
+        .landing-policy-tab:hover { color: #1e1916; background: #f3ede5; }
+        .landing-policy-tab.is-active {
+            color: #1e1916;
+            background: #ffffff;
+            border-color: #dfd4c7;
+            box-shadow: 0 1px 2px rgba(30, 25, 22, 0.06);
+        }
+        .landing-policy-section {
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+            border-top: 2px solid #efe8de;
+        }
+        .landing-policy-section:first-child { padding-top: 0; margin-top: 0; border-top: 0; }
+        .landing-policy-doc-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #1e1916;
+            margin: 0 0 0.6rem;
+        }
+        .mobile-nav-link {
+            transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+        }
+        .mobile-nav-link.is-active {
+            background-color: #ffffff;
+            border-color: #e7dfd4;
+            color: #964e2a;
+            font-weight: 700;
+            box-shadow: 0 1px 2px rgba(30, 25, 22, 0.05);
+        }
+        @media (min-width: 768px) {
+            #mobile-menu-toggle, #mobile-nav-panel, #mobile-nav-backdrop {
+                display: none !important;
+            }
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #fff; }
+            .guide-step-card { break-inside: avoid; box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-stoneware-50 text-espresso-900 selection:bg-espresso-900 selection:text-stoneware-50">
+
+    <!-- Top Page Bar (Matching Landing Page Offset) -->
+    <div class="no-print fixed top-0 inset-x-0 h-[3px] bg-stoneware-200 z-50">
+        <div class="h-full bg-terracotta-600" style="width: 100%;"></div>
+    </div>
+
+    <!-- Clean 3-Zone Header (Matching Main Landing Header) -->
+    <header class="no-print sticky top-[3px] z-40 bg-stoneware-50/92 backdrop-blur-md border-b border-stoneware-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-6">
+            <!-- Zone 1: Mobile Menu Toggle + Brand Wordmark -->
+            <div class="flex items-center gap-3 shrink-0">
+                <button
+                    type="button"
+                    id="mobile-menu-toggle"
+                    onclick="toggleMobileMenu()"
+                    class="flex md:hidden w-9 h-9 rounded-xl border border-stoneware-300 bg-white/85 hover:bg-stoneware-100 text-espresso-900 items-center justify-center transition-colors cursor-pointer"
+                    aria-label="فتح القائمة"
+                    aria-expanded="false"
+                    aria-controls="mobile-nav-panel"
+                >
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-sm"></i>
+                </button>
+                <a href="/" class="flex items-center shrink-0" aria-label="الحظيرة — الرئيسية">
+                    <img src="/logo.png?v=copper" alt="الحظيرة" class="h-9 sm:h-10 w-auto object-contain" width="152" height="50" referrerPolicy="no-referrer">
+                </a>
+            </div>
+
+            <!-- Zone 2: Page Navigation -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-espresso-600" aria-label="أقسام الصفحة">
+                <a href="/" class="nav-page-link hover:text-espresso-900 whitespace-nowrap py-1">الرئيسية</a>
+                <a href="/#journey" class="nav-page-link hover:text-espresso-900 whitespace-nowrap py-1">رحلة النظام</a>
+                <a href="/#pricing" class="nav-page-link hover:text-espresso-900 whitespace-nowrap py-1">الأسعار</a>
+                <a href="/#simplicity" class="nav-page-link hover:text-espresso-900 whitespace-nowrap py-1">تواصل والبدء</a>
+                <a href="/guide" class="nav-page-link is-active hover:text-espresso-900 whitespace-nowrap py-1" aria-current="page">دليل الاستخدام</a>
+            </nav>
+
+            <!-- Zone 3: Account Actions -->
+            <div class="flex items-center gap-4 shrink-0">
+                <a href="/login" class="text-sm font-semibold text-espresso-700 hover:text-terracotta-600 transition-colors whitespace-nowrap">
+                    تسجيل الدخول
+                </a>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Panel -->
+        <div id="mobile-nav-panel" class="hidden md:hidden border-t border-stoneware-300 bg-stoneware-50/98 backdrop-blur-md shadow-xl" aria-hidden="true">
+            <nav class="max-w-7xl mx-auto px-4 py-3.5 flex flex-col gap-1.5 text-sm font-medium text-espresso-700" aria-label="قائمة الجوال">
+                <a href="/" onclick="closeMobileMenu()" class="mobile-nav-link w-full text-right px-3.5 py-2.5 rounded-xl border border-transparent hover:bg-white hover:text-espresso-900 flex items-center justify-between">
+                    <span>الرئيسية</span>
+                    <i class="fa-solid fa-chevron-left text-[10px] text-espresso-400"></i>
+                </a>
+                <a href="/#journey" onclick="closeMobileMenu()" class="mobile-nav-link w-full text-right px-3.5 py-2.5 rounded-xl border border-transparent hover:bg-white hover:text-espresso-900 flex items-center justify-between">
+                    <span>رحلة النظام</span>
+                    <i class="fa-solid fa-chevron-left text-[10px] text-espresso-400"></i>
+                </a>
+                <a href="/#pricing" onclick="closeMobileMenu()" class="mobile-nav-link w-full text-right px-3.5 py-2.5 rounded-xl border border-transparent hover:bg-white hover:text-espresso-900 flex items-center justify-between">
+                    <span>الأسعار</span>
+                    <i class="fa-solid fa-chevron-left text-[10px] text-espresso-400"></i>
+                </a>
+                <a href="/#simplicity" onclick="closeMobileMenu()" class="mobile-nav-link w-full text-right px-3.5 py-2.5 rounded-xl border border-transparent hover:bg-white hover:text-espresso-900 flex items-center justify-between">
+                    <span>تواصل والبدء</span>
+                    <i class="fa-solid fa-chevron-left text-[10px] text-espresso-400"></i>
+                </a>
+                <a href="/guide" onclick="closeMobileMenu()" class="mobile-nav-link is-active w-full text-right px-3.5 py-2.5 rounded-xl border border-transparent hover:bg-white hover:text-espresso-900 flex items-center justify-between" aria-current="page">
+                    <span class="inline-flex items-center gap-2"><i class="fa-solid fa-book-open text-xs text-terracotta-600"></i>دليل الاستخدام</span>
+                    <i class="fa-solid fa-chevron-left text-[10px] text-terracotta-600"></i>
+                </a>
+                <div class="pt-2.5 mt-1 border-t border-stoneware-200">
+                    <div class="text-[11px] font-bold text-espresso-500 px-1 mb-2">أقسام الدليل السريعة</div>
+                    <div class="grid grid-cols-2 gap-1.5 text-xs font-semibold">
+                        <a href="#stage-1" onclick="closeMobileMenu()" class="px-3 py-2 rounded-lg bg-white border border-stoneware-200 text-espresso-700 hover:border-terracotta-400">1. التأسيس والقطيع</a>
+                        <a href="#stage-2" onclick="closeMobileMenu()" class="px-3 py-2 rounded-lg bg-white border border-stoneware-200 text-espresso-700 hover:border-terracotta-400">2. الموردون والأعلاف</a>
+                        <a href="#stage-3" onclick="closeMobileMenu()" class="px-3 py-2 rounded-lg bg-white border border-stoneware-200 text-espresso-700 hover:border-terracotta-400">3. المعايير والمهام</a>
+                        <a href="#stage-4" onclick="closeMobileMenu()" class="px-3 py-2 rounded-lg bg-white border border-stoneware-200 text-espresso-700 hover:border-terracotta-400">4. الإنتاج والبيع</a>
+                        <a href="#smart-alerts" onclick="closeMobileMenu()" class="px-3 py-2 rounded-lg bg-white border border-stoneware-200 text-espresso-700 hover:border-terracotta-400">التنبيهات وطلب الطبيب</a>
+                        <a href="#ear-tags" onclick="closeMobileMenu()" class="px-3 py-2 rounded-lg bg-white border border-stoneware-200 text-espresso-700 hover:border-terracotta-400">ترقيم وطباعة QR</a>
+                        <a href="#faq" onclick="closeMobileMenu()" class="px-3 py-2 rounded-lg bg-white border border-stoneware-200 text-espresso-700 hover:border-terracotta-400">الأسئلة الشائعة</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Backdrop -->
+    <div id="mobile-nav-backdrop" onclick="closeMobileMenu()" class="no-print hidden md:hidden fixed inset-0 bg-espresso-950/30 backdrop-blur-[1px] z-30" aria-hidden="true"></div>
+
+    <!-- Guide Hero & Visual Roadmap -->
+    <section class="border-b border-stoneware-300 bg-gradient-to-b from-white to-stoneware-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8 space-y-7">
+            <div class="max-w-3xl space-y-3">
+                <div class="flex items-center gap-2.5 text-xs font-bold text-terracotta-600">
+                    <span class="w-6 h-[2px] bg-terracotta-600 inline-block"></span>
+                    <span>دليل المستخدم</span>
+                </div>
+                <h1 class="headline-balance text-3xl sm:text-4xl font-extrabold text-espresso-900 leading-tight">
+                    رحلتك الكاملة لإعداد مزرعتك على <span class="text-terracotta-600">منصة الحظيرة</span>
+                </h1>
+                <p class="text-sm sm:text-base text-espresso-600 leading-relaxed">
+                    دليل عملي مصوّر يأخذك خطوة بخطوة في 4 مراحل مترابطة؛ من تعريف المزرعة والحظائر وتسجيل القطيع، مرورًا بالموردين والمخزون والأعلاف والمهام، وحتى تحويل الإنتاج وتسعيره وبيعه في منفذ البيع.
+                </p>
+            </div>
+
+            <!-- Interactive 4-Stage Visual Roadmap -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <a href="#stage-1" class="group rounded-2xl bg-white border border-stoneware-300 hover:border-terracotta-500 p-4 transition-all flex flex-col justify-between gap-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="w-8 h-8 rounded-xl bg-espresso-900 text-stoneware-50 text-xs font-extrabold flex items-center justify-center tabular-nums">01</span>
+                        <span class="text-[11px] font-bold text-terracotta-600 tabular-nums">5 خطوات</span>
+                    </div>
+                    <div>
+                        <h2 class="text-sm font-extrabold text-espresso-900 group-hover:text-terracotta-600 transition-colors">التأسيس والقطيع والفريق</h2>
+                        <p class="text-[11px] text-espresso-500 mt-0.5 leading-relaxed">بيانات المزرعة، الموقع، الحظائر، المواشي، وصلاحيات الفريق.</p>
+                    </div>
+                </a>
+
+                <a href="#stage-2" class="group rounded-2xl bg-white border border-stoneware-300 hover:border-terracotta-500 p-4 transition-all flex flex-col justify-between gap-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="w-8 h-8 rounded-xl bg-terracotta-600 text-stoneware-50 text-xs font-extrabold flex items-center justify-center tabular-nums">02</span>
+                        <span class="text-[11px] font-bold text-terracotta-600 tabular-nums">4 خطوات</span>
+                    </div>
+                    <div>
+                        <h2 class="text-sm font-extrabold text-espresso-900 group-hover:text-terracotta-600 transition-colors">الموردون والمخزون والأعلاف</h2>
+                        <p class="text-[11px] text-espresso-500 mt-0.5 leading-relaxed">الموردون، المواد التشغيلية، الشراء والاستلام، وخلطات العليقة.</p>
+                    </div>
+                </a>
+
+                <a href="#stage-3" class="group rounded-2xl bg-white border border-stoneware-300 hover:border-terracotta-500 p-4 transition-all flex flex-col justify-between gap-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="w-8 h-8 rounded-xl bg-espresso-800 text-stoneware-50 text-xs font-extrabold flex items-center justify-center tabular-nums">03</span>
+                        <span class="text-[11px] font-bold text-terracotta-600 tabular-nums">خطوتان</span>
+                    </div>
+                    <div>
+                        <h2 class="text-sm font-extrabold text-espresso-900 group-hover:text-terracotta-600 transition-colors">المعايير وجدولة المهام</h2>
+                        <p class="text-[11px] text-espresso-500 mt-0.5 leading-relaxed">مراجعة معايير المزرعة وضبط الجداول الدورية والمستهدفات.</p>
+                    </div>
+                </a>
+
+                <a href="#stage-4" class="group rounded-2xl bg-white border border-stoneware-300 hover:border-terracotta-500 p-4 transition-all flex flex-col justify-between gap-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="w-8 h-8 rounded-xl bg-terracotta-700 text-stoneware-50 text-xs font-extrabold flex items-center justify-center tabular-nums">04</span>
+                        <span class="text-[11px] font-bold text-terracotta-600 tabular-nums">3 خطوات</span>
+                    </div>
+                    <div>
+                        <h2 class="text-sm font-extrabold text-espresso-900 group-hover:text-terracotta-600 transition-colors">الإنتاج والتسعير والبيع</h2>
+                        <p class="text-[11px] text-espresso-500 mt-0.5 leading-relaxed">تخصيص وتحويل الإنتاج، تسعير المنتجات، والبيع في المنفذ.</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Live Search & Print Utility -->
+            <div class="no-print flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <div class="relative flex-1">
+                    <i class="fa-solid fa-magnifying-glass text-espresso-400 text-xs absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input id="guide-search" type="search" placeholder="ابحث في الدليل أو الأسئلة… مثل: طبيب زائر، التنبيهات، التفقد، الباركود، العلف، منفذ البيع" class="w-full h-11 pr-10 pl-4 rounded-xl bg-white border border-stoneware-300 focus:border-terracotta-600 focus:outline-none text-sm text-espresso-900 placeholder:text-espresso-400">
+                </div>
+                <button type="button" onclick="window.print()" class="h-11 px-4 rounded-xl bg-white border border-stoneware-300 hover:bg-stoneware-100 text-xs font-bold text-espresso-800 inline-flex items-center justify-center gap-2 cursor-pointer shrink-0">
+                    <i class="fa-solid fa-print text-terracotta-600"></i>
+                    <span>طباعة أو حفظ PDF</span>
+                </button>
+            </div>
+            <p id="guide-search-empty" class="hidden text-sm font-bold text-terracotta-700 bg-terracotta-50 border border-terracotta-200 rounded-xl px-4 py-3">
+                لم يتم العثور على خطوة أو سؤال مطابق لعبارة البحث. جرّب كلمة أخرى مثل: «أعلاف» أو «صلاحيات» أو «إنتاج».
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Guide Content -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-14">
+
+        <!-- =======================================================
+             STAGE 1: FOUNDATION, HERD & TEAM (STEPS 01 - 05)
+        ======================================================== -->
+        <section id="stage-1" class="stage-anchor space-y-5" data-stage>
+            <div class="flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-stoneware-300">
+                <div>
+                    <span class="text-xs font-bold text-terracotta-600 block">المرحلة الأولى</span>
+                    <h2 class="text-2xl font-extrabold text-espresso-900 mt-0.5">تأسيس المزرعة والقطيع وفريق العمل</h2>
+                </div>
+                <span class="text-xs font-bold text-espresso-500">الخطوات 01 إلى 05</span>
+            </div>
+
+            <!-- STEP 01 -->
+            <article class="guide-step-card rounded-3xl bg-white border border-stoneware-300 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center" data-searchable>
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-espresso-900 text-stoneware-50 text-xs font-extrabold flex items-center justify-center tabular-nums shrink-0">01</span>
+                        <div>
+                            <span class="text-[11px] font-bold text-terracotta-600 block">البداية · هوية المزرعة</span>
+                            <h3 class="text-lg font-extrabold text-espresso-900">تسجيل اسم المزرعة وبيانات التواصل</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-espresso-600 leading-relaxed">
+                        ابدأ بتعريف هوية مزرعتك أو عزبتك عبر إدخال اسم المزرعة، المدينة، الأصناف المتوفرة لديك (ضأن، ماعز، بقر، إبل)، ورقم الهاتف والبريد الإلكتروني المعتمدين للتواصل.
+                    </p>
+                    <div class="rounded-xl bg-stoneware-50 border border-stoneware-200 px-3.5 py-2.5 text-xs text-espresso-700 flex items-start gap-2">
+                        <i class="fa-solid fa-lightbulb text-terracotta-600 mt-0.5 shrink-0"></i>
+                        <span>تظهر بيانات المزرعة والتواصل تلقائيًا على فواتير البيع وتقاريرك الرسمية ويمكن تعديلها لاحقًا من <strong>إعدادات المزرعة ← بيانات المزرعة</strong>.</span>
+                    </div>
+                </div>
+                <!-- Visual Preview 01 -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-stoneware-100 border border-stoneware-300 p-4 space-y-2.5">
+                        <div class="flex items-center justify-between text-[11px] font-bold text-espresso-500">
+                            <span>بطاقة تعريف المزرعة</span>
+                            <span class="text-terracotta-600">الخطوة 1</span>
+                        </div>
+                        <div class="rounded-xl bg-white border border-stoneware-200 p-3 space-y-2 text-xs">
+                            <div class="flex justify-between border-b border-stoneware-200 pb-1.5">
+                                <span class="text-espresso-500">اسم المزرعة</span>
+                                <strong class="text-espresso-900">مزرعة الواحة</strong>
+                            </div>
+                            <div class="flex justify-between border-b border-stoneware-200 pb-1.5">
+                                <span class="text-espresso-500">المدينة</span>
+                                <strong class="text-espresso-900">العين · الإمارات</strong>
+                            </div>
+                            <div class="flex justify-between border-b border-stoneware-200 pb-1.5">
+                                <span class="text-espresso-500">هاتف التواصل</span>
+                                <strong class="text-espresso-900 tabular-nums" dir="ltr">+971 50 123 4567</strong>
+                            </div>
+                            <div class="flex items-center justify-between pt-0.5">
+                                <span class="text-espresso-500">الأصناف</span>
+                                <div class="flex items-center gap-1.5 text-[11px] font-bold text-espresso-800">
+                                    <span class="px-2 py-0.5 rounded-md bg-stoneware-100">الضأن</span>
+                                    <span class="px-2 py-0.5 rounded-md bg-stoneware-100">الماعز</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- STEP 02 -->
+            <article class="guide-step-card rounded-3xl bg-white border border-stoneware-300 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center" data-searchable>
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-espresso-900 text-stoneware-50 text-xs font-extrabold flex items-center justify-center tabular-nums shrink-0">02</span>
+                        <div>
+                            <span class="text-[11px] font-bold text-terracotta-600 block">الموقع الجغرافي</span>
+                            <h3 class="text-lg font-extrabold text-espresso-900">تحديد موقع المزرعة أو العزبة على الخريطة</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-espresso-600 leading-relaxed">
+                        ثبّت الدبوس على الموقع الفعلي للمزرعة أو العزبة باستخدام الخريطة التفاعلية، أو الصق رابط الموقع مباشرة من خرائط Google، ويمكنك إضافة أكثر من موقع حسب باقتك.
+                    </p>
+                    <div class="rounded-xl bg-stoneware-50 border border-stoneware-200 px-3.5 py-2.5 text-xs text-espresso-700 flex items-start gap-2">
+                        <i class="fa-solid fa-cloud-sun text-terracotta-600 mt-0.5 shrink-0"></i>
+                        <span><strong>لماذا هذه الخطوة مهمة؟</strong> يعتمد النظام على إحداثيات الموقع لإرسال تنبيهات الطقس والرياح وارتفاع الحرارة الخاصة بموقع مزرعتك بدقة.</span>
+                    </div>
+                </div>
+                <!-- Visual Preview 02 -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl map-grid-bg border border-stoneware-300 p-4 relative overflow-hidden min-h-[168px] flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-[11px] font-bold text-espresso-700">
+                            <span class="px-2.5 py-1 rounded-lg bg-white/95 border border-stoneware-300">الموقع الرئيسي للعزبة</span>
+                            <span class="px-2 py-1 rounded-lg bg-espresso-900 text-stoneware-50 text-[10px] tabular-nums" dir="ltr">24.2075, 55.7447</span>
+                        </div>
+                        <div class="my-3 flex flex-col items-center justify-center">
+                            <div class="w-10 h-10 rounded-full bg-terracotta-600/18 flex items-center justify-center">
+                                <span class="w-6 h-6 rounded-full bg-terracotta-600 text-white flex items-center justify-center shadow">
+                                    <i class="fa-solid fa-location-dot text-xs"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="rounded-xl bg-white/95 border border-stoneware-300 px-3 py-2 flex items-center justify-between text-[11px]">
+                            <span class="font-bold text-espresso-800"><i class="fa-solid fa-wind text-terracotta-600 ml-1"></i>تنبيهات الطقس مفعّلة للموقع</span>
+                            <span class="text-espresso-500 font-semibold">جاهز</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- STEP 03 -->
+            <article class="guide-step-card rounded-3xl bg-white border border-stoneware-300 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center" data-searchable>
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-espresso-900 text-stoneware-50 text-xs font-extrabold flex items-center justify-center tabular-nums shrink-0">03</span>
+                        <div>
+                            <span class="text-[11px] font-bold text-terracotta-600 block">تقسيم المزرعة</span>
+                            <h3 class="text-lg font-extrabold text-espresso-900">تحديد عدد الحظائر ومساحاتها واستخداماتها</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-espresso-600 leading-relaxed">
+                        أنشئ الحظائر المتوفرة داخل مزرعتك مع تحديد اسم كل حظيرة، ومساحتها، والغرض التشغيلي منها (تسمين، حلابة، تربية وإنتاج، نمو، أو حجر وعزل) لضبط السعة والتغذية لاحقًا.
+                    </p>
+                    <div class="rounded-xl bg-stoneware-50 border border-stoneware-200 px-3.5 py-2.5 text-xs text-espresso-700 flex items-start gap-2">
+                        <i class="fa-solid fa-qrcode text-terracotta-600 mt-0.5 shrink-0"></i>
+                        <span>بعد إنشاء كل حظيرة يُنشئ النظام لوحة باركود خاصة بمدخلها لطباعتها وتعليقها على البوابة لتسريع التوثيق الميداني.</span>
+                    </div>
+                </div>
+                <!-- Visual Preview 03 -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-stoneware-100 border border-stoneware-300 p-3.5 space-y-2">
+                        <div class="rounded-xl bg-white border border-stoneware-200 p-2.5 flex items-center justify-between text-xs">
+                            <div>
+                                <strong class="text-espresso-900 block">حظيرة التسمين 01</strong>
+                                <span class="text-[11px] text-espresso-500">الاستخدام: تسمين وتجهيز للبيع</span>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-terracotta-100 text-terracotta-700 font-bold text-[11px] tabular-nums">120 م²</span>
+                        </div>
+                        <div class="rounded-xl bg-white border border-stoneware-200 p-2.5 flex items-center justify-between text-xs">
+                            <div>
+                                <strong class="text-espresso-900 block">حظيرة الحلابة 02</strong>
+                                <span class="text-[11px] text-espresso-500">الاستخدام: إنتاج الحليب اليومي</span>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-stoneware-100 text-espresso-800 font-bold text-[11px] tabular-nums">95 م²</span>
+                        </div>
+                        <div class="rounded-xl bg-white border border-stoneware-200 p-2.5 flex items-center justify-between text-xs">
+                            <div>
+                                <strong class="text-espresso-900 block">حظيرة الاستقبال والعزل</strong>
+                                <span class="text-[11px] text-espresso-500">الاستخدام: فحص الحالات والمشتريات الجديدة</span>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-stoneware-100 text-espresso-800 font-bold text-[11px] tabular-nums">40 م²</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- STEP 04 -->
+            <article class="guide-step-card rounded-3xl bg-white border border-stoneware-300 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center" data-searchable>
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-espresso-900 text-stoneware-50 text-xs font-extrabold flex items-center justify-center tabular-nums shrink-0">04</span>
+                        <div>
+                            <span class="text-[11px] font-bold text-terracotta-600 block">سجل القطيع الافتتاحي</span>
+                            <h3 class="text-lg font-extrabold text-espresso-900">إدخال المواشي الحالية وتسكين كل رأس في حظيرته</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-espresso-600 leading-relaxed">
+                        أضف المواشي الموجودة حاليًا في مزرعتك مع تسجيل بيانات كل رأس الأساسية: <strong>الصنف والسلالة، العمر، الغرض من التربية، الوزن الحالي، الحالة الصحية، والحظيرة المخصصة له</strong>.
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-[11px] font-bold text-espresso-700">
+                        <span class="px-2.5 py-1 rounded-lg bg-stoneware-100 border border-stoneware-200">الصنف والسلالة</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-stoneware-100 border border-stoneware-200">العمر والوزن</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-stoneware-100 border border-stoneware-200">الغرض (تربية/تسمين/حليب)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-stoneware-100 border border-stoneware-200">الحالة الصحية والحظيرة</span>
+                    </div>
+                    <div class="rounded-xl bg-terracotta-50/70 border border-terracotta-200 px-3.5 py-2.5 text-xs text-espresso-800 flex items-start gap-2">
+                        <i class="fa-solid fa-bolt text-terracotta-600 mt-0.5 shrink-0"></i>
+                        <span><strong>طريقة الإدخال الجماعي السريع:</strong> للمجموعات الكبيرة يمكنك إدخال العدد فقط، ثم طباعة ورقة <strong>A4 لملصقات QR</strong> دفعة واحدة وتركيب الأقراط على القطيع، وبعدها يمسح العامل كل باركود ميدانيًا لإكمال الوزن والتفاصيل في ثوانٍ.</span>
+                    </div>
+                    <div class="rounded-xl bg-stoneware-50 border border-stoneware-200 px-3.5 py-2.5 text-xs text-espresso-700 flex items-start gap-2">
+                        <i class="fa-solid fa-tag text-terracotta-600 mt-0.5 shrink-0"></i>
+                        <span>لترقيم الرؤوس ميدانيًا باستخدام أقراط الأذن المسطحة وملصقات QR المقاومة للماء، راجع <a href="#ear-tags" class="font-extrabold text-terracotta-700 underline underline-offset-2 hover:text-terracotta-600">دليل طباعة ولصق الباركود وخيارات الطابعات</a> أدناه.</span>
+                    </div>
+                </div>
+                <!-- Visual Preview 04 -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-espresso-900 text-stoneware-50 p-4 space-y-3">
+                        <div class="flex items-center justify-between border-b border-stoneware-50/15 pb-2.5">
+                            <div>
+                                <span class="text-[10px] font-bold text-bronze-200 block">بطاقة حيوان · وسم QR</span>
+                                <strong class="text-sm">خروف نعيمي محلي</strong>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-terracotta-600 text-[11px] font-mono font-bold tabular-nums" dir="ltr">#UAE-804</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-[11px]">
+                            <div class="rounded-xl bg-white/8 p-2">
+                                <span class="text-stoneware-300 block text-[10px]">العمر</span>
+                                <strong class="tabular-nums">8 أشهر</strong>
+                            </div>
+                            <div class="rounded-xl bg-white/8 p-2">
+                                <span class="text-stoneware-300 block text-[10px]">الوزن</span>
+                                <strong class="text-bronze-200 tabular-nums">48.5 كجم</strong>
+                            </div>
+                            <div class="rounded-xl bg-white/8 p-2">
+                                <span class="text-stoneware-300 block text-[10px]">الحالة</span>
+                                <strong>سليم</strong>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] text-stoneware-300 pt-0.5">
+                            <span>الغرض: تسمين وبيع</span>
+                            <strong class="text-stoneware-50">حظيرة التسمين 01</strong>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- STEP 05 -->
+            <article class="guide-step-card rounded-3xl bg-white border border-stoneware-300 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center" data-searchable>
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-espresso-900 text-stoneware-50 text-xs font-extrabold flex items-center justify-center tabular-nums shrink-0">05</span>
+                        <div>
+                            <span class="text-[11px] font-bold text-terracotta-600 block">فريق العمل والأمان</span>
+                            <h3 class="text-lg font-extrabold text-espresso-900">إضافة المستخدمين ومنح الصلاحيات حسب الدور فقط</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-espresso-600 leading-relaxed">
+                        أضف أفراد فريقك من <strong>إعدادات المزرعة ← المستخدمون والصلاحيات</strong> وعيّن لكل شخص الدور المناسب لمهامه فقط؛ بحيث يرى كل مستخدم ما يحتاجه لأداء عمله دون كشف البيانات الحساسة أو المالية لغير المختصين.
+                    </p>
+                </div>
+                <!-- Visual Preview 05 -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-stoneware-100 border border-stoneware-300 p-3.5 grid grid-cols-2 gap-2 text-xs">
+                        <div class="rounded-xl bg-white border border-stoneware-200 p-2.5 space-y-1">
+                            <span class="inline-flex items-center gap-1.5 font-extrabold text-espresso-900"><i class="fa-solid fa-user-tie text-terracotta-600 text-[11px]"></i>المدير</span>
+                            <p class="text-[11px] text-espresso-500 leading-snug">إدارة التشغيل اليومي والقطيع والمخزون والموافقات.</p>
+                        </div>
+                        <div class="rounded-xl bg-white border border-stoneware-200 p-2.5 space-y-1">
+                            <span class="inline-flex items-center gap-1.5 font-extrabold text-espresso-900"><i class="fa-solid fa-helmet-safety text-terracotta-600 text-[11px]"></i>العامل الميداني</span>
+                            <p class="text-[11px] text-espresso-500 leading-snug">تنفيذ المهام اليومية والتعليف ومسح الباركود فقط.</p>
+                        </div>
+                        <div class="rounded-xl bg-white border border-stoneware-200 p-2.5 space-y-1">
+                            <span class="inline-flex items-center gap-1.5 font-extrabold text-espresso-900"><i class="fa-solid fa-cash-register text-terracotta-600 text-[11px]"></i>المبيعات</span>
+                            <p class="text-[11px] text-espresso-500 leading-snug">تشغيل منفذ البيع وإصدار الفواتير والحجوزات.</p>
+                        </div>
+                        <div class="rounded-xl bg-white border border-stoneware-200 p-2.5 space-y-1">
+                            <span class="inline-flex items-center gap-1.5 font-extrabold text-espresso-900"><i class="fa-solid fa-stethoscope text-terracotta-600 text-[11px]"></i>الطبيب البيطري الزائر</span>
+                            <p class="text-[11px] text-espresso-500 leading-snug">الاطلاع على السجل الصحي وتوثيق العلاجات والتحصينات.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- =======================================================
+             STAGE 2: SUPPLIERS, INVENTORY & FEED (STEPS 06 - 09)
+        ======================================================== -->
+        <section id="stage-2" class="stage-anchor space-y-5" data-stage>
+            <div class="flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-stoneware-300">
+                <div>
+                    <span class="text-xs font-bold text-terracotta-600 block">المرحلة الثانية</span>
+                    <h2 class="text-2xl font-extrabold text-espresso-900 mt-0.5">الموردون والمواد والمخزون والخلطات العلفية</h2>
+                </div>
+                <span class="text-xs font-bold text-espresso-500">الخطوات 06 إلى 09</span>
+            </div>
+
+            <!-- STEP 06 -->
+            <article class="guide-step-card rounded-3xl bg-white border border-stoneware-300 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center" data-searchable>
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-terracotta-600 text-stoneware-50 text-xs font-extrabold flex items-center justify-center tabular-nums shrink-0">06</span>
+                        <div>
+                            <span class="text-[11px] font-bold text-terracotta-600 block">قاعدة التوريد</span>
+                            <h3 class="text-lg font-extrabold text-espresso-900">تسجيل الموردين المعتمدين وبيانات التواصل</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-espresso-600 leading-relaxed">
+                        أضف قائمة الموردين الذين تتعامل معهم المزرعة مع إدخال <strong>اسم المورد، البريد الإلكتروني، ورقم الهاتف</strong>. توثيق البريد الإلكتروني مهم لتسهيل إرسال طلبات الشراء ومتابعة التوريد بسرعة.
+                    </p>
+                </div>
+                <!-- Visual Preview 06 -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-stoneware-100 border border-stoneware-300 p-4 space-y-2.5">
+                        <div class="rounded-xl bg-white border border-stoneware-200 p-3 space-y-2 text-xs">
+                            <div class="flex items-center justify-between">
+                                <strong class="text-espresso-900">مؤسسة الواحة للأعلاف</strong>
+                                <span class="px-2 py-0.5 rounded-md bg-terracotta-100 text-terracotta-700 text-[10px] font-bold">مورد أعلاف</span>
+                            </div>
+                            <div class="space-y-1 text-[11px] text-espresso-600 pt-1 border-t border-stoneware-200">
+                                <div class="flex items-center justify-between">
+                                    <span>البريد الإلكتروني</span>
+                                    <span class="font-semibold text-espresso-900" dir="ltr">orders@waha-feed.ae</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span>رقم الهاتف</span>
+                                    <span class="font-semibold text-espresso-900 tabular-nums" dir="ltr">+971 55 880 1122</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- STEP 07 -->
+            <article class="guide-step-card rounded-3xl bg-white border border-stoneware-300 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center" data-searchable>
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-terracotta-600 text-stoneware-50 text-xs font-extrabold flex items-center justify-center tabular-nums shrink-0">07</span>
+                        <div>
+                            <span class="text-[11px] font-bold text-terracotta-600 block">دليل المستلزمات</span>
+                            <h3 class="text-lg font-extrabold text-espresso-900">تعريف المواد والمستلزمات المطلوبة للشراء</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-espresso-600 leading-relaxed">
+                        سجّل قائمة المواد التي تشتريها المزرعة بشكل دوري من الموردين حتى ترتبط لاحقًا بأوامر الشراء والمخزون والتكلفة؛ مثل <strong>الأعلاف بجميع أنواعها، مواد وأدوات التنظيف، المياه، العلاجات والفيتامينات الدورية، وسائر المستلزمات</strong>.
+                    </p>
+                </div>
+                <!-- Visual Preview 07 -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-stoneware-100 border border-stoneware-300 p-3.5 grid grid-cols-2 gap-2 text-xs">
+                        <div class="rounded-xl bg-white border border-stoneware-200 p-2.5 flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-lg bg-terracotta-100 text-terracotta-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-wheat-awn"></i></span>
+                            <div>
+                                <strong class="text-espresso-900 block text-[11px]">الأعلاف</strong>
+                                <span class="text-[10px] text-espresso-500">برسيم، شعير، مركّز</span>
+                            </div>
+                        </div>
+                        <div class="rounded-xl bg-white border border-stoneware-200 p-2.5 flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-lg bg-stoneware-100 text-espresso-800 flex items-center justify-center shrink-0"><i class="fa-solid fa-spray-can-sparkles"></i></span>
+                            <div>
+                                <strong class="text-espresso-900 block text-[11px]">التنظيف والتعقيم</strong>
+                                <span class="text-[10px] text-espresso-500">معقمات وأدوات</span>
+                            </div>
+                        </div>
+                        <div class="rounded-xl bg-white border border-stoneware-200 p-2.5 flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-lg bg-stoneware-100 text-espresso-800 flex items-center justify-center shrink-0"><i class="fa-solid fa-droplet"></i></span>
+                            <div>
+                                <strong class="text-espresso-900 block text-[11px]">المياه والملاحق</strong>
+                                <span class="text-[10px] text-espresso-500">توريد ماء وأملاح</span>
+                            </div>
+                        </div>
+                        <div class="rounded-xl bg-white border border-stoneware-200 p-2.5 flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-lg bg-terracotta-100 text-terracotta-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-syringe"></i></span>
+                            <div>
+                                <strong class="text-espresso-900 block text-[11px]">العلاجات الدورية</strong>
+                                <span class="text-[10px] text-espresso-500">لقاحات وفيتامينات</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- STEP 08 -->
+            <article class="guide-step-card rounded-3xl bg-white border border-stoneware-300 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center" data-searchable>
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-terracotta-600 text-stoneware-50 text-xs font-extrabold flex items-center justify-center tabular-nums shrink-0">08</span>
+                        <div>
+                            <span class="text-[11px] font-bold text-terracotta-600 block">المشتريات والمخزون</span>
+                            <h3 class="text-lg font-extrabold text-espresso-900">شراء المواد من الموردين واستلامها في المخزن</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-espresso-600 leading-relaxed">
+                        بعد تسجيل الموردين والمواد، يمكنك إنشاء عمليات الشراء للأعلاف ومواد التنظيف وغيرها من الموردين المسجلين، ثم تأكيد استلامها فعليًا في المخزن لتُضاف الكميات وتكاليفها إلى أرصدتك تلقائيًا.
+                    </p>
+                </div>
+                <!-- Visual Preview 08 -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-stoneware-100 border border-stoneware-300 p-4 space-y-2.5">
+                        <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
+                            <div class="rounded-xl bg-white border border-stoneware-200 p-2.5">
+                                <span class="w-7 h-7 mx-auto rounded-lg bg-stoneware-100 text-espresso-800 flex items-center justify-center mb-1.5"><i class="fa-solid fa-file-invoice"></i></span>
+                                <strong class="text-espresso-900 block">1. أمر شراء</strong>
+                                <span class="text-[10px] text-espresso-500">اختيار المورد</span>
+                            </div>
+                            <div class="rounded-xl bg-white border border-stoneware-200 p-2.5">
+                                <span class="w-7 h-7 mx-auto rounded-lg bg-terracotta-100 text-terracotta-600 flex items-center justify-center mb-1.5"><i class="fa-solid fa-truck-ramp-box"></i></span>
+                                <strong class="text-espresso-900 block">2. الاستلام</strong>
+                                <span class="text-[10px] text-espresso-500">مطابقة الكمية</span>
+                            </div>
+                            <div class="rounded-xl bg-espresso-900 text-stoneware-50 p-2.5">
+                                <span class="w-7 h-7 mx-auto rounded-lg bg-terracotta-600 text-white flex items-center justify-center mb-1.5"><i class="fa-solid fa-boxes-stacked"></i></span>
+                                <strong class="block">3. المخزن</strong>
+                                <span class="text-[10px] text-bronze-200">رصيد محدّث</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- STEP 09 -->
+            <article class="guide-step-card rounded-3xl bg-white border border-stoneware-300 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center" data-searchable>
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-terracotta-600 text-stoneware-50 text-xs font-extrabold flex items-center justify-center tabular-nums shrink-0">09</span>
+                        <div>
+                            <span class="text-[11px] font-bold text-terracotta-600 block">التغذية الذكية</span>
+                            <h3 class="text-lg font-extrabold text-espresso-900">إنشاء الحصص العلفية وخلطات العليقة</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-espresso-600 leading-relaxed">
+                        بمجرد توفر الأعلاف في المخزون، صمّم الحصص العلفية وخلطات العليقة المناسبة لأهداف كل فئة أو حظيرة (تسمين، حلابة، أمهات، مواليد). عند صرف كل حصة، يخصم النظام الاستهلاك من المخزن تلقائيًا.
+                    </p>
+                </div>
+                <!-- Visual Preview 09 -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-stoneware-100 border border-stoneware-300 p-4 space-y-2.5">
+                        <div class="flex items-center justify-between text-xs">
+                            <strong class="text-espresso-900">خلطة عليقة التسمين</strong>
+                            <span class="text-[11px] font-bold text-terracotta-600 tabular-nums">1.8 كجم / رأس</span>
+                        </div>
+                        <div class="h-2.5 rounded-full overflow-hidden flex gap-0.5 bg-stoneware-200">
+                            <div class="bg-espresso-900 h-full" style="width: 45%;"></div>
+                            <div class="bg-terracotta-600 h-full" style="width: 35%;"></div>
+                            <div class="bg-bronze-500 h-full" style="width: 20%;"></div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-[11px] font-bold text-center">
+                            <div class="rounded-lg bg-white border border-stoneware-200 py-1.5">
+                                <span class="text-espresso-900 block">45%</span>
+                                <span class="text-[10px] text-espresso-500 font-medium">برسيم جاف</span>
+                            </div>
+                            <div class="rounded-lg bg-white border border-stoneware-200 py-1.5">
+                                <span class="text-terracotta-600 block">35%</span>
+                                <span class="text-[10px] text-espresso-500 font-medium">شعير مجروش</span>
+                            </div>
+                            <div class="rounded-lg bg-white border border-stoneware-200 py-1.5">
+                                <span class="text-espresso-700 block">20%</span>
+                                <span class="text-[10px] text-espresso-500 font-medium">علف مركّز</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- =======================================================
+             STAGE 3: STANDARDS & TASK AUTOMATION (STEPS 10 - 11)
+        ======================================================== -->
+        <section id="stage-3" class="stage-anchor space-y-5" data-stage>
+            <div class="flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-stoneware-300">
+                <div>
+                    <span class="text-xs font-bold text-terracotta-600 block">المرحلة الثالثة</span>
+                    <h2 class="text-2xl font-extrabold text-espresso-900 mt-0.5">معايير المزرعة وأتمتة المهام الدورية</h2>
+                </div>
+                <span class="text-xs font-bold text-espresso-500">الخطوتان 10 و 11</span>
+            </div>
+
+            <!-- STEP 10 -->
+            <article class="guide-step-card rounded-3xl bg-white border border-stoneware-300 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center" data-searchable>
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-espresso-800 text-stoneware-50 text-xs font-extrabold flex items-center justify-center tabular-nums shrink-0">10</span>
+                        <div>
+                            <span class="text-[11px] font-bold text-terracotta-600 block">ضبط الإعدادات التشغيلية</span>
+                            <h3 class="text-lg font-extrabold text-espresso-900">مراجعة معايير المزرعة وتخصيصها</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-espresso-600 leading-relaxed">
+                        انتقل إلى <strong>إعدادات المزرعة ← معايير المزرعة</strong> لمراجعة القواعد التشغيلية (الصحة والتحصينات، الأوزان المستهدفة، التغذية، ومستويات تنبيه المخزون). يمكنك تعديلها لتطابق نظام مزرعتك أو البدء بها مباشرة كمعايير أولية جاهزة.
+                    </p>
+                </div>
+                <!-- Visual Preview 10 -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-stoneware-100 border border-stoneware-300 p-3.5 space-y-2 text-xs">
+                        <div class="flex items-center justify-between rounded-xl bg-white border border-stoneware-200 px-3 py-2">
+                            <span class="font-bold text-espresso-800">حد تنبيه مخزون الأعلاف</span>
+                            <span class="px-2 py-0.5 rounded-md bg-terracotta-100 text-terracotta-700 font-bold tabular-nums">20%</span>
+                        </div>
+                        <div class="flex items-center justify-between rounded-xl bg-white border border-stoneware-200 px-3 py-2">
+                            <span class="font-bold text-espresso-800">دورة فحص وتسجيل الأوزان</span>
+                            <span class="px-2 py-0.5 rounded-md bg-stoneware-100 text-espresso-800 font-bold">كل 14 يومًا</span>
+                        </div>
+                        <div class="flex items-center justify-between rounded-xl bg-white border border-stoneware-200 px-3 py-2">
+                            <span class="font-bold text-espresso-800">جاهزية البيع والتسمين</span>
+                            <span class="px-2 py-0.5 rounded-md bg-espresso-900 text-stoneware-50 font-bold">معايير معتمدة ✓</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- STEP 11 -->
+            <article class="guide-step-card rounded-3xl bg-white border border-stoneware-300 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center" data-searchable>
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-espresso-800 text-stoneware-50 text-xs font-extrabold flex items-center justify-center tabular-nums shrink-0">11</span>
+                        <div>
+                            <span class="text-[11px] font-bold text-terracotta-600 block">التشغيل اليومي المؤتمت</span>
+                            <h3 class="text-lg font-extrabold text-espresso-900">جدولة المهام الدورية ومستهدفات الإنتاج</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-espresso-600 leading-relaxed">
+                        بعد اعتماد المعايير، تأكد من ضبط جداول المهام الدورية وتعيين المسؤولين عنها؛ لتتولّد تلقائيًا أمام فريقك في مواعيدها وتشمل: <strong>توزيع الأعلاف، التنظيف والتعقيم، تفقد المياه والتجهيزات، التطعيمات، تسجيل الأوزان، ومتابعة مستهدفات الإنتاج</strong>.
+                    </p>
+                    <div class="rounded-xl bg-stoneware-50 border border-stoneware-200 px-3.5 py-2.5 text-xs text-espresso-700 flex items-start gap-2">
+                        <i class="fa-solid fa-list-check text-terracotta-600 mt-0.5 shrink-0"></i>
+                        <span><strong>إتمام سريع لمهام التفقد:</strong> جميع بنود تفقد الحظائر (المياه، المشارب، المراوح، الرذاذ) مضبوطة افتراضيًا على <strong>«سليم»</strong> لإتمام كل الحظائر السليمة بضغطة واحدة؛ وإذا حدّد العامل أي بند <strong>«غير سليم»</strong> يظهر فورًا للمالك والمدير تحت <strong>«يحتاج انتباهك»</strong> حتى تتم معالجته.</span>
+                    </div>
+                </div>
+                <!-- Visual Preview 11 -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-stoneware-100 border border-stoneware-300 p-3.5 space-y-2 text-xs">
+                        <div class="rounded-xl bg-white border border-stoneware-200 px-3 py-2 flex items-center justify-between">
+                            <span class="font-bold text-espresso-900"><i class="fa-solid fa-circle-check text-terracotta-600 ml-1.5"></i>توزيع الأعلاف الصباحية والمسائية</span>
+                            <span class="text-[10px] font-bold text-espresso-500">يوميًا</span>
+                        </div>
+                        <div class="rounded-xl bg-white border border-stoneware-200 px-3 py-2 flex items-center justify-between">
+                            <span class="font-bold text-espresso-900"><i class="fa-solid fa-circle-check text-terracotta-600 ml-1.5"></i>تفقد المياه والتجهيزات (الافتراضي: سليم ✓)</span>
+                            <span class="text-[10px] font-bold text-terracotta-600">إتمام جماعي</span>
+                        </div>
+                        <div class="rounded-xl bg-white border border-stoneware-200 px-3 py-2 flex items-center justify-between">
+                            <span class="font-bold text-espresso-900"><i class="fa-regular fa-clock text-terracotta-600 ml-1.5"></i>تسجيل الأوزان والتطعيمات</span>
+                            <span class="text-[10px] font-bold text-espresso-500">مجدول تلقائيًا</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- =======================================================
+             STAGE 4: PRODUCTION, PRICING & POS (STEPS 12 - 14)
+        ======================================================== -->
+        <section id="stage-4" class="stage-anchor space-y-5" data-stage>
+            <div class="flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-stoneware-300">
+                <div>
+                    <span class="text-xs font-bold text-terracotta-600 block">المرحلة الرابعة</span>
+                    <h2 class="text-2xl font-extrabold text-espresso-900 mt-0.5">إدارة الإنتاج والتسعير والبيع للعملاء</h2>
+                </div>
+                <span class="text-xs font-bold text-espresso-500">الخطوات 12 إلى 14</span>
+            </div>
+
+            <!-- STEP 12 -->
+            <article class="guide-step-card rounded-3xl bg-white border border-stoneware-300 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center" data-searchable>
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-terracotta-700 text-stoneware-50 text-xs font-extrabold flex items-center justify-center tabular-nums shrink-0">12</span>
+                        <div>
+                            <span class="text-[11px] font-bold text-terracotta-600 block">إدارة الإنتاج والتحويل</span>
+                            <h3 class="text-lg font-extrabold text-espresso-900">تخصيص المنتجات وتحويل الإنتاج الأولي</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-espresso-600 leading-relaxed">
+                        سجّل إنتاج مزرعتك اليومي ثم جهّزه للبيع بطريقتين: إما <strong>تخصيص العبوات والأحجام مباشرة</strong> (مثل عبوات الحليب والسماد)، أو <strong>تحويل المنتجات الأولية</strong> كالحليب الطازج إلى مشتقات جاهزة للبيع مثل الجبن واللبن والسمن مع خصم الكمية الأولية تلقائيًا.
+                    </p>
+                </div>
+                <!-- Visual Preview 12 -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-stoneware-100 border border-stoneware-300 p-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex-1 rounded-xl bg-white border border-stoneware-200 p-2.5 text-center">
+                                <img src="/pos-milk.webp" alt="حليب طازج" class="w-11 h-11 mx-auto object-contain mb-1" loading="lazy">
+                                <strong class="text-[11px] text-espresso-900 block">حليب طازج</strong>
+                                <span class="text-[10px] text-espresso-500 tabular-nums">50 لترًا (أولي)</span>
+                            </div>
+                            <div class="shrink-0 flex flex-col items-center gap-1 text-terracotta-600">
+                                <span class="text-[10px] font-bold">تحويل</span>
+                                <i class="fa-solid fa-arrow-left text-sm"></i>
+                            </div>
+                            <div class="flex-1 rounded-xl bg-white border border-terracotta-200 p-2.5 text-center">
+                                <img src="/pos-cheese.webp" alt="جبن ماعز بلدي" class="w-11 h-11 mx-auto object-contain mb-1" loading="lazy">
+                                <strong class="text-[11px] text-espresso-900 block">جبن ماعز بلدي</strong>
+                                <span class="text-[10px] text-terracotta-600 font-bold tabular-nums">8 كجم (جاهز)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- STEP 13 -->
+            <article class="guide-step-card rounded-3xl bg-white border border-stoneware-300 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center" data-searchable>
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-terracotta-700 text-stoneware-50 text-xs font-extrabold flex items-center justify-center tabular-nums shrink-0">13</span>
+                        <div>
+                            <span class="text-[11px] font-bold text-terracotta-600 block">التسعير والربحية</span>
+                            <h3 class="text-lg font-extrabold text-espresso-900">تسعير المنتجات الجاهزة قبل طرحها للبيع</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-espresso-600 leading-relaxed">
+                        بعد استكمال تسجيل المنتجات وعبواتها، انتقل إلى شاشة التسعير لتحديد سعر البيع لكل صنف أو فئة من المواشي بناءً على تكلفتها الفعلية؛ ولا يظهر أي منتج في منفذ البيع قبل اعتماد سعره.
+                    </p>
+                </div>
+                <!-- Visual Preview 13 -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-stoneware-100 border border-stoneware-300 p-4 space-y-2.5">
+                        <div class="rounded-xl bg-white border border-stoneware-200 p-3 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5">
+                                <img src="/pos-ghee.webp" alt="سمن محلي" class="w-10 h-10 rounded-lg bg-stoneware-50 p-1 object-contain" loading="lazy">
+                                <div>
+                                    <strong class="text-xs text-espresso-900 block">سمن محلي · 500 جم</strong>
+                                    <span class="text-[11px] text-espresso-500 tabular-nums">التكلفة: 58 د.إ</span>
+                                </div>
+                            </div>
+                            <div class="text-left">
+                                <span class="text-sm font-extrabold text-terracotta-600 tabular-nums block">95 د.إ</span>
+                                <span class="text-[10px] font-bold text-espresso-600 tabular-nums">ربح +37 د.إ</span>
+                            </div>
+                        </div>
+                        <div class="text-[11px] font-bold text-espresso-700 text-center">
+                            <i class="fa-solid fa-check text-terracotta-600 ml-1"></i>يُحدّث السعر في منفذ البيع فور الحفظ
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- STEP 14 -->
+            <article class="guide-step-card rounded-3xl bg-white border border-stoneware-300 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center" data-searchable>
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-terracotta-700 text-stoneware-50 text-xs font-extrabold flex items-center justify-center tabular-nums shrink-0">14</span>
+                        <div>
+                            <span class="text-[11px] font-bold text-terracotta-600 block">نقطة البيع والتسليم</span>
+                            <h3 class="text-lg font-extrabold text-espresso-900">عرض المنتجات في منفذ البيع وإتمام التسليم</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-espresso-600 leading-relaxed">
+                        تظهر جميع المنتجات المسعّرة والحيوانات الجاهزة تلقائيًا في <strong>منفذ البيع</strong> مع أرصدتها المتوفرة. يمكن لموظف المبيعات إضافة الأصناف أو مسح كود QR الحيوان، واختيار الدفع (نقدًا أو بطاقة)، وإصدار الفاتورة أو حفظ الطلب كحجز وتوثيق التسليم فورًا.
+                    </p>
+                </div>
+                <!-- Visual Preview 14 -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-stoneware-100 border border-stoneware-300 p-3.5 space-y-2.5">
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="rounded-xl bg-white border border-stoneware-200 p-2 flex items-center gap-2">
+                                <img src="/pos-milk.webp" alt="حليب ماعز" class="w-8 h-8 object-contain" loading="lazy">
+                                <div class="min-w-0">
+                                    <span class="text-[11px] font-bold text-espresso-900 block truncate">حليب ماعز</span>
+                                    <span class="text-[10px] font-extrabold text-terracotta-600 tabular-nums">18 د.إ</span>
+                                </div>
+                            </div>
+                            <div class="rounded-xl bg-white border border-stoneware-200 p-2 flex items-center gap-2">
+                                <img src="/pos-compost.webp" alt="سماد عضوي" class="w-8 h-8 object-contain" loading="lazy">
+                                <div class="min-w-0">
+                                    <span class="text-[11px] font-bold text-espresso-900 block truncate">سماد عضوي</span>
+                                    <span class="text-[10px] font-extrabold text-terracotta-600 tabular-nums">12 د.إ</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rounded-xl bg-espresso-900 text-stoneware-50 px-3 py-2 flex items-center justify-between text-[11px] font-bold">
+                            <span>نقدًا · بطاقة · حجوزات</span>
+                            <span class="text-bronze-200">جاهز للبيع والتسليم ✓</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- =======================================================
+             SMART OWNER ALERTS & RAPID RESPONSE
+        ======================================================== -->
+        <section id="smart-alerts" class="stage-anchor space-y-5" data-stage>
+            <div class="flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-stoneware-300">
+                <div>
+                    <span class="text-xs font-bold text-terracotta-600 block">ميزة ذكية للمالك والمدير</span>
+                    <h2 class="text-2xl font-extrabold text-espresso-900 mt-0.5">التنبيهات الفورية وسرعة الاستجابة بدون إزعاج</h2>
+                </div>
+                <span class="text-xs font-bold text-espresso-500">طلب طبيب زائر · طلب علف سريع · متابعة الأعطال</span>
+            </div>
+
+            <!-- Card 1: Visiting Vet Instant Request -->
+            <article class="guide-step-card rounded-3xl bg-white border border-stoneware-300 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center" data-searchable>
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-terracotta-600 text-stoneware-50 text-xs font-extrabold flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-user-doctor"></i>
+                        </span>
+                        <div>
+                            <span class="text-[11px] font-bold text-terracotta-600 block">عند تسجيل إصابة مرضية</span>
+                            <h3 class="text-lg font-extrabold text-espresso-900">طلب طبيب زائر وتحديد مدة دخوله في ثوانٍ</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-espresso-600 leading-relaxed">
+                        فور تسجيل أي إصابة مرضية في القطيع، يصل تنبيه عاجل إلى المالك عبر <strong>جرس التنبيهات</strong> وبطاقة <strong>«يحتاج انتباهك»</strong>. بضغطة واحدة يمكنك اختيار الطبيب البيطري (أو إضافة طبيب جديد مباشرة)، وتحديد مدة الدخول المؤقتة المسموحة له في النظام (<strong>24 ساعة، 3 أيام، 7 أيام، 14 يومًا، أو تاريخ مخصص</strong>).
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-[11px] font-bold text-espresso-700">
+                        <span class="px-2.5 py-1 rounded-lg bg-stoneware-100 border border-stoneware-200">رابط دخول مؤقت وآمن</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-stoneware-100 border border-stoneware-200">يرى السجلات الصحية فقط</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-stoneware-100 border border-stoneware-200">إرسال بالبريد أو واتساب</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-stoneware-100 border border-stoneware-200">انتهاء تلقائي بعد المدة</span>
+                    </div>
+                </div>
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-espresso-900 text-stoneware-50 p-4 space-y-3 text-xs">
+                        <div class="flex items-center justify-between border-b border-stoneware-50/15 pb-2.5">
+                            <strong class="text-sm"><i class="fa-solid fa-bell text-bronze-200 ml-1.5"></i>تنبيه إصابة مرضية</strong>
+                            <span class="px-2 py-0.5 rounded-md bg-terracotta-600 text-[10px] font-bold">عاجل</span>
+                        </div>
+                        <div class="rounded-xl bg-white/8 p-3 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold">A-0009 · ارتفاع حرارة وخمول</span>
+                                <span class="text-[10px] text-bronze-200">حظيرة الضأن</span>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                                <span class="px-2 py-1 rounded-lg bg-white/10">24 ساعة</span>
+                                <span class="px-2 py-1 rounded-lg bg-terracotta-600 text-white">3 أيام ✓</span>
+                                <span class="px-2 py-1 rounded-lg bg-white/10">7 أيام</span>
+                                <span class="px-2 py-1 rounded-lg bg-white/10">14 يومًا</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] text-bronze-200">
+                            <span>يصل الطلب والرابط مباشرة للطبيب</span>
+                            <span class="font-extrabold text-white">بريد + واتساب ←</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 2: Quick Feed Order & Calm Needs-Attention Center -->
+            <article class="guide-step-card rounded-3xl bg-white border border-stoneware-300 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-2 gap-5" data-searchable>
+                <div class="rounded-2xl bg-stoneware-50 border border-stoneware-200 p-4 sm:p-5 space-y-2.5">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-espresso-900 text-stoneware-50 text-xs flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-wheat-awn"></i>
+                        </span>
+                        <h3 class="text-base font-extrabold text-espresso-900">طلب شراء العلف السريع قبل النفاد</h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-espresso-600 leading-relaxed">
+                        عند انخفاض تغطية العلف لأقل من <strong>7 أيام</strong> أو قرب انتهاء صلاحية دفعة، يظهر تنبيه فوري مع اقتراح تلقائي لكمية الطلب لتغطية <strong>15 أو 30 أو 60 يومًا</strong>. بضغطة واحدة يصدر أمر شراء رسمي مرقّم وجاهز للإرسال للمورد بالبريد أو واتساب.
+                    </p>
+                </div>
+
+                <div class="rounded-2xl bg-stoneware-50 border border-stoneware-200 p-4 sm:p-5 space-y-2.5">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-terracotta-600 text-stoneware-50 text-xs flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                        </span>
+                        <h3 class="text-base font-extrabold text-espresso-900">تنظيم هادئ للتنبيهات والسجل الصحي المنبثق</h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-espresso-600 leading-relaxed">
+                        يقتصر <strong>جرس التنبيهات</strong> على الحالات العاجلة فقط (الإصابات والأعلاف) دون إزعاج، وتبقى أعطال التفقد «غير سليم» ودفعات الإنتاج القريبة من الانتهاء والبلاغات الميدانية مرتبة تحت <strong>«يحتاج انتباهك»</strong> بأزرار إجراء مباشر. كما يفتح <strong>السجل الصحي</strong> كبطاقة منبثقة سريعة لمتابعة الحالة وصرف العلاج دون مغادرة الجدول.
+                    </p>
+                </div>
+            </article>
+        </section>
+
+        <!-- =======================================================
+             EAR TAGS & QR BARCODE PRINTING GUIDE
+        ======================================================== -->
+        <section id="ear-tags" class="stage-anchor space-y-5" data-stage>
+            <div class="flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-stoneware-300">
+                <div>
+                    <span class="text-xs font-bold text-terracotta-600 block">الدليل الميداني للترقيم</span>
+                    <h2 class="text-2xl font-extrabold text-espresso-900 mt-0.5">طباعة ولصق باركود القطيع (QR) وخيارات الطابعات</h2>
+                </div>
+                <span class="text-xs font-bold text-espresso-500">أقراط الأذن المسطحة · ملصقات مقاومة للماء</span>
+            </div>
+
+            <!-- Part 1: Recommended Ear Tag Shape & Dimensions -->
+            <article class="guide-step-card rounded-3xl bg-white border border-stoneware-300 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center" data-searchable>
+                <div class="lg:col-span-7 space-y-3.5">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-espresso-900 text-stoneware-50 text-xs font-extrabold flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-tag"></i>
+                        </span>
+                        <div>
+                            <span class="text-[11px] font-bold text-terracotta-600 block">اختيار قرط الأذن (Ear Tag)</span>
+                            <h3 class="text-lg font-extrabold text-espresso-900">الشكل المعتمد لوضوح وثبات رمز QR</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-espresso-600 leading-relaxed">
+                        لضمان سرعة قراءة الباركود (QR) بالكاميرا من المرة الأولى داخل الحظيرة، نعتمد <strong>قرط الأذن المسطح ذو الوجه المستطيل الأملس (Flat-Paddle Two-Piece Ear Tag)</strong> المصنوع من مادة TPU المرنة. يتوفر هذا الشكل بألوان متعددة (أزرق، أخضر، أصفر، وردي...) مما يتيح لك أيضًا تمييز السلالات أو الجنس أو سنة الولادة باللون.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                        <div class="rounded-xl bg-stoneware-50 border border-stoneware-200 p-3 space-y-1">
+                            <strong class="text-espresso-900 block">مقاس الملصق المعتمد والقرط</strong>
+                            <span class="text-espresso-600 leading-relaxed block">ملصق مربع <strong class="tabular-nums" dir="ltr">30 × 30 mm</strong> (رمز QR كبير في الأعلى ورقم الرأس أسفله) يثبّت على قرط مسطح <strong class="tabular-nums" dir="ltr">42 × 50 mm</strong> للضأن والماعز أو أكبر للأبقار والإبل.</span>
+                        </div>
+                        <div class="rounded-xl bg-stoneware-50 border border-stoneware-200 p-3 space-y-1">
+                            <strong class="text-espresso-900 block">نوع الورق اللاصق المطلوب</strong>
+                            <span class="text-espresso-600 leading-relaxed block"><strong>ورق لاصق أملس مقاوم للماء والشمس</strong> (فينيل / بوليستر لاصق أو شريط TZe مغلّف) لضمان ثبات الحبر في أجواء المزرعة.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ear Tag Reference Visuals -->
+                <div class="lg:col-span-5">
+                    <div class="grid grid-cols-2 gap-3">
+                        <figure class="rounded-2xl bg-stoneware-50 border border-stoneware-200 p-3 text-center space-y-2">
+                            <div class="bg-white rounded-xl p-1.5 border border-stoneware-200/80 aspect-square flex items-center justify-center overflow-hidden">
+                                <img src="/src/assets/images/ear_tag_stacked_qr_spec_1796734823886.jpg" alt="تصميم ملصق الباركود المعتمد 30 في 30 مم على قرط الأذن المسطح بالقياسات" class="w-full h-full object-contain" loading="lazy" referrerpolicy="no-referrer">
+                            </div>
+                            <figcaption class="text-[11px] font-bold text-espresso-700 tabular-nums">ملصق QR المعتمد (30 × 30 مم) بالقياسات</figcaption>
+                        </figure>
+                        <figure class="rounded-2xl bg-stoneware-50 border border-stoneware-200 p-3 text-center space-y-2">
+                            <div class="bg-white rounded-xl border border-stoneware-200/80 aspect-square flex items-center justify-center overflow-hidden">
+                                <img src="/src/assets/images/sheep_ear_tag_stacked_qr_1796734826655.jpg" alt="مثال تطبيقي للقرط وعليه ملصق الباركود المعتمد مثبّت على أذن الخروف" class="w-full h-full object-cover" loading="lazy" referrerpolicy="no-referrer">
+                            </div>
+                            <figcaption class="text-[11px] font-bold text-espresso-700">مثال للقرط والباركود على أذن الخروف</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Part 2: Step-by-Step Printing & Sticking Procedure -->
+            <article class="guide-step-card rounded-3xl bg-white border border-stoneware-300 p-5 sm:p-6 space-y-5" data-searchable>
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-terracotta-600 text-stoneware-50 text-xs font-extrabold flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-qrcode"></i>
+                    </span>
+                    <div>
+                        <span class="text-[11px] font-bold text-terracotta-600 block">التطبيق الميداني</span>
+                        <h3 class="text-lg font-extrabold text-espresso-900">خطوات طباعة الباركود ولصقه على القرط بطريقة صحيحة</h3>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
+                    <div class="rounded-2xl bg-stoneware-50 border border-stoneware-200 p-4 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="w-7 h-7 rounded-lg bg-espresso-900 text-stoneware-50 text-[11px] font-extrabold flex items-center justify-center tabular-nums">1</span>
+                            <i class="fa-solid fa-print text-terracotta-600"></i>
+                        </div>
+                        <strong class="text-sm font-extrabold text-espresso-900 block">طباعة ملصق QR</strong>
+                        <p class="text-espresso-600 leading-relaxed">
+                            من بطاقة الحيوان أو طباعة A4 الجماعية في منصة الحظيرة اطبع الملصق المعتمد بمقاس <strong dir="ltr">30 × 30 mm</strong> (بحجم 100% الفعلي) على ورق لاصق أملس مقاوم للماء بحيث يظهر رمز QR كبيرًا في الأعلى ورقم الحيوان واضحًا أسفله.
+                        </p>
+                    </div>
+
+                    <div class="rounded-2xl bg-stoneware-50 border border-stoneware-200 p-4 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="w-7 h-7 rounded-lg bg-espresso-900 text-stoneware-50 text-[11px] font-extrabold flex items-center justify-center tabular-nums">2</span>
+                            <i class="fa-solid fa-sparkles text-terracotta-600"></i>
+                        </div>
+                        <strong class="text-sm font-extrabold text-espresso-900 block">تنظيف وجه القرط</strong>
+                        <p class="text-espresso-600 leading-relaxed">
+                            قبل لصق الملصق، امسح الوجه المسطح للقرط بمسحة كحول طبية أو قطعة جافة نظيفة لإزالة أي غبار أو زيوت تصنيع، ثم اتركه يجف لثوانٍ حتى يلتصق الغراء بقوة كاملة.
+                        </p>
+                    </div>
+
+                    <div class="rounded-2xl bg-stoneware-50 border border-stoneware-200 p-4 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="w-7 h-7 rounded-lg bg-espresso-900 text-stoneware-50 text-[11px] font-extrabold flex items-center justify-center tabular-nums">3</span>
+                            <i class="fa-solid fa-hand-pointer text-terracotta-600"></i>
+                        </div>
+                        <strong class="text-sm font-extrabold text-espresso-900 block">اللصق والتثبيت المحكم</strong>
+                        <p class="text-espresso-600 leading-relaxed">
+                            ثبّت الملصق في منتصف المساحة السفلية المسطحة واضغط بإبهامك من المركز باتجاه الأطراف لطرد أي فقاعات هواء وضمان إحكام الحواف الأربعة دون بروز.
+                        </p>
+                    </div>
+
+                    <div class="rounded-2xl bg-stoneware-50 border border-stoneware-200 p-4 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="w-7 h-7 rounded-lg bg-espresso-900 text-stoneware-50 text-[11px] font-extrabold flex items-center justify-center tabular-nums">4</span>
+                            <i class="fa-solid fa-shield-check text-terracotta-600"></i>
+                        </div>
+                        <strong class="text-sm font-extrabold text-espresso-900 block">الاختبار والتركيب</strong>
+                        <p class="text-espresso-600 leading-relaxed">
+                            جرّب مسح الرمز بكاميرا التطبيق للتأكد من قراءته الفورية، ثم اترك اللاصق 10–15 دقيقة ليثبت تمامًا قبل تركيب القرط في أذن الحيوان باستخدام زرادية الترقيم.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Heat & Sun Warning Callout -->
+                <div class="rounded-2xl bg-terracotta-50 border border-terracotta-200 px-4 py-3 text-xs text-espresso-800 flex items-start gap-2.5">
+                    <i class="fa-solid fa-triangle-exclamation text-terracotta-600 mt-0.5 shrink-0"></i>
+                    <p class="leading-relaxed">
+                        <strong>تنبيه مهم للأجواء الحارة والشمس المباشرة:</strong> تجنّب استخدام ملصقات <strong>الورق الحراري المباشر العادي (Direct Thermal)</strong> المستخدمة في فواتير الشحن؛ لأن حرارة الصيف وأشعة الشمس تحوّل الورق الحراري إلى اللون الأسود وتُخفي الباركود خلال أسابيع قليلة. استخدم دائمًا <strong>شرائط مغلّفة (TZe)</strong> أو <strong>نقل حراري بشريط ريزن (Resin Ribbon)</strong> أو <strong>ورق فينيل/بوليستر ليزر مقاوم للماء</strong>.
+                    </p>
+                </div>
+            </article>
+
+            <!-- Part 3: Recommended Printers & Practical Market Solutions -->
+            <article class="guide-step-card rounded-3xl bg-white border border-stoneware-300 p-5 sm:p-6 space-y-5" data-searchable>
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-espresso-800 text-stoneware-50 text-xs font-extrabold flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-sliders"></i>
+                        </span>
+                        <div>
+                            <span class="text-[11px] font-bold text-terracotta-600 block">خيارات مرنة متوفرة في السوق</span>
+                            <h3 class="text-lg font-extrabold text-espresso-900">أي طابعة أو طريقة طباعة تناسب حجم مزرعتك؟</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+                    <!-- Option 1: Brother P-Touch TZe -->
+                    <div class="rounded-2xl bg-stoneware-50 border-2 border-espresso-900/20 p-4 flex flex-col justify-between gap-3">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-espresso-900 text-stoneware-50 text-[10px] font-extrabold">موصى به للمزارع الصغيرة والمتوسطة</span>
+                                <span class="text-[11px] font-bold text-espresso-500">حتى 250 رأس</span>
+                            </div>
+                            <h4 class="text-base font-extrabold text-espresso-900">طابعات Brother P-Touch (شريط TZe المغلّف)</h4>
+                            <p class="text-espresso-600 leading-relaxed">
+                                أفضل حل جاهز وفوري لمقاس قرط <strong dir="ltr">42 × 24 mm</strong>؛ لأن شريط <strong>TZe بعرض 24 مم</strong> يأتي بطبقة تغليف شفافة مدمجة فوق الحبر، مما يجعله مقاومًا تمامًا للماء والشمس والخدش والغسيل لسنوات.
+                            </p>
+                            <ul class="space-y-1 text-espresso-700">
+                                <li>• <strong>موديلات شائعة:</strong> <span dir="ltr">Brother PT-P710BT</span> / <span dir="ltr">PT-D610BT</span> / <span dir="ltr">PT-E550W</span></li>
+                                <li>• <strong>الشريط المناسب:</strong> شريط <span dir="ltr">TZe-251</span> (أبيض/أسود، عرض 24 مم، لاصق قوي <span dir="ltr">Extra Strength S251</span>)</li>
+                                <li>• <strong>الميزة:</strong> تعمل بالبلوتوث من الجوال أو الكمبيوتر بدون حبر أو ريبون منفصل.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Option 2: Industrial Thermal Transfer (Zebra / TSC) -->
+                    <div class="rounded-2xl bg-stoneware-50 border border-stoneware-300 p-4 flex flex-col justify-between gap-3">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-terracotta-100 text-terracotta-700 text-[10px] font-extrabold">الأوفر تكلفة للمزارع الكبيرة</span>
+                                <span class="text-[11px] font-bold text-espresso-500">200+ رأس</span>
+                            </div>
+                            <h4 class="text-base font-extrabold text-espresso-900">طابعات النقل الحراري (Thermal Transfer + Resin)</h4>
+                            <p class="text-espresso-600 leading-relaxed">
+                                طابعات باركود مكتبية تعتمد على <strong>شريط حبر ريزن (Resin Ribbon)</strong> مع رول ملصقات <strong>بوليستر أو BOPP مقاومة للماء</strong>. تكلفة الملصق الواحد منخفضة جدًا وبثبات صناعي عالٍ.
+                            </p>
+                            <ul class="space-y-1 text-espresso-700">
+                                <li>• <strong>موديلات شائعة:</strong> <span dir="ltr">Zebra ZD220t / ZD421t</span> أو <span dir="ltr">TSC TE200 / TE210</span></li>
+                                <li>• <strong>المستلزمات:</strong> رول ملصقات بوليستر/PP أبيض مقاس <span dir="ltr">40 × 22 mm</span> + شريط حبر <strong>Resin</strong></li>
+                                <li>• <strong>الميزة:</strong> طباعة سريعة لعشرات ومئات الملصقات بأقل تكلفة تشغيلية للرأس.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Option 3: Regular A4 Laser Printer / Print Shop (Zero Hardware Cost) -->
+                    <div class="rounded-2xl bg-stoneware-50 border border-stoneware-300 p-4 flex flex-col justify-between gap-3">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-stoneware-200 text-espresso-800 text-[10px] font-extrabold">بدون شراء طابعة باركود</span>
+                                <span class="text-[11px] font-bold text-espresso-500">بداية سريعة</span>
+                            </div>
+                            <h4 class="text-base font-extrabold text-espresso-900">طابعة ليزر A4 عادية أو الحفر بالليزر المباشر</h4>
+                            <p class="text-espresso-600 leading-relaxed">
+                                إذا لم ترغب بشراء طابعة خاصة الآن، يمكنك استخدام <strong>أي طابعة ليزر A4</strong> (أو أقرب مطبعة) لطباعة ملصقات القطيع على <strong>ورق استيكر فينيل/بوليستر مقاوم للماء مقاس A4</strong>، أو طلب <strong>الحفر بالليزر المباشر</strong> على الأقراط عند التوريد للكميات الكبيرة.
+                            </p>
+                            <ul class="space-y-1 text-espresso-700">
+                                <li>• <strong>نوع الورق:</strong> <span dir="ltr">A4 Waterproof Vinyl / Polyester Laser Sticker</span></li>
+                                <li>• <strong>تنبيه:</strong> يُفضّل الطباعة <strong>ليزر (Laser)</strong> وليس حبر سائل عادي لمنع السيلان بالماء.</li>
+                                <li>• <strong>الميزة:</strong> تكلفة تأسيس صفرية وسهولة طباعة عشرات الملصقات في ورقة واحدة.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- =======================================================
+             FAQ SECTION: CLEAR ANSWERS TO COMMON QUESTIONS
+        ======================================================== -->
+        <section id="faq" class="stage-anchor space-y-5" data-stage>
+            <div class="pb-3 border-b border-stoneware-300">
+                <span class="text-xs font-bold text-terracotta-600 block">إجابات سريعة</span>
+                <h2 class="text-2xl font-extrabold text-espresso-900 mt-0.5">الأسئلة الشائعة أثناء إعداد المزرعة</h2>
+            </div>
+
+            <div class="space-y-2.5">
+                <details class="rounded-2xl bg-white border border-stoneware-300 p-4 sm:p-5" data-searchable open>
+                    <summary class="flex items-center justify-between gap-3 cursor-pointer text-sm sm:text-base font-extrabold text-espresso-900">
+                        <span>لماذا يجب إدخال الأعلاف في المخزن قبل إنشاء الحصص العلفية؟</span>
+                        <i class="faq-chevron fa-solid fa-chevron-down text-xs text-terracotta-600 transition-transform duration-200 shrink-0"></i>
+                    </summary>
+                    <p class="mt-3 pt-3 border-t border-stoneware-200 text-sm text-espresso-600 leading-relaxed">
+                        لأن الحصص العلفية وخلطات العليقة ترتبط مباشرة بأصناف الأعلاف المسجلة في المخزن؛ وذلك ليتمكن النظام من حساب التكلفة الحقيقية لكل حظيرة وخصم الكميات المستهلكة تلقائيًا وتنبيهك قبل نفاد الرصيد.
+                    </p>
+                </details>
+
+                <details class="rounded-2xl bg-white border border-stoneware-300 p-4 sm:p-5" data-searchable>
+                    <summary class="flex items-center justify-between gap-3 cursor-pointer text-sm sm:text-base font-extrabold text-espresso-900">
+                        <span>لماذا لا يظهر منتج المزرعة في منفذ البيع بعد تسجيله؟</span>
+                        <i class="faq-chevron fa-solid fa-chevron-down text-xs text-terracotta-600 transition-transform duration-200 shrink-0"></i>
+                    </summary>
+                    <p class="mt-3 pt-3 border-t border-stoneware-200 text-sm text-espresso-600 leading-relaxed">
+                        يظهر المنتج في منفذ البيع بعد إتمام خطوتين: وجود رصيد متاح منه في الإنتاج (عبوات جاهزة أو منتج محوّل)، واعتماد سعر البيع الخاص به في شاشة التسعير.
+                    </p>
+                </details>
+
+                <details class="rounded-2xl bg-white border border-stoneware-300 p-4 sm:p-5" data-searchable>
+                    <summary class="flex items-center justify-between gap-3 cursor-pointer text-sm sm:text-base font-extrabold text-espresso-900">
+                        <span>ما الفرق بين «المواد» المشتراة و«المنتجات» المعروضة للبيع؟</span>
+                        <i class="faq-chevron fa-solid fa-chevron-down text-xs text-terracotta-600 transition-transform duration-200 shrink-0"></i>
+                    </summary>
+                    <p class="mt-3 pt-3 border-t border-stoneware-200 text-sm text-espresso-600 leading-relaxed">
+                        <strong>المواد</strong> هي المستلزمات التي تشتريها المزرعة لتشغيل الحظائر (مثل الأعلاف ومواد التنظيف والمياه والعلاجات)، بينما <strong>المنتجات</strong> هي ما تنتجه المزرعة وتبيعه للعملاء (مثل الحليب والجبن والسمن والسماد العضوي والمواشي الجاهزة للبيع).
+                    </p>
+                </details>
+
+                <details class="rounded-2xl bg-white border border-stoneware-300 p-4 sm:p-5" data-searchable>
+                    <summary class="flex items-center justify-between gap-3 cursor-pointer text-sm sm:text-base font-extrabold text-espresso-900">
+                        <span>هل يستطيع العامل الميداني أو الطبيب البيطري الاطلاع على الأسعار والحسابات؟</span>
+                        <i class="faq-chevron fa-solid fa-chevron-down text-xs text-terracotta-600 transition-transform duration-200 shrink-0"></i>
+                    </summary>
+                    <p class="mt-3 pt-3 border-t border-stoneware-200 text-sm text-espresso-600 leading-relaxed">
+                        لا؛ تعمل الصلاحيات بمبدأ الحد الأدنى حسب الدور. يرى العامل الميداني مهامه اليومية فقط، ويرى الطبيب البيطري السجلات الصحية للقطيع، بينما يقتصر منفذ البيع على موظف المبيعات وتبقى التقارير المالية وإعدادات الاشتراك للمالك والمدير المخوّل.
+                    </p>
+                </details>
+
+                <details class="rounded-2xl bg-white border border-stoneware-300 p-4 sm:p-5" data-searchable>
+                    <summary class="flex items-center justify-between gap-3 cursor-pointer text-sm sm:text-base font-extrabold text-espresso-900">
+                        <span>هل يجب تعديل معايير المزرعة قبل البدء بالعمل؟</span>
+                        <i class="faq-chevron fa-solid fa-chevron-down text-xs text-terracotta-600 transition-transform duration-200 shrink-0"></i>
+                    </summary>
+                    <p class="mt-3 pt-3 border-t border-stoneware-200 text-sm text-espresso-600 leading-relaxed">
+                        ليس بالضرورة؛ تأتي المنصة بمعايير أولية جاهزة ومتوازنة يمكنك الاعتماد عليها فورًا، ثم تعديل أي معيار لاحقًا في أي وقت ليتطابق مع نظام مزرعتك الخاص.
+                    </p>
+                </details>
+
+                <details class="rounded-2xl bg-white border border-stoneware-300 p-4 sm:p-5" data-searchable>
+                    <summary class="flex items-center justify-between gap-3 cursor-pointer text-sm sm:text-base font-extrabold text-espresso-900">
+                        <span>لماذا يُنصح بإدخال البريد الإلكتروني للموردين عند تسجيلهم؟</span>
+                        <i class="faq-chevron fa-solid fa-chevron-down text-xs text-terracotta-600 transition-transform duration-200 shrink-0"></i>
+                    </summary>
+                    <p class="mt-3 pt-3 border-t border-stoneware-200 text-sm text-espresso-600 leading-relaxed">
+                        لتسهيل إرسال طلبات الشراء الرسمية وتوثيق التواصل مع المورد بجانب رقم الهاتف، مما يسرّع إعادة التوريد عند وصول تنبيهات انخفاض المخزون.
+                    </p>
+                </details>
+
+                <details class="rounded-2xl bg-white border border-stoneware-300 p-4 sm:p-5" data-searchable>
+                    <summary class="flex items-center justify-between gap-3 cursor-pointer text-sm sm:text-base font-extrabold text-espresso-900">
+                        <span>هل يجب شراء طابعة باركود خاصة لطباعة ملصقات QR للقطيع؟</span>
+                        <i class="faq-chevron fa-solid fa-chevron-down text-xs text-terracotta-600 transition-transform duration-200 shrink-0"></i>
+                    </summary>
+                    <p class="mt-3 pt-3 border-t border-stoneware-200 text-sm text-espresso-600 leading-relaxed">
+                        ليس إلزاميًا؛ يمكنك البدء فورًا بطباعة الملصقات على ورق فينيل/بوليستر لاصق مقاوم للماء باستخدام أي طابعة ليزر A4 عادية أو عبر مطبعة قريبة. أما للطباعة اليومية السريعة داخل المزرعة، فنوصي بطابعة <strong>Brother P-Touch</strong> بشريط <strong>TZe المغلّف 24 مم</strong> أو طابعة نقل حراري (مثل <strong>Zebra</strong> أو <strong>TSC</strong>) مع شريط حبر ريزن.
+                    </p>
+                </details>
+
+                <details class="rounded-2xl bg-white border border-stoneware-300 p-4 sm:p-5" data-searchable>
+                    <summary class="flex items-center justify-between gap-3 cursor-pointer text-sm sm:text-base font-extrabold text-espresso-900">
+                        <span>هل يتلف ملصق الباركود على قرط الأذن بسبب الشمس أو الماء؟</span>
+                        <i class="faq-chevron fa-solid fa-chevron-down text-xs text-terracotta-600 transition-transform duration-200 shrink-0"></i>
+                    </summary>
+                    <p class="mt-3 pt-3 border-t border-stoneware-200 text-sm text-espresso-600 leading-relaxed">
+                        عند استخدام ملصقات مقاومة للماء والأشعة فوق البنفسجية (مثل شرائط <strong>Brother TZe المغلّفة</strong> أو ملصقات البوليستر المطبوعة بحبر <strong>Resin</strong> أو ليزر) ولصقها على سطح قرط مسطح ونظيف، تبقى واضحة ومقروءة لفترات طويلة. يجب فقط تجنّب الورق الحراري العادي لأنه يسود ويتلاشى مع حرارة الصيف.
+                    </p>
+                </details>
+
+                <details class="rounded-2xl bg-white border border-stoneware-300 p-4 sm:p-5" data-searchable>
+                    <summary class="flex items-center justify-between gap-3 cursor-pointer text-sm sm:text-base font-extrabold text-espresso-900">
+                        <span>كيف أطلب طبيبًا زائرًا عند إصابة مرضية دون كشف بيانات المزرعة المالية؟</span>
+                        <i class="faq-chevron fa-solid fa-chevron-down text-xs text-terracotta-600 transition-transform duration-200 shrink-0"></i>
+                    </summary>
+                    <p class="mt-3 pt-3 border-t border-stoneware-200 text-sm text-espresso-600 leading-relaxed">
+                        من تنبيه الإصابة المرضية أو من داخل السجل الصحي اضغط <strong>«طلب طبيب زائر»</strong>، اختر الطبيب وحدّد مدة الدخول (مثلًا 3 أيام)، وسيُنشئ النظام رابط دعوة مؤقت بصلاحية «طبيب زائر» تقتصر على السجلات الصحية والحيوانات المصابة فقط وتنتهي تلقائيًا بانتهاء المدة.
+                    </p>
+                </details>
+
+                <details class="rounded-2xl bg-white border border-stoneware-300 p-4 sm:p-5" data-searchable>
+                    <summary class="flex items-center justify-between gap-3 cursor-pointer text-sm sm:text-base font-extrabold text-espresso-900">
+                        <span>هل تصلني تنبيهات كثيرة ومزعجة طوال اليوم؟</span>
+                        <i class="faq-chevron fa-solid fa-chevron-down text-xs text-terracotta-600 transition-transform duration-200 shrink-0"></i>
+                    </summary>
+                    <p class="mt-3 pt-3 border-t border-stoneware-200 text-sm text-espresso-600 leading-relaxed">
+                        لا؛ يقتصر جرس التنبيهات العلوي على الحالات العاجلة فقط (الإصابات المرضية المفتوحة وقرب نفاد العلف) مع أزرار استجابة فورية، بينما تُجمع المتابعات اليومية مثل أعطال التفقد «غير سليم» ودفعات الإنتاج القريبة من الانتهاء والبلاغات الميدانية في قائمة هادئة واحدة تحت <strong>«يحتاج انتباهك»</strong>.
+                    </p>
+                </details>
+
+                <details class="rounded-2xl bg-white border border-stoneware-300 p-4 sm:p-5" data-searchable>
+                    <summary class="flex items-center justify-between gap-3 cursor-pointer text-sm sm:text-base font-extrabold text-espresso-900">
+                        <span>كيف يُتم العامل مهام تفقد الحظائر اليومية بسرعة دون خطوات مكررة؟</span>
+                        <i class="faq-chevron fa-solid fa-chevron-down text-xs text-terracotta-600 transition-transform duration-200 shrink-0"></i>
+                    </summary>
+                    <p class="mt-3 pt-3 border-t border-stoneware-200 text-sm text-espresso-600 leading-relaxed">
+                        جميع بنود تفقد المياه والتجهيزات مضبوطة افتراضيًا على <strong>«سليم»</strong>؛ لذا عند تحديد عدة حظائر لإتمامها جماعيًا يكفي الضغط على <strong>«تأكيد»</strong> لإتمام كل السليم دفعة واحدة، وفتح الحظيرة التي بها عطل فقط لتحديد البند <strong>«غير سليم»</strong> ليصل تلقائيًا إلى «يحتاج انتباهك».
+                    </p>
+                </details>
+            </div>
+        </section>
+
+        <!-- Closing Strategic Banner -->
+        <section class="rounded-[28px] bg-espresso-900 text-stoneware-50 px-6 py-9 sm:px-12 sm:py-11 text-center space-y-4 shadow-[0_20px_50px_rgba(30,25,22,0.16)]">
+            <span class="inline-flex items-center gap-2 text-xs font-bold text-bronze-200">
+                <span class="w-5 h-[1.5px] bg-terracotta-400"></span>
+                جاهز للانطلاق
+                <span class="w-5 h-[1.5px] bg-terracotta-400"></span>
+            </span>
+            <h2 class="headline-balance text-2xl sm:text-3xl font-extrabold leading-tight">
+                تابع سير العمل في مزرعتك بوضوح وعلى أسس مدروسة
+            </h2>
+            <p class="text-sm text-stoneware-300 max-w-2xl mx-auto leading-relaxed">
+                بإتمام هذه الخطوات، يصبح لديك نظام متكامل يربط الحظائر والقطيع والمخزون والإنتاج والمبيعات وفق أهداف واستراتيجيات واضحة تمنحك سيطرة كاملة على مزرعتك يومًا بيوم.
+            </p>
+            <div class="pt-2 flex flex-wrap items-center justify-center gap-3 no-print">
+                <a href="/register" class="px-6 py-3 rounded-xl bg-terracotta-600 hover:bg-terracotta-500 text-stoneware-50 font-bold text-sm transition-colors inline-flex items-center gap-2">
+                    <span>ابدأ إعداد مزرعتك الآن</span>
+                    <i class="fa-solid fa-arrow-left text-xs"></i>
+                </a>
+                <a href="/" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/18 text-stoneware-50 font-bold text-sm transition-colors">
+                    العودة للصفحة الرئيسية
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Structured 4-Column Footer (Matching Landing Page Footer) -->
+    <div class="no-print max-w-7xl mx-auto px-4 sm:px-8 pb-6">
+        <footer class="pt-5 border-t border-stoneware-300">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
+                <!-- Column 1: معلومات -->
+                <div>
+                    <h3 class="text-xs font-extrabold text-espresso-900 mb-2">معلومات</h3>
+                    <ul class="space-y-1.5 text-espresso-600 font-medium">
+                        <li>
+                            <a href="/guide" class="hover:text-terracotta-600 transition-colors">دليل الاستخدام</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 2: الوثائق القانونية -->
+                <div>
+                    <h3 class="text-xs font-extrabold text-espresso-900 mb-2">الوثائق القانونية</h3>
+                    <ul class="space-y-1.5 text-espresso-600 font-medium">
+                        <li>
+                            <button type="button" onclick="openPolicyDialog('terms')" class="hover:text-terracotta-600 transition-colors cursor-pointer">الشروط والأحكام</button>
+                        </li>
+                        <li>
+                            <button type="button" onclick="openPolicyDialog('privacy')" class="hover:text-terracotta-600 transition-colors cursor-pointer">السياسات</button>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: تواصل معنا -->
+                <div>
+                    <h3 class="text-xs font-extrabold text-espresso-900 mb-2">تواصل معنا</h3>
+                    <ul class="space-y-1.5 text-espresso-600 font-medium">
+                        <li>
+                            <a href="https://instagram.com/alhadeera.ae" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-terracotta-600 transition-colors">
+                                <i class="fa-brands fa-instagram text-sm text-terracotta-600"></i>
+                                <span>إنستغرام</span>
+                                <span dir="ltr" class="text-espresso-500">@alhadeera.ae</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:info@alhadeera.ae" class="inline-flex items-center gap-2 hover:text-terracotta-600 transition-colors">
+                                <i class="fa-regular fa-envelope text-sm text-terracotta-600"></i>
+                                <span dir="ltr">info@alhadeera.ae</span>
+                            </a>
+                        </li>
+                        <li class="inline-flex items-center gap-2 text-espresso-500">
+                            <i class="fa-regular fa-clock text-sm text-terracotta-600"></i>
+                            <span>الأحد – الخميس · 9ص – 9م بتوقيت الإمارات</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: تحميل التطبيق -->
+                <div>
+                    <h3 class="text-xs font-extrabold text-espresso-900 mb-2">تحميل التطبيق</h3>
+                    <div class="flex flex-wrap sm:flex-col gap-2 max-w-[205px]">
+                        <button type="button" onclick="showToast('تطبيق الحظيرة قريبًا على App Store — يمكنك الدخول مباشرة من المتصفح')" class="px-3 py-2 rounded-xl bg-espresso-900 hover:bg-espresso-800 text-stoneware-50 transition-colors flex items-center justify-between gap-2.5 cursor-pointer">
+                            <span class="text-right leading-tight">
+                                <span class="block text-[9px] text-stoneware-300">متوفر قريبًا على</span>
+                                <span class="block text-xs font-bold" dir="ltr">App Store</span>
+                            </span>
+                            <i class="fa-brands fa-apple text-base text-bronze-200"></i>
+                        </button>
+                        <button type="button" onclick="showToast('تطبيق الحظيرة قريبًا على Google Play — يمكنك الدخول مباشرة من المتصفح')" class="px-3 py-2 rounded-xl bg-white hover:bg-stoneware-100 border border-stoneware-300 text-espresso-900 transition-colors flex items-center justify-between gap-2.5 cursor-pointer">
+                            <span class="text-right leading-tight">
+                                <span class="block text-[9px] text-espresso-500">متوفر قريبًا على</span>
+                                <span class="block text-xs font-bold" dir="ltr">Google Play</span>
+                            </span>
+                            <i class="fa-brands fa-google-play text-sm text-terracotta-600"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-stoneware-200 flex items-center justify-between text-[11px] text-espresso-400">
+                <p>© الحظيرة — جميع الحقوق محفوظة.</p>
+                <p>دولة الإمارات العربية المتحدة</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Unified Legal & Policies Modal -->
+    <dialog id="policy-dialog" class="m-auto w-[min(92vw,700px)] max-h-[84vh] overflow-hidden rounded-3xl bg-white text-espresso-900 border border-stoneware-300 shadow-[0_28px_70px_rgba(30,25,22,0.28)] p-0 backdrop:bg-espresso-950/60 backdrop:backdrop-blur-xs">
+        <div class="flex flex-col max-h-[calc(84vh-2px)] overflow-hidden">
+            <div class="px-6 py-4 border-b border-stoneware-200 flex items-center justify-between gap-4 bg-stoneware-50 rounded-t-3xl shrink-0">
+                <div>
+                    <span class="text-[11px] font-bold text-terracotta-600 block">منصة الحظيرة · الوثائق القانونية</span>
+                    <h3 id="policy-dialog-title" class="text-lg font-extrabold text-espresso-900 mt-0.5">الشروط والسياسات</h3>
+                </div>
+                <button type="button" onclick="closePolicyDialog()" class="w-9 h-9 rounded-xl border border-stoneware-300 bg-white hover:bg-stoneware-100 text-espresso-700 flex items-center justify-center cursor-pointer" aria-label="إغلاق">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+            <nav id="policy-dialog-tabs" class="px-4 py-2 border-b border-stoneware-200 bg-stoneware-50/80 flex items-center gap-1.5 overflow-x-auto policy-scroll-clean shrink-0" aria-label="أقسام السياسات">
+                <button type="button" data-policy-tab="terms" onclick="scrollPolicySection('terms')" class="landing-policy-tab is-active">الشروط والأحكام</button>
+                <button type="button" data-policy-tab="privacy" onclick="scrollPolicySection('privacy')" class="landing-policy-tab">الخصوصية</button>
+                <button type="button" data-policy-tab="retention" onclick="scrollPolicySection('retention')" class="landing-policy-tab">حفظ البيانات</button>
+                <button type="button" data-policy-tab="transactions" onclick="scrollPolicySection('transactions')" class="landing-policy-tab">المعاملات والمرتجعات</button>
+            </nav>
+            <div id="policy-dialog-body" class="flex-1 min-h-0 px-6 py-5 overflow-y-auto policy-scroll-clean space-y-3 text-sm text-espresso-700 leading-relaxed"></div>
+            <div class="px-6 py-3.5 border-t border-stoneware-200 bg-stoneware-50 rounded-b-3xl flex justify-end shrink-0">
+                <button type="button" onclick="closePolicyDialog()" class="px-5 py-2 rounded-xl bg-espresso-900 hover:bg-espresso-800 text-stoneware-50 text-xs font-bold transition-colors cursor-pointer">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Quiet Toast Notification -->
+    <div id="toast-banner" role="status" aria-live="polite" class="no-print fixed bottom-5 right-5 z-50 bg-espresso-900 text-stoneware-50 px-4 py-3 rounded-xl text-xs font-bold shadow-lg transform translate-y-24 opacity-0 transition-all duration-200 flex items-center gap-2.5">
+        <i class="fa-solid fa-circle-check text-bronze-200"></i>
+        <span id="toast-text">تم التحديث بنجاح</span>
+    </div>
+
+    <script>
+        const searchInput = document.getElementById('guide-search');
+        const emptyState = document.getElementById('guide-search-empty');
+        const items = Array.from(document.querySelectorAll('[data-searchable]'));
+        const stages = Array.from(document.querySelectorAll('[data-stage]'));
+
+        function normalizeArabic(text) {
+            return (text || '')
+                .toLowerCase()
+                .replace(/[\u064B-\u065F\u0670]/g, '')
+                .replace(/[أإآ]/g, 'ا')
+                .replace(/ة/g, 'ه')
+                .replace(/ى/g, 'ي')
+                .trim();
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener('input', () => {
+                const q = normalizeArabic(searchInput.value);
+                let visibleCount = 0;
+                items.forEach((el) => {
+                    const hay = normalizeArabic(el.textContent);
+                    const match = !q || hay.includes(q);
+                    el.classList.toggle('hidden', !match);
+                    if (match) visibleCount += 1;
+                    if (match && q && el.tagName === 'DETAILS') el.open = true;
+                });
+                stages.forEach((stage) => {
+                    const anyVisible = Array.from(stage.querySelectorAll('[data-searchable]')).some((el) => !el.classList.contains('hidden'));
+                    stage.classList.toggle('hidden', !anyVisible);
+                });
+                if (emptyState) emptyState.classList.toggle('hidden', visibleCount > 0);
+            });
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast-banner');
+            const textEl = document.getElementById('toast-text');
+            if (!toast || !textEl) return;
+            textEl.textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 2400);
+        }
+
+        const policyDialog = document.getElementById('policy-dialog');
+        let policyModulePromise = null;
+        let policiesRendered = false;
+
+        function loadPlatformPoliciesModule() {
+            if (!policyModulePromise) policyModulePromise = import('/platform-policies.js');
+            return policyModulePromise;
+        }
+        function setActivePolicyTab(kind) {
+            document.querySelectorAll('#policy-dialog-tabs [data-policy-tab]').forEach((btn) => {
+                btn.classList.toggle('is-active', btn.dataset.policyTab === kind);
+            });
+        }
+        function scrollPolicySection(kind, instant = false) {
+            const bodyEl = document.getElementById('policy-dialog-body');
+            const target = bodyEl?.querySelector(`[data-policy-section="${kind}"]`);
+            setActivePolicyTab(kind);
+            if (!bodyEl || !target) return;
+            const top = Math.max(0, target.offsetTop - bodyEl.offsetTop - 16);
+            bodyEl.scrollTo({ top, behavior: instant ? 'auto' : 'smooth' });
+        }
+        async function openPolicyDialog(kind = 'terms') {
+            const bodyEl = document.getElementById('policy-dialog-body');
+            if (!policiesRendered) {
+                try {
+                    const { renderUnifiedPolicies } = await loadPlatformPoliciesModule();
+                    renderUnifiedPolicies(bodyEl, {
+                        sectionClass: 'landing-policy-section space-y-3',
+                        docTitleClass: 'landing-policy-doc-title',
+                        headingClass: 'text-sm font-extrabold text-espresso-900 pt-2 first:pt-0',
+                        listClass: 'list-disc pr-5 space-y-1.5 text-espresso-700',
+                        tableClass: 'landing-policy-table',
+                        metaClass: 'landing-policy-meta'
+                    });
+                    policiesRendered = true;
+                } catch {
+                    bodyEl.textContent = 'تعذر تحميل نص السياسات حاليًا. يرجى المحاولة مرة أخرى.';
+                }
+            }
+            if (!policyDialog.open) policyDialog.showModal();
+            const safeKind = ['terms', 'privacy', 'retention', 'transactions'].includes(kind) ? kind : 'terms';
+            requestAnimationFrame(() => scrollPolicySection(safeKind, true));
+        }
+        function closePolicyDialog() {
+            if (policyDialog?.open) policyDialog.close();
+        }
+        policyDialog?.addEventListener('click', (e) => {
+            if (e.target === policyDialog) closePolicyDialog();
+        });
+        document.getElementById('policy-dialog-body')?.addEventListener('scroll', (e) => {
+            const bodyEl = e.currentTarget;
+            const sections = Array.from(bodyEl.querySelectorAll('[data-policy-section]'));
+            if (!sections.length) return;
+            const pivot = bodyEl.scrollTop + bodyEl.offsetTop + 48;
+            let active = sections[0].dataset.policySection;
+            for (const sec of sections) {
+                if (sec.offsetTop <= pivot) active = sec.dataset.policySection;
+            }
+            setActivePolicyTab(active);
+        }, { passive: true });
+
+        function setMobileMenuOpen(isOpen) {
+            const panel = document.getElementById('mobile-nav-panel');
+            const backdrop = document.getElementById('mobile-nav-backdrop');
+            const toggleBtn = document.getElementById('mobile-menu-toggle');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (!panel || !toggleBtn || !icon) return;
+            panel.classList.toggle('hidden', !isOpen);
+            panel.setAttribute('aria-hidden', String(!isOpen));
+            if (backdrop) {
+                backdrop.classList.toggle('hidden', !isOpen);
+                backdrop.setAttribute('aria-hidden', String(!isOpen));
+            }
+            toggleBtn.setAttribute('aria-expanded', String(isOpen));
+            toggleBtn.setAttribute('aria-label', isOpen ? 'إغلاق القائمة' : 'فتح القائمة');
+            icon.className = isOpen ? 'fa-solid fa-xmark text-lg' : 'fa-solid fa-bars text-base';
+        }
+
+        function toggleMobileMenu() {
+            const panel = document.getElementById('mobile-nav-panel');
+            if (!panel) return;
+            setMobileMenuOpen(panel.classList.contains('hidden'));
+        }
+
+        function closeMobileMenu() {
+            setMobileMenuOpen(false);
+        }
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768) closeMobileMenu();
+        });
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMobileMenu();
+        });
+    </script>
+</body>
+</html>

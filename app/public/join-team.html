@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الانضمام إلى فريق المزرعة | الحظيرة</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap">
+  <style nonce="__CSP_NONCE__">
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#f6f5ef;color:#173b2b;font-family:Tajawal,'IBM Plex Sans Arabic',Cairo,sans-serif}
+    .card{width:min(100%,530px);padding:38px;background:#fff;border:1px solid #e8ebe4;border-radius:24px;box-shadow:0 20px 60px #183b2720}
+    .logo{width:170px;max-width:70%;height:auto;display:block;margin:0 auto 30px}.tag{display:block;text-align:center;color:#a76c48;font-size:13px;font-weight:800}
+    h1{text-align:center;font-size:30px;line-height:1.3;margin:10px 0 8px}p{text-align:center;color:#718078;line-height:1.7;margin:0 0 22px}
+    dl{margin:20px 0;padding:18px 20px;background:#f8faf7;border-radius:16px}dl div{display:flex;justify-content:space-between;gap:16px;margin:10px 0}dt{color:#728277}dd{margin:0;font-weight:800;text-align:left;overflow-wrap:anywhere}
+    button,.button{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:12px 18px;border:0;border-radius:14px;background:linear-gradient(90deg,#0f3324,#184e38);color:#fff;font:800 16px Tajawal,'IBM Plex Sans Arabic',Cairo,sans-serif;text-decoration:none;cursor:pointer}
+    button:disabled{opacity:.5;cursor:not-allowed}.outline{margin-top:10px;background:#fff;border:1px solid #dce6db;color:#184e38}
+    .message{margin-top:18px;padding:13px 16px;border-radius:12px;background:#f1f6ef;color:#285b40;text-align:center;line-height:1.6}.message.error{background:#fff2ee;color:#9b4c3c}[hidden]{display:none!important}
+  </style>
+  <script src="/join-team.js" nonce="__CSP_NONCE__" type="module"></script>
+</head>
+<body>
+  <main class="card">
+    <img class="logo" src="/logo.png" alt="الحظيرة">
+    <span id="tag" class="tag">دعوة فريق المزرعة</span>
+    <h1 id="title">جارٍ التحقق من الدعوة…</h1>
+    <p id="hint">انتظر لحظة لعرض بيانات المزرعة.</p>
+    <dl id="details" hidden>
+      <div><dt>المزرعة</dt><dd id="farm"></dd></div>
+      <div><dt>الدور</dt><dd id="role"></dd></div>
+      <div><dt>المواقع</dt><dd id="sites"></dd></div>
+      <div id="vet-animals-row" hidden><dt>الحيوانات المخوّلة</dt><dd id="vet-animals"></dd></div>
+      <div id="vet-until-row" hidden><dt>صالح حتى</dt><dd id="vet-until"></dd></div>
+      <div><dt>وسيلة الدخول</dt><dd id="contact" dir="ltr"></dd></div>
+    </dl>
+    <button id="accept" type="button" hidden>قبول الدعوة والانضمام</button>
+    <a id="open-workspace" class="button" href="/" hidden>فتح مساحة العمل</a>
+    <a id="login" class="button" href="/" hidden>تسجيل الدخول أو إنشاء حساب</a>
+    <button id="switch-account" class="outline" type="button" hidden>استخدام حساب آخر</button>
+    <div id="message" class="message" hidden></div>
+  </main>
+</body>
+</html>

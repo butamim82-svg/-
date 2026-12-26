@@ -1,0 +1,16 @@
+[Unit]
+Description=Encrypted backup of the deployed Alhadeera release and server settings when changed
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/opt/alhadeera-pilot/current/app
+Environment=PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin
+ExecStart=/usr/bin/flock -w 180 /var/lib/alhadeera-pilot/backup.lock /usr/bin/env node scripts/pilot-backup.mjs system
+UMask=0077
+TimeoutStartSec=10min
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/alhadeera-pilot
+ProtectHome=read-only

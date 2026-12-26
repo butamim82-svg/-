@@ -1,0 +1,11 @@
+[Unit]
+Description=Weekly isolated pilot restoration check
+
+[Timer]
+OnCalendar=Sun *-*-* 04:15:00
+Persistent=yes
+RandomizedDelaySec=10min
+Unit=alhadeera-pilot-restore-check.service
+
+[Install]
+WantedBy=timers.target

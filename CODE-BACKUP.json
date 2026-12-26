@@ -1,0 +1,17 @@
+{
+  "kind": "alhadeera-production-code-only-snapshot",
+  "version": 1,
+  "preparedAt": "2026-11-27T17:37:45.615Z",
+  "releaseId": "2026-11-23T17-01-03-120Z-72fb85fa5c",
+  "schemaVersion": 84,
+  "sourceFiles": 319,
+  "sourceFilesMatchReleaseManifest": true,
+  "secretScanPassed": true,
+  "databaseIncluded": false,
+  "privateKeysIncluded": false,
+  "runtimeSettingsIncluded": false,
+  "attachmentsIncluded": false,
+  "nodeModulesIncluded": false,
+  "priorGitHistoryIncluded": false,
+  "branch": "codex/production-code-backup-2026-11-27"
+}

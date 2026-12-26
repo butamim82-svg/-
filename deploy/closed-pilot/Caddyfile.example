@@ -1,0 +1,12 @@
+# Replace only the hostname with the exact ALHADEERA_PUBLIC_ORIGIN host.
+# Import this file from the host's Caddyfile; do not overwrite unrelated sites.
+pilot.example.com {
+    encode zstd gzip
+    header X-Robots-Tag "noindex, nofollow, noarchive"
+    reverse_proxy 127.0.0.1:4189 {
+        header_up Host {host}
+        header_up X-Forwarded-Proto {scheme}
+        header_up X-Forwarded-For {remote_host}
+    }
+    # Deliberately no access log: invitation/reset URLs and cookies stay out of it.
+}

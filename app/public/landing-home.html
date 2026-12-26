@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1e1916">
+    <meta name="description" content="الحظيرة — المنصة الأسهل لإدارة القطيع والباركود والحظائر والأعلاف والمبيعات في دولة الإمارات.">
+    <title>الحظيرة | النظام الأسهل لإدارة الثروة الحيوانية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preload" href="/landing/assets/tajawal-regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="/landing/assets/tajawal-bold.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        brand: ['Tajawal', 'Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        stoneware: {
+                            50: '#faf8f5',
+                            100: '#f4f0ea',
+                            200: '#ece5dc',
+                            300: '#e2d8cb',
+                            400: '#cfc2b2',
+                        },
+                        espresso: {
+                            950: '#15110f',
+                            900: '#1e1916',
+                            800: '#2b241f',
+                            700: '#3f352e',
+                            600: '#5a4e45',
+                            500: '#786b61',
+                            400: '#9c8f84',
+                        },
+                        terracotta: {
+                            700: '#8f411e',
+                            600: '#b45a2e',
+                            500: '#cb6f42',
+                            400: '#d89364',
+                            200: '#ebd2c3',
+                            100: '#f8ece5',
+                            50: '#fcf5f0',
+                        },
+                        bronze: {
+                            500: '#c79355',
+                            200: '#ead8be',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @font-face {
+            font-family: 'Tajawal';
+            src: url('/landing/assets/tajawal-regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Tajawal';
+            src: url('/landing/assets/tajawal-medium.ttf') format('truetype');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Tajawal';
+            src: url('/landing/assets/tajawal-bold.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        :root {
+            --canvas: #faf8f5;
+            --surface: #ffffff;
+            --surface-soft: #f4f0ea;
+            --ink: #1e1916;
+            --ink-soft: #5a4e45;
+            --muted: #84776c;
+            --line: #e4dbd0;
+            --accent: #b45a2e;
+            --accent-deep: #8f411e;
+            --gold: #d49b54;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            background-color: var(--canvas);
+            color: var(--ink);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* Full-Page Vertical Snap on Desktop — Never Stops Halfway */
+        @media (min-width: 1024px) {
+            html, body {
+                height: 100vh;
+                overflow: hidden;
+            }
+            .snap-container {
+                height: 100vh;
+                overflow-y: auto;
+                scroll-snap-type: y mandatory;
+                scroll-behavior: smooth;
+                overscroll-behavior-y: contain;
+            }
+            .snap-page {
+                height: 100vh;
+                min-height: 100vh;
+                scroll-snap-align: start;
+                scroll-snap-stop: always;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                padding-top: 4rem;
+                overflow: hidden;
+            }
+        }
+        @media (max-width: 1023px) {
+            .snap-page {
+                padding-top: 5.5rem;
+                padding-bottom: 3.5rem;
+            }
+        }
+
+        .snap-container::-webkit-scrollbar { width: 5px; }
+        .snap-container::-webkit-scrollbar-track { background: var(--canvas); }
+        .snap-container::-webkit-scrollbar-thumb { background: #d2c6b8; border-radius: 9999px; }
+
+        .nav-page-link {
+            position: relative;
+            transition: color 0.2s ease;
+        }
+        .nav-page-link.is-active {
+            color: var(--ink);
+            font-weight: 700;
+        }
+        .nav-page-link.is-active::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            left: 0;
+            bottom: -6px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .page-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background: #cfc2b2;
+            transition: height 0.25s ease, background-color 0.25s ease;
+        }
+        .page-dot.is-active {
+            height: 24px;
+            background: #b45a2e;
+        }
+
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+        .headline-balance { text-wrap: balance; }
+
+        /* Brand Logo Display (Preserves Approved Original Colors & Copper Sheep Face) */
+        .logo-light {
+            filter: brightness(0) invert(1);
+            opacity: 0.94;
+        }
+
+        /* Signature Barcode Scan Beam Motion */
+        @keyframes scanSweep {
+            0%, 100% { top: 14%; opacity: 0.85; }
+            50% { top: 82%; opacity: 1; }
+        }
+        .scan-beam {
+            animation: scanSweep 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+            box-shadow: 0 0 18px 3px rgba(212, 155, 84, 0.65), 0 0 6px 1px rgba(180, 90, 46, 0.9);
+        }
+
+        @keyframes scanFlashPulse {
+            0% { opacity: 0.55; }
+            100% { opacity: 0; }
+        }
+        .scan-flash {
+            animation: scanFlashPulse 0.45s ease-out forwards;
+        }
+
+        /* Realistic Crisp CSS Barcode Bars */
+        .barcode-stripes {
+            background-image: repeating-linear-gradient(
+                90deg,
+                #1e1916 0px, #1e1916 2px,
+                transparent 2px, transparent 4px,
+                #1e1916 4px, #1e1916 7px,
+                transparent 7px, transparent 9px,
+                #1e1916 9px, #1e1916 10px,
+                transparent 10px, transparent 13px,
+                #1e1916 13px, #1e1916 16px,
+                transparent 16px, transparent 18px,
+                #1e1916 18px, #1e1916 20px,
+                transparent 20px, transparent 23px
+            );
+        }
+
+        /* Subtle Horizon Art Blending */
+        .horizon-mask-light {
+            mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0.72) 72%, rgba(0, 0, 0, 0) 100%);
+            -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0.72) 72%, rgba(0, 0, 0, 0) 100%);
+        }
+        .horizon-mask-dark {
+            mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 55%, rgba(0, 0, 0, 0.8) 78%, rgba(0, 0, 0, 0) 100%);
+            -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 55%, rgba(0, 0, 0, 0.8) 78%, rgba(0, 0, 0, 0) 100%);
+        }
+
+        /* Realistic Landscape Tablet Hardware Frame (Alhadeera Espresso Anodized Palette) */
+        .hero-tablet-chassis {
+            position: relative;
+            border-radius: 30px;
+            padding: 3.5px;
+            background: linear-gradient(145deg, #4b4038 0%, #27211d 22%, #171310 58%, #3c322b 88%, #1a1512 100%);
+            box-shadow:
+                0 34px 74px -16px rgba(30, 25, 22, 0.30),
+                0 14px 30px -10px rgba(30, 25, 22, 0.16),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+        .hero-tablet-btn {
+            position: absolute;
+            top: -3px;
+            height: 3px;
+            border-radius: 3px 3px 0 0;
+            background: linear-gradient(90deg, #241e1a, #5d5148, #241e1a);
+            box-shadow: 0 -1px 2px rgba(30, 25, 22, 0.25);
+        }
+        .hero-tablet-bezel {
+            position: relative;
+            border-radius: 26.5px;
+            padding: 13px;
+            background: linear-gradient(160deg, #1b1613 0%, #110e0c 100%);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+        }
+        .hero-tablet-screen {
+            position: relative;
+            border-radius: 15px;
+            background: #faf8f5;
+            overflow: hidden;
+            box-shadow: inset 0 0 0 1px rgba(30, 25, 22, 0.08);
+        }
+        .hero-tablet-glare {
+            background: linear-gradient(122deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.04) 26%, transparent 46%);
+        }
+
+        /* Device Showcase Frame (Strictly Contained Inside Its Grid Column) */
+        .device-shell {
+            transition: max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            width: 100%;
+            max-width: 336px;
+            border-radius: 38px;
+        }
+        .device-shell.is-tablet {
+            max-width: 416px;
+            border-radius: 26px;
+        }
+
+        /* Screen Crossfade */
+        .screen-scene {
+            transition: opacity 0.28s ease, transform 0.28s ease;
+        }
+        .screen-hidden {
+            display: none;
+            opacity: 0;
+        }
+        .screen-active {
+            display: flex;
+            opacity: 1;
+            animation: screenIn 0.28s ease-out;
+        }
+        @keyframes screenIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Interactive Step Accordion Row */
+        .step-item {
+            transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .step-item.is-active {
+            background-color: #ffffff;
+            border-color: #d89364;
+            box-shadow: 0 14px 34px rgba(30, 25, 22, 0.06);
+        }
+
+        /* Receipt Paper */
+        .receipt-paper {
+            background: repeating-linear-gradient(
+                #ffffff,
+                #ffffff 20px,
+                #faf7f3 20px,
+                #faf7f3 21px
+            );
+        }
+
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        .landing-policy-meta {
+            margin: 0 0 0.25rem;
+            padding: 0.55rem 0.75rem;
+            border-radius: 0.75rem;
+            background: #faf7f3;
+            border: 1px solid #e7dfd4;
+            color: #6b5d52;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .landing-policy-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.4rem 0;
+            font-size: 0.8125rem;
+            border: 1px solid #e7dfd4;
+            border-radius: 0.75rem;
+            overflow: hidden;
+        }
+        .landing-policy-table th,
+        .landing-policy-table td {
+            padding: 0.55rem 0.7rem;
+            border-bottom: 1px solid #efe8de;
+            text-align: right;
+            vertical-align: top;
+        }
+        .landing-policy-table th {
+            background: #faf7f3;
+            color: #1e1916;
+            font-weight: 800;
+        }
+        .landing-policy-table tbody tr:last-child td {
+            border-bottom: 0;
+        }
+        .policy-scroll-clean {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
+        }
+        .policy-scroll-clean::-webkit-scrollbar {
+            display: none;
+        }
+        .landing-policy-tab {
+            padding: 0.45rem 0.75rem;
+            border-radius: 0.65rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #6b5d52;
+            background: transparent;
+            border: 1px solid transparent;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+        }
+        .landing-policy-tab:hover {
+            color: #1e1916;
+            background: #f3ede5;
+        }
+        .landing-policy-tab.is-active {
+            color: #1e1916;
+            background: #ffffff;
+            border-color: #dfd4c7;
+            box-shadow: 0 1px 2px rgba(30, 25, 22, 0.06);
+        }
+        .landing-policy-section {
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+            border-top: 2px solid #efe8de;
+        }
+        .landing-policy-section:first-child {
+            padding-top: 0;
+            margin-top: 0;
+            border-top: 0;
+        }
+        .landing-policy-doc-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #1e1916;
+            margin: 0 0 0.6rem;
+        }
+        .mobile-nav-link {
+            transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+        }
+        .mobile-nav-link.is-active {
+            background-color: #ffffff;
+            border-color: #e7dfd4;
+            color: #964e2a;
+            font-weight: 700;
+            box-shadow: 0 1px 2px rgba(30, 25, 22, 0.05);
+        }
+        @media (min-width: 768px) {
+            #mobile-menu-toggle, #mobile-nav-panel, #mobile-nav-backdrop {
+                display: none !important;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .scan-beam, .scan-flash { animation: none !important; }
+            .device-shell, .screen-scene, .step-item { transition: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-stoneware-50 text-espresso-900 selection:bg-espresso-900 selection:text-stoneware-50">
+
+    <!-- Top Page Progress Bar -->
+    <div class="fixed top-0 inset-x-0 h-[3px] bg-stoneware-200 z-50">
+        <div id="page-progress" class="h-full bg-terracotta-600 transition-all duration-300" style="width: 25%;"></div>
+    </div>
+
+    <!-- Clean 3-Zone Fixed Header -->
+    <header class="fixed top-[3px] inset-x-0 z-40 bg-stoneware-50/92 backdrop-blur-md border-b border-stoneware-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-6">
+            <!-- Zone 1: Mobile Menu Toggle + Brand Wordmark -->
+            <div class="flex items-center gap-3 shrink-0">
+                <button
+                    type="button"
+                    id="mobile-menu-toggle"
+                    onclick="toggleMobileMenu()"
+                    class="flex md:hidden w-9 h-9 rounded-xl border border-stoneware-300 bg-white/85 hover:bg-stoneware-100 text-espresso-900 items-center justify-center transition-colors cursor-pointer"
+                    aria-label="فتح القائمة"
+                    aria-expanded="false"
+                    aria-controls="mobile-nav-panel"
+                >
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-sm"></i>
+                </button>
+                <button type="button" onclick="jumpToPage(0)" class="flex items-center shrink-0 cursor-pointer" aria-label="الحظيرة — الرئيسية">
+                    <img src="/logo.png?v=copper" alt="الحظيرة" class="h-9 sm:h-10 w-auto object-contain" width="152" height="50" referrerPolicy="no-referrer">
+                </button>
+            </div>
+
+            <!-- Zone 2: Page Navigation -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-espresso-600" aria-label="أقسام الصفحة">
+                <button type="button" onclick="jumpToPage(0)" data-page-nav="0" class="nav-page-link is-active hover:text-espresso-900 whitespace-nowrap cursor-pointer py-1">الرئيسية</button>
+                <button type="button" onclick="jumpToPage(1)" data-page-nav="1" class="nav-page-link hover:text-espresso-900 whitespace-nowrap cursor-pointer py-1">رحلة النظام</button>
+                <button type="button" onclick="jumpToPage(2)" data-page-nav="2" class="nav-page-link hover:text-espresso-900 whitespace-nowrap cursor-pointer py-1">الأسعار</button>
+                <button type="button" onclick="jumpToPage(3)" data-page-nav="3" class="nav-page-link hover:text-espresso-900 whitespace-nowrap cursor-pointer py-1">تواصل والبدء</button>
+                <a href="/guide" class="nav-page-link hover:text-espresso-900 whitespace-nowrap py-1">دليل الاستخدام</a>
+            </nav>
+
+            <!-- Zone 3: Account Actions -->
+            <div class="flex items-center gap-4 shrink-0">
+                <a href="/login" class="text-sm font-semibold text-espresso-700 hover:text-terracotta-600 transition-colors whitespace-nowrap">
+                    تسجيل الدخول
+                </a>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Panel -->
+        <div id="mobile-nav-panel" class="hidden md:hidden border-t border-stoneware-300 bg-stoneware-50/98 backdrop-blur-md shadow-xl" aria-hidden="true">
+            <nav class="max-w-7xl mx-auto px-4 py-3.5 flex flex-col gap-1.5 text-sm font-medium text-espresso-700" aria-label="قائمة الجوال">
+                <button type="button" onclick="mobileJumpToPage(0)" data-page-nav="0" class="mobile-nav-link is-active w-full text-right px-3.5 py-2.5 rounded-xl border border-transparent hover:bg-white hover:text-espresso-900 flex items-center justify-between cursor-pointer">
+                    <span>الرئيسية</span>
+                    <i class="fa-solid fa-chevron-left text-[10px] text-espresso-400"></i>
+                </button>
+                <button type="button" onclick="mobileJumpToPage(1)" data-page-nav="1" class="mobile-nav-link w-full text-right px-3.5 py-2.5 rounded-xl border border-transparent hover:bg-white hover:text-espresso-900 flex items-center justify-between cursor-pointer">
+                    <span>رحلة النظام</span>
+                    <i class="fa-solid fa-chevron-left text-[10px] text-espresso-400"></i>
+                </button>
+                <button type="button" onclick="mobileJumpToPage(2)" data-page-nav="2" class="mobile-nav-link w-full text-right px-3.5 py-2.5 rounded-xl border border-transparent hover:bg-white hover:text-espresso-900 flex items-center justify-between cursor-pointer">
+                    <span>الأسعار</span>
+                    <i class="fa-solid fa-chevron-left text-[10px] text-espresso-400"></i>
+                </button>
+                <button type="button" onclick="mobileJumpToPage(3)" data-page-nav="3" class="mobile-nav-link w-full text-right px-3.5 py-2.5 rounded-xl border border-transparent hover:bg-white hover:text-espresso-900 flex items-center justify-between cursor-pointer">
+                    <span>تواصل والبدء</span>
+                    <i class="fa-solid fa-chevron-left text-[10px] text-espresso-400"></i>
+                </button>
+                <a href="/guide" onclick="closeMobileMenu()" class="mobile-nav-link w-full text-right px-3.5 py-2.5 rounded-xl border border-transparent hover:bg-white hover:text-espresso-900 flex items-center justify-between">
+                    <span class="inline-flex items-center gap-2"><i class="fa-solid fa-book-open text-xs text-terracotta-600"></i>دليل الاستخدام</span>
+                    <i class="fa-solid fa-chevron-left text-[10px] text-espresso-400"></i>
+                </a>
+                <div class="pt-2.5 mt-1 border-t border-stoneware-200">
+                    <a href="/register" onclick="closeMobileMenu()" class="block w-full py-2.5 px-4 rounded-xl bg-espresso-900 hover:bg-espresso-800 text-stoneware-50 text-xs font-bold text-center transition-colors">
+                        ابدأ مزرعتك الآن
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Backdrop -->
+    <div id="mobile-nav-backdrop" onclick="closeMobileMenu()" class="hidden md:hidden fixed inset-0 bg-espresso-950/30 backdrop-blur-[1px] z-30" aria-hidden="true"></div>
+
+    <!-- Desktop Side Page Dots -->
+    <div class="hidden xl:flex fixed left-5 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-2.5" aria-label="التنقل بين الصفحات">
+        <button type="button" onclick="jumpToPage(0)" data-page-dot="0" class="page-dot is-active cursor-pointer" aria-label="الصفحة الأولى: الرئيسية"></button>
+        <button type="button" onclick="jumpToPage(1)" data-page-dot="1" class="page-dot cursor-pointer" aria-label="الصفحة الثانية: رحلة النظام"></button>
+        <button type="button" onclick="jumpToPage(2)" data-page-dot="2" class="page-dot cursor-pointer" aria-label="الصفحة الثالثة: الأسعار والاشتراك"></button>
+        <button type="button" onclick="jumpToPage(3)" data-page-dot="3" class="page-dot cursor-pointer" aria-label="الصفحة الرابعة: تواصل والبدء"></button>
+    </div>
+
+    <!-- Full-Page Snap Container -->
+    <main id="snap-container" class="snap-container">
+
+    <!-- ============================================================
+         PAGE 1: HERO WITH LIVESTOCK & BARN SILHOUETTE ARTWORK
+    ============================================================= -->
+    <section id="hero" data-page="0" class="snap-page relative border-b border-stoneware-300/80">
+        <!-- Bespoke Architectural Livestock & Barn Silhouette Horizon -->
+        <div class="pointer-events-none select-none absolute inset-x-0 bottom-0 h-[56%] sm:h-[64%] overflow-hidden" aria-hidden="true">
+            <img
+                src="/landing-horizon-light.jpg"
+                alt=""
+                class="w-full h-full object-cover object-bottom opacity-90 horizon-mask-light"
+                loading="eager"
+            >
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-12 items-center">
+
+                <!-- Right Column (Narrative & CTA) -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="flex items-center gap-3 text-xs sm:text-sm font-bold text-terracotta-600">
+                        <span class="w-7 h-[2px] bg-terracotta-600 inline-block"></span>
+                        <span>إدارة الثروة الحيوانية في دولة الإمارات</span>
+                    </div>
+
+                    <h1 class="headline-balance text-4xl sm:text-5xl xl:text-[3.2rem] font-extrabold text-espresso-900 leading-[1.22]">
+                        أدر حلالك وحظائرك بكل سهولة
+                        <span class="block text-terracotta-600 mt-1">بمسحة باركود واحدة.</span>
+                    </h1>
+
+                    <p class="text-espresso-600 text-base sm:text-lg leading-relaxed max-w-xl">
+                        <strong class="text-espresso-900">الحظيرة</strong> نظام رقمي متكامل لحفظ سجلات المواشي وأتمتة المهام اليومية داخل الحظائر، مع تنبيهات استباقية للمخزون والمواسم والطقس — ووصول فوري لبيانات كل رأس أو حظيرة بمسحة باركود واحدة.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                        <a href="/register" class="px-6 py-3.5 rounded-xl bg-espresso-900 hover:bg-espresso-800 text-stoneware-50 font-bold text-sm sm:text-base transition-colors inline-flex items-center gap-2.5 shadow-sm">
+                            <span>ابدأ تجربتك المجانية</span>
+                            <i class="fa-solid fa-arrow-left text-xs text-bronze-200"></i>
+                        </a>
+                        <button type="button" onclick="jumpToPage(1)" class="px-5 py-3.5 rounded-xl bg-white/90 hover:bg-white border border-stoneware-400 text-espresso-900 font-bold text-sm sm:text-base transition-colors inline-flex items-center gap-2.5 cursor-pointer">
+                            <i class="fa-solid fa-layer-group text-terracotta-600"></i>
+                            <span>جرّب رحلة النظام</span>
+                        </button>
+                    </div>
+
+                    <div class="pt-4 border-t border-stoneware-300/90 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-medium">
+                        <span class="inline-flex items-center gap-1.5 text-espresso-800 font-semibold">
+                            <i class="fa-solid fa-check text-[11px] text-terracotta-700"></i>
+                            تجربة مجانية دون التزام
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 text-espresso-800 font-semibold">
+                            <i class="fa-solid fa-check text-[11px] text-terracotta-700"></i>
+                            الدرهم الإماراتي (AED)
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 text-espresso-800 font-semibold">
+                            <i class="fa-solid fa-check text-[11px] text-terracotta-700"></i>
+                            لا يحتاج أجهزة مسح خاصة
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Left Column (Realistic Landscape Tablet Showcase) -->
+                <div class="lg:col-span-6 flex flex-col items-center lg:items-end">
+                    <div class="w-full max-w-[565px] select-none">
+                        <!-- Physical Anodized Espresso Tablet Chassis -->
+                        <div class="hero-tablet-chassis">
+                            <!-- Hardware Side Buttons (Power + Volume Rockers) -->
+                            <span class="hero-tablet-btn left-14 w-9" aria-hidden="true"></span>
+                            <span class="hero-tablet-btn right-14 w-6" aria-hidden="true"></span>
+                            <span class="hero-tablet-btn right-[88px] w-6" aria-hidden="true"></span>
+
+                            <!-- Uniform Dark Glass Bezel -->
+                            <div class="hero-tablet-bezel">
+                                <!-- Front Landscape Camera & Ambient Sensor -->
+                                <div class="pointer-events-none absolute top-[4px] left-1/2 -translate-x-1/2 flex items-center gap-2" aria-hidden="true">
+                                    <span class="w-[3.5px] h-[3.5px] rounded-full bg-[#241e1a]"></span>
+                                    <span class="w-[7px] h-[7px] rounded-full bg-[#090706] ring-1 ring-white/12 flex items-center justify-center">
+                                        <span class="w-[2.5px] h-[2.5px] rounded-full bg-[#7c6554]/75"></span>
+                                    </span>
+                                </div>
+
+                                <!-- Active Tablet Display -->
+                                <div class="hero-tablet-screen">
+                                    <!-- Subtle Glass Specular Sheen -->
+                                    <div class="hero-tablet-glare pointer-events-none absolute inset-0 z-20" aria-hidden="true"></div>
+
+                                    <!-- Minimal Tablet OS Status Bar -->
+                                    <div class="relative z-10 px-5 pt-2.5 pb-1 flex items-center justify-between text-[10px] font-semibold text-espresso-500 tabular-nums" dir="ltr">
+                                        <div class="flex items-center gap-1.5">
+                                            <span>9:41</span>
+                                        </div>
+                                        <div class="flex items-center gap-2 text-espresso-700">
+                                            <i class="fa-solid fa-wifi text-[9px]"></i>
+                                            <span class="inline-flex items-center gap-0.5">
+                                                <span class="w-4 h-2 rounded-[2.5px] border border-espresso-600/80 p-[1px] inline-flex items-center">
+                                                    <span class="w-[82%] h-full rounded-[1px] bg-espresso-800 block"></span>
+                                                </span>
+                                                <span class="w-[1.5px] h-1 rounded-r bg-espresso-600/80 block"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Clean App Header -->
+                                    <div class="relative z-10 px-5 pt-1 pb-3 border-b border-stoneware-200/90 flex items-center justify-between gap-3">
+                                        <div class="flex items-center gap-2.5 min-w-0">
+                                            <img src="/logo.png?v=copper" alt="الحظيرة" class="h-5 w-auto object-contain shrink-0" referrerPolicy="no-referrer">
+                                            <span class="text-xs font-bold text-espresso-900 truncate">مزرعة الواحة</span>
+                                            <span class="text-espresso-400 text-xs" aria-hidden="true">·</span>
+                                            <span class="text-[11px] font-medium text-espresso-500 whitespace-nowrap">العين</span>
+                                        </div>
+                                        <span class="text-[11px] font-semibold text-espresso-500 whitespace-nowrap">نظرة المالك</span>
+                                    </div>
+
+                                    <!-- Primary Focal Centerpiece: Revenue Curve & Active Herd -->
+                                    <div class="relative z-10 px-5 pt-4 pb-4 grid grid-cols-1 sm:grid-cols-12 gap-5 items-end">
+                                        <!-- Sales Revenue + Sculpted SVG Area Trend -->
+                                        <div class="sm:col-span-7">
+                                            <div class="flex items-baseline justify-between gap-2">
+                                                <span class="text-[11px] font-semibold text-espresso-500">صافي المبيعات</span>
+                                                <span class="text-[11px] font-bold text-terracotta-600 tabular-nums">↑ 18% نمو</span>
+                                            </div>
+                                            <div class="mt-1 flex items-baseline gap-1.5">
+                                                <span class="text-[1.75rem] font-extrabold text-espresso-900 tabular-nums leading-none tracking-tight">42,900</span>
+                                                <span class="text-xs font-bold text-espresso-500">د.إ</span>
+                                            </div>
+                                            <!-- Crisp Area Sparkline -->
+                                            <div class="mt-3">
+                                                <svg viewBox="0 0 260 62" class="w-full h-[56px] overflow-visible" aria-hidden="true">
+                                                    <defs>
+                                                        <linearGradient id="heroSalesFill" x1="0" y1="0" x2="0" y2="1">
+                                                            <stop offset="0%" stop-color="#b45a2e" stop-opacity="0.22"></stop>
+                                                            <stop offset="100%" stop-color="#b45a2e" stop-opacity="0"></stop>
+                                                        </linearGradient>
+                                                    </defs>
+                                                    <line x1="0" y1="56" x2="260" y2="56" stroke="#e4dbd0" stroke-width="1"></line>
+                                                    <path d="M 4 46 C 34 44, 52 34, 84 36 C 118 38, 138 22, 174 24 C 206 26, 224 14, 252 10 L 252 56 L 4 56 Z" fill="url(#heroSalesFill)"></path>
+                                                    <path d="M 4 46 C 34 44, 52 34, 84 36 C 118 38, 138 22, 174 24 C 206 26, 224 14, 252 10" fill="none" stroke="#b45a2e" stroke-width="2.4" stroke-linecap="round"></path>
+                                                    <circle cx="252" cy="10" r="6" fill="#b45a2e" fill-opacity="0.18"></circle>
+                                                    <circle cx="252" cy="10" r="3.2" fill="#b45a2e" stroke="#faf8f5" stroke-width="1.5"></circle>
+                                                </svg>
+                                            </div>
+                                        </div>
+
+                                        <!-- Herd Total + Minimalist Composition Bar -->
+                                        <div class="sm:col-span-5 sm:border-r sm:border-stoneware-200/90 sm:pr-5">
+                                            <span class="text-[11px] font-semibold text-espresso-500 block">القطيع النشط</span>
+                                            <div class="mt-1 flex items-baseline gap-1.5">
+                                                <span id="hero-kpi-herd" class="text-[1.75rem] font-extrabold text-espresso-900 tabular-nums leading-none tracking-tight">1,250</span>
+                                                <span class="text-xs font-bold text-espresso-500">رأس</span>
+                                            </div>
+                                            <!-- Clean 3-Tone Distribution Bar -->
+                                            <div class="mt-4 h-2 rounded-full overflow-hidden flex gap-[2px] bg-stoneware-200/70">
+                                                <div class="h-full bg-espresso-900" style="width: 54%;"></div>
+                                                <div class="h-full bg-terracotta-600" style="width: 28%;"></div>
+                                                <div class="h-full bg-bronze-500" style="width: 18%;"></div>
+                                            </div>
+                                            <div class="mt-2.5 space-y-1 text-[10px] font-semibold text-espresso-600 tabular-nums">
+                                                <div class="flex items-center justify-between">
+                                                    <span>أغنام نعيمي ونجدي</span>
+                                                    <span class="text-espresso-900 font-bold">675</span>
+                                                </div>
+                                                <div class="flex items-center justify-between">
+                                                    <span>ماعز عارضي</span>
+                                                    <span class="text-terracotta-600 font-bold">350</span>
+                                                </div>
+                                                <div class="flex items-center justify-between">
+                                                    <span>إبل وأبقار</span>
+                                                    <span class="text-espresso-700 font-bold">225</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Bottom Row: 3 Airy Barn Rows + 1 High-Contrast Dark Espresso Decision Block -->
+                                    <div class="relative z-10 px-5 pt-3.5 pb-3 border-t border-stoneware-200/90 bg-white/65 grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch">
+                                        <!-- 3 Crisp Interactive Barns -->
+                                        <div class="sm:col-span-7 flex flex-col justify-between">
+                                            <div class="flex items-center justify-between text-[11px] font-bold text-espresso-900 pb-2">
+                                                <span>الحظائر الأعلى نشاطًا</span>
+                                                <span class="text-[10px] font-semibold text-espresso-500 tabular-nums">12 حظيرة</span>
+                                            </div>
+                                            <div class="divide-y divide-stoneware-200/80 text-[11px]">
+                                                <button type="button" onclick="focusHeroBarn(this, 'حظيرة التسمين 01 — 110 رؤوس جاهزة للفرز والبيع')" class="hero-barn-row w-full py-2 px-2 -mx-2 rounded-lg text-right flex items-center justify-between gap-2 bg-stoneware-100/90 transition-colors cursor-pointer">
+                                                    <span class="font-bold text-espresso-900">حظيرة التسمين 01</span>
+                                                    <span class="text-terracotta-600 font-bold tabular-nums">110 رؤوس · جاهزة للبيع</span>
+                                                </button>
+                                                <button type="button" onclick="focusHeroBarn(this, 'حظيرة الحلابة 02 — إنتاج 148 لتر حليب طازج')" class="hero-barn-row w-full py-2 px-2 -mx-2 rounded-lg text-right flex items-center justify-between gap-2 hover:bg-stoneware-100/70 transition-colors cursor-pointer">
+                                                    <span class="font-bold text-espresso-900">حظيرة الحلابة 02</span>
+                                                    <span class="text-espresso-600 font-semibold tabular-nums">148 لترًا · إدرار نشط</span>
+                                                </button>
+                                                <button type="button" onclick="focusHeroBarn(this, 'حظيرة النمو 03 — 85 رأسًا وحصة العلف مكتملة')" class="hero-barn-row w-full py-2 px-2 -mx-2 rounded-lg text-right flex items-center justify-between gap-2 hover:bg-stoneware-100/70 transition-colors cursor-pointer">
+                                                    <span class="font-bold text-espresso-900">حظيرة النمو 03</span>
+                                                    <span class="text-espresso-500 font-semibold tabular-nums">85 رأسًا · علف مكتمل</span>
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Sleek Dark Espresso Actionable Alert -->
+                                        <div class="sm:col-span-5 rounded-xl bg-espresso-900 text-stoneware-50 p-3.5 flex flex-col justify-between gap-3">
+                                            <div>
+                                                <span class="text-[10px] font-semibold text-bronze-200 block">تنبيه مخزون الأعلاف</span>
+                                                <p id="hero-feed-title" class="text-xs font-bold text-stoneware-50 mt-1 leading-snug">البرسيم وصل 18%</p>
+                                                <div class="mt-2 h-1.5 rounded-full bg-espresso-700 overflow-hidden">
+                                                    <div id="hero-feed-bar" class="h-full rounded-full bg-terracotta-500 transition-all duration-300" style="width: 18%;"></div>
+                                                </div>
+                                            </div>
+                                            <button type="button" id="hero-feed-approve-btn" onclick="heroApproveFeedOrder()" class="w-full py-2 px-3 rounded-lg bg-terracotta-600 hover:bg-terracotta-500 text-stoneware-50 text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap">
+                                                اعتماد 200 بالة
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Tablet Home Indicator -->
+                                    <div class="relative z-10 bg-white/65 pb-2 pt-0.5 flex justify-center" aria-hidden="true">
+                                        <div class="w-24 h-1 rounded-full bg-espresso-900/20"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 2: INTERACTIVE 6-STEP JOURNEY (100VH SNAP PAGE)
+         Zero Fixed Overlay -> Zero Overlap On Every Screen Size
+    ============================================================= -->
+    <section id="journey" data-page="1" class="snap-page bg-white border-b border-stoneware-300/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 w-full">
+
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+                <div>
+                    <div class="flex items-center gap-2.5 text-xs font-bold text-terracotta-600 mb-1.5">
+                        <span class="w-5 h-[2px] bg-terracotta-600 inline-block"></span>
+                        <span>رحلة العمل داخل المزرعة</span>
+                    </div>
+                    <h2 class="headline-balance text-2xl sm:text-3xl font-extrabold text-espresso-900 leading-tight">
+                        اكتشف مزايا الحظيرة <span class="text-terracotta-600">وجرّبها بنفسك مباشرة.</span>
+                    </h2>
+                </div>
+                <p class="text-espresso-500 text-xs sm:text-sm max-w-sm">
+                    اختر أي مرحلة لاستعراض أبرز مزاياها ومعاينة نموذج توضيحي لها.
+                </p>
+            </div>
+
+            <!-- Strict 12-Column Split: Steps (7) | Phone Showcase In Own Column (5) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 xl:gap-10 items-center">
+
+                <!-- Right Column: Compact Interactive Steps List -->
+                <div class="lg:col-span-7 space-y-2" role="tablist" aria-label="مراحل عمل منصة الحظيرة">
+
+                    <!-- STEP 1 (Default Active — Owner Dashboard, Distinct From Hero Barcode Phone) -->
+                    <div class="step-item is-active rounded-2xl border border-stoneware-300 bg-stoneware-50/70 overflow-hidden" data-step="1">
+                        <button type="button" onclick="selectStep(1)" class="w-full text-right px-4 py-3 flex items-center justify-between gap-3 cursor-pointer">
+                            <div class="flex items-center gap-3.5">
+                                <span class="step-num w-8 h-8 rounded-lg bg-espresso-900 text-stoneware-50 font-bold text-xs flex items-center justify-center shrink-0 tabular-nums">01</span>
+                                <div>
+                                    <span class="text-[10px] font-bold text-terracotta-600 block">لوحة المالك اليومية</span>
+                                    <h3 class="text-sm sm:text-base font-bold text-espresso-900">رؤية شاملة للقطيع والحظائر من شاشة واحدة</h3>
+                                </div>
+                            </div>
+                            <i class="step-chevron fa-solid fa-chevron-down text-xs text-terracotta-600 rotate-180 transition-transform duration-200"></i>
+                        </button>
+                        <div class="step-body px-4 pb-3.5 pt-1 text-xs sm:text-sm text-espresso-600 leading-relaxed border-t border-stoneware-200/80">
+                            <p class="mt-2 mb-2.5">
+                                تابع إجمالي رؤوس القطيع، الحظائر النشطة، والمهام المنجزة يوميًا من مكان واحد، وسجّل المواليد الجدد لتُحدَّث الأرقام تلقائيًا.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-3 text-xs text-espresso-700 font-semibold">
+                                <span><i class="fa-solid fa-check text-terracotta-600 ml-1"></i>إحصائيات فورية بدون تقارير معقدة</span>
+                                <span><i class="fa-solid fa-check text-terracotta-600 ml-1"></i>بالدرهم الإماراتي (AED)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2 -->
+                    <div class="step-item rounded-2xl border border-stoneware-300 bg-stoneware-50/70 overflow-hidden" data-step="2">
+                        <button type="button" onclick="selectStep(2)" class="w-full text-right px-4 py-3 flex items-center justify-between gap-3 cursor-pointer">
+                            <div class="flex items-center gap-3.5">
+                                <span class="step-num w-8 h-8 rounded-lg bg-stoneware-200 text-espresso-800 font-bold text-xs flex items-center justify-center shrink-0 tabular-nums">02</span>
+                                <div>
+                                    <span class="text-[10px] font-bold text-terracotta-600 block">الترقيم الذكي وسجلات القطيع</span>
+                                    <h3 class="text-sm sm:text-base font-bold text-espresso-900">وصول فوري لسجلات القطيع والحظائر بمسحة باركود</h3>
+                                </div>
+                            </div>
+                            <i class="step-chevron fa-solid fa-chevron-down text-xs text-espresso-500 transition-transform duration-200"></i>
+                        </button>
+                        <div class="step-body hidden px-4 pb-3.5 pt-1 text-xs sm:text-sm text-espresso-600 leading-relaxed border-t border-stoneware-200/80">
+                            <p class="mt-2 mb-2.5">
+                                وجّه كاميرا جوالك نحو وسم الأذن ليفتح لك ملف الحيوان مباشرة؛ سجّل الوزن والتحصينات وفترة سحب الدواء من داخل الحظيرة.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-3 text-xs text-espresso-700 font-semibold">
+                                <span><i class="fa-solid fa-check text-terracotta-600 ml-1"></i>تتبع الأوزان والنمو</span>
+                                <span><i class="fa-solid fa-check text-terracotta-600 ml-1"></i>سجل التحصين والعزل</span>
+                                <span><i class="fa-solid fa-check text-terracotta-600 ml-1"></i>جرد ميداني سريع</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3 -->
+                    <div class="step-item rounded-2xl border border-stoneware-300 bg-stoneware-50/70 overflow-hidden" data-step="3">
+                        <button type="button" onclick="selectStep(3)" class="w-full text-right px-4 py-3 flex items-center justify-between gap-3 cursor-pointer">
+                            <div class="flex items-center gap-3.5">
+                                <span class="step-num w-8 h-8 rounded-lg bg-stoneware-200 text-espresso-800 font-bold text-xs flex items-center justify-center shrink-0 tabular-nums">03</span>
+                                <div>
+                                    <span class="text-[10px] font-bold text-terracotta-600 block">باركود مدخل الحظيرة والمهام</span>
+                                    <h3 class="text-sm sm:text-base font-bold text-espresso-900">تنظيم الحظائر وضبط حصص الأعلاف وجدولة المهام</h3>
+                                </div>
+                            </div>
+                            <i class="step-chevron fa-solid fa-chevron-down text-xs text-espresso-500 transition-transform duration-200"></i>
+                        </button>
+                        <div class="step-body hidden px-4 pb-3.5 pt-1 text-xs sm:text-sm text-espresso-600 leading-relaxed border-t border-stoneware-200/80">
+                            <p class="mt-2 mb-2">
+                                اطبع لوحة باركود الحظيرة وعلّقها على المدخل؛ بمسحة واحدة يعرف العامل حصة العلف وجدول التنظيف ويوثّق الإنجاز بضغطة واحدة.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- STEP 4 -->
+                    <div class="step-item rounded-2xl border border-stoneware-300 bg-stoneware-50/70 overflow-hidden" data-step="4">
+                        <button type="button" onclick="selectStep(4)" class="w-full text-right px-4 py-3 flex items-center justify-between gap-3 cursor-pointer">
+                            <div class="flex items-center gap-3.5">
+                                <span class="step-num w-8 h-8 rounded-lg bg-stoneware-200 text-espresso-800 font-bold text-xs flex items-center justify-center shrink-0 tabular-nums">04</span>
+                                <div>
+                                    <span class="text-[10px] font-bold text-terracotta-600 block">التنبيهات الاستباقية والموردون</span>
+                                    <h3 class="text-sm sm:text-base font-bold text-espresso-900">تنبيهات للمخزون والمواسم واعتماد سريع للشراء</h3>
+                                </div>
+                            </div>
+                            <i class="step-chevron fa-solid fa-chevron-down text-xs text-espresso-500 transition-transform duration-200"></i>
+                        </button>
+                        <div class="step-body hidden px-4 pb-3.5 pt-1 text-xs sm:text-sm text-espresso-600 leading-relaxed border-t border-stoneware-200/80">
+                            <p class="mt-2">
+                                تصلك تنبيهات استباقية قبل نفاد الأعلاف، ومع تغيّر الطقس واقتراب المواسم، لتعتمد طلبات الشراء وتنسّق مع الموردين دون انقطاع.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- STEP 5 -->
+                    <div class="step-item rounded-2xl border border-stoneware-300 bg-stoneware-50/70 overflow-hidden" data-step="5">
+                        <button type="button" onclick="selectStep(5)" class="w-full text-right px-4 py-3 flex items-center justify-between gap-3 cursor-pointer">
+                            <div class="flex items-center gap-3.5">
+                                <span class="step-num w-8 h-8 rounded-lg bg-stoneware-200 text-espresso-800 font-bold text-xs flex items-center justify-center shrink-0 tabular-nums">05</span>
+                                <div>
+                                    <span class="text-[10px] font-bold text-terracotta-600 block">الإنتاج والتسعير (AED)</span>
+                                    <h3 class="text-sm sm:text-base font-bold text-espresso-900">سعّر منتجاتك ورؤوس البيع بهامش ربح واضح</h3>
+                                </div>
+                            </div>
+                            <i class="step-chevron fa-solid fa-chevron-down text-xs text-espresso-500 transition-transform duration-200"></i>
+                        </button>
+                        <div class="step-body hidden px-4 pb-3.5 pt-1 text-xs sm:text-sm text-espresso-600 leading-relaxed border-t border-stoneware-200/80">
+                            <p class="mt-2">
+                                وثّق الإنتاج اليومي، وتابع أرصدة المخزون بدقة، وحدّد أسعار منتجاتك ورؤوس البيع بناءً على التكلفة الفعلية لتحقيق هامش ربح واضح.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- STEP 6 -->
+                    <div class="step-item rounded-2xl border border-stoneware-300 bg-stoneware-50/70 overflow-hidden" data-step="6">
+                        <button type="button" onclick="selectStep(6)" class="w-full text-right px-4 py-3 flex items-center justify-between gap-3 cursor-pointer">
+                            <div class="flex items-center gap-3.5">
+                                <span class="step-num w-8 h-8 rounded-lg bg-stoneware-200 text-espresso-800 font-bold text-xs flex items-center justify-center shrink-0 tabular-nums">06</span>
+                                <div>
+                                    <span class="text-[10px] font-bold text-terracotta-600 block">نقطة البيع والفاتورة الفورية</span>
+                                    <h3 class="text-sm sm:text-base font-bold text-espresso-900">من الحظيرة إلى عميلك بفاتورة جاهزة في لحظة</h3>
+                                </div>
+                            </div>
+                            <i class="step-chevron fa-solid fa-chevron-down text-xs text-espresso-500 transition-transform duration-200"></i>
+                        </button>
+                        <div class="step-body hidden px-4 pb-3.5 pt-1 text-xs sm:text-sm text-espresso-600 leading-relaxed border-t border-stoneware-200/80">
+                            <p class="mt-2">
+                                أنجز مبيعات الحلال ومنتجات المزرعة والحجوزات من شاشة واحدة، واطبع الفاتورة أو شاركها مع عميلك فورًا.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step Next / Previous Footer -->
+                    <div class="pt-1.5 flex items-center justify-between">
+                        <span id="step-counter" class="text-xs font-bold text-espresso-500 tabular-nums">المرحلة 1 من 6</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="stepDelta(-1)" class="px-3.5 py-2 rounded-xl border border-stoneware-300 bg-stoneware-50 hover:bg-stoneware-200 text-espresso-800 text-xs font-bold transition-colors cursor-pointer">
+                                <i class="fa-solid fa-arrow-right ml-1 text-[10px]"></i> السابق
+                            </button>
+                            <button type="button" onclick="stepDelta(1)" class="px-3.5 py-2 rounded-xl bg-espresso-900 hover:bg-espresso-800 text-stoneware-50 text-xs font-bold transition-colors cursor-pointer">
+                                التالي <i class="fa-solid fa-arrow-left mr-1 text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Left Column: Interactive Device In Its Own Dedicated Column -->
+                <div class="lg:col-span-5 flex flex-col items-center">
+                    <div class="w-full rounded-[28px] bg-stoneware-100 border border-stoneware-300 p-4 sm:p-5 flex flex-col items-center justify-center relative overflow-hidden">
+                        <!-- Subtle Bottom Horizon Silhouette Accent Inside Showcase Backdrop -->
+                        <img
+                            src="/landing-horizon-light.jpg"
+                            alt=""
+                            aria-hidden="true"
+                            class="pointer-events-none select-none absolute inset-x-0 bottom-0 h-28 w-full object-cover object-bottom opacity-45 horizon-mask-light"
+                        >
+
+                        <!-- Interactive Device Frame -->
+                        <div id="device-frame" class="device-shell relative z-10 bg-espresso-900 border-[7px] border-espresso-800 shadow-[0_24px_50px_rgba(30,25,22,0.22)] overflow-hidden flex flex-col select-none min-h-[470px]">
+
+                            <!-- Top Status Bar -->
+                            <div class="h-7 bg-espresso-900 flex items-center justify-between px-4 shrink-0 text-stoneware-200/80">
+                                <span class="text-[10px] font-mono tabular-nums">9:41</span>
+                                <div class="w-16 h-3 bg-espresso-950 rounded-full"></div>
+                                <div class="flex items-center gap-1.5 text-[10px]">
+                                    <i class="fa-solid fa-wifi"></i>
+                                    <i class="fa-solid fa-battery-full"></i>
+                                </div>
+                            </div>
+
+                            <!-- App Top Bar -->
+                            <div class="px-3.5 py-2.5 bg-white border-b border-stoneware-200 flex items-center justify-between shrink-0">
+                                <img src="/logo.png?v=copper" alt="الحظيرة" class="h-5 w-auto object-contain" referrerPolicy="no-referrer">
+                                <span id="device-mode-tag" class="text-[11px] font-bold text-terracotta-600">لوحة المالك</span>
+                            </div>
+
+                            <!-- Screens Container -->
+                            <div class="relative flex-1 p-3.5 bg-stoneware-100 flex flex-col">
+
+                                <!-- SCREEN 1: OWNER DASHBOARD (DEFAULT ACTIVE) -->
+                                <div id="screen-1" class="screen-scene screen-active flex-col justify-between flex-1 gap-3">
+                                    <div class="space-y-2.5">
+                                        <div class="flex items-center justify-between">
+                                            <div>
+                                                <p class="text-[11px] text-espresso-500">مزرعة المالك · أبوظبي</p>
+                                                <h4 class="text-sm font-bold text-espresso-900">ملخص القطيع اليوم</h4>
+                                            </div>
+                                            <span class="text-[11px] font-bold text-terracotta-600">محدّث الآن</span>
+                                        </div>
+
+                                        <div class="p-3.5 rounded-2xl bg-espresso-900 text-stoneware-50">
+                                            <div class="flex justify-between items-start gap-2">
+                                                <div>
+                                                    <span class="text-[11px] text-stoneware-300">إجمالي رؤوس القطيع</span>
+                                                    <div id="dash-herd-count" class="text-2xl font-bold tabular-nums mt-0.5">1,250 <span class="text-xs font-normal text-stoneware-300">رأس</span></div>
+                                                </div>
+                                                <button type="button" onclick="addNewBornSheep()" class="px-2.5 py-1.5 rounded-lg bg-terracotta-600 hover:bg-terracotta-500 text-stoneware-50 text-[11px] font-bold transition-colors whitespace-nowrap cursor-pointer">
+                                                    + مولود
+                                                </button>
+                                            </div>
+                                            <div class="mt-2.5 pt-2 border-t border-stoneware-50/15 flex items-center justify-between text-[11px] text-stoneware-300">
+                                                <span>العملة المعتمدة</span>
+                                                <span class="font-bold text-bronze-200">الدرهم الإماراتي (AED)</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="grid grid-cols-2 gap-2.5">
+                                            <div class="p-3 rounded-xl bg-white border border-stoneware-200">
+                                                <span class="text-[10px] text-espresso-500 block">الحظائر النشطة</span>
+                                                <span class="text-sm font-bold text-espresso-900 tabular-nums">12 حظيرة</span>
+                                            </div>
+                                            <div class="p-3 rounded-xl bg-white border border-stoneware-200">
+                                                <span class="text-[10px] text-espresso-500 block">سلامة القطيع</span>
+                                                <span class="text-sm font-bold text-terracotta-600 tabular-nums">98.4%</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="p-3 rounded-xl bg-white border border-stoneware-200 flex items-center justify-between text-xs">
+                                            <span class="text-espresso-500">مهام اليوم المنجزة</span>
+                                            <strong class="text-espresso-900 tabular-nums">8 / 10 مهام</strong>
+                                        </div>
+                                    </div>
+
+                                    <div class="pt-2.5 border-t border-stoneware-300 flex justify-around text-[10px] font-semibold text-espresso-500">
+                                        <button type="button" onclick="selectStep(2)" class="flex flex-col items-center gap-1 hover:text-espresso-900 cursor-pointer"><svg class="w-4 h-4 text-terracotta-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5H5.5a2 2 0 0 0-2 2V8M16 3.5h2.5a2 2 0 0 1 2 2V8M3.5 16v2.5a2 2 0 0 0 2 2H8M16 20.5h2.5a2 2 0 0 0 2-2V16"/><rect x="7.5" y="7.5" width="3.2" height="3.2" rx=".5"/><rect x="13.3" y="7.5" width="3.2" height="3.2" rx=".5"/><rect x="7.5" y="13.3" width="3.2" height="3.2" rx=".5"/><path d="M13.5 13.5h3v3h-3"/></svg><span>الباركود</span></button>
+                                        <button type="button" onclick="selectStep(3)" class="flex flex-col items-center gap-1 hover:text-espresso-900 cursor-pointer"><i class="fa-solid fa-warehouse text-sm text-espresso-800"></i><span>الحظائر</span></button>
+                                        <button type="button" onclick="selectStep(4)" class="flex flex-col items-center gap-1 hover:text-espresso-900 cursor-pointer"><i class="fa-solid fa-bell text-sm text-terracotta-600"></i><span>التنبيهات</span></button>
+                                        <button type="button" onclick="selectStep(6)" class="flex flex-col items-center gap-1 hover:text-espresso-900 cursor-pointer"><i class="fa-solid fa-receipt text-sm text-espresso-800"></i><span>المبيعات</span></button>
+                                    </div>
+                                </div>
+
+                                <!-- SCREEN 2: BARCODE SCANNER -->
+                                <div id="screen-2" class="screen-scene screen-hidden flex-col justify-between flex-1 gap-3">
+                                    <div class="space-y-3">
+                                        <div class="relative h-36 rounded-2xl bg-espresso-900 border border-espresso-700 overflow-hidden flex flex-col items-center justify-center px-3">
+                                            <span class="absolute top-2.5 right-2.5 w-4 h-4 border-t-2 border-r-2 border-bronze-500 rounded-tr"></span>
+                                            <span class="absolute top-2.5 left-2.5 w-4 h-4 border-t-2 border-l-2 border-bronze-500 rounded-tl"></span>
+                                            <span class="absolute bottom-2.5 right-2.5 w-4 h-4 border-b-2 border-r-2 border-bronze-500 rounded-br"></span>
+                                            <span class="absolute bottom-2.5 left-2.5 w-4 h-4 border-b-2 border-l-2 border-bronze-500 rounded-bl"></span>
+
+                                            <div id="device-scan-flash" class="pointer-events-none absolute inset-0 bg-terracotta-500/25 opacity-0"></div>
+                                            <div class="scan-beam absolute left-4 right-4 h-[2px] bg-terracotta-400 z-20 rounded-full"></div>
+
+                                            <div class="bg-stoneware-50 rounded-xl px-4 py-2 text-center shadow">
+                                                <div class="barcode-stripes h-7 w-28 mx-auto rounded-[2px]"></div>
+                                                <div id="scanned-tag-id" class="mt-1 font-mono text-[11px] font-bold text-espresso-900 tabular-nums">#UAE-804</div>
+                                            </div>
+                                            <span class="text-[11px] text-bronze-200 mt-2 font-medium">تمت قراءة وسم الأذن بنجاح</span>
+                                        </div>
+
+                                        <div class="p-3.5 rounded-2xl bg-white border border-stoneware-200 space-y-2.5">
+                                            <div class="flex justify-between items-start border-b border-stoneware-200 pb-2">
+                                                <div>
+                                                    <span class="text-[10px] text-terracotta-600 font-bold block">ملف الحيوان</span>
+                                                    <h4 id="sheep-breed-name" class="text-sm font-bold text-espresso-900">خروف نعيمي إماراتي</h4>
+                                                </div>
+                                                <span class="text-[11px] font-bold text-espresso-800 bg-stoneware-100 px-2 py-0.5 rounded-md">سليم</span>
+                                            </div>
+
+                                            <div class="grid grid-cols-2 gap-2.5 text-xs">
+                                                <div class="p-2 rounded-xl bg-stoneware-100">
+                                                    <span class="text-[10px] text-espresso-500 block">العمر</span>
+                                                    <span id="sheep-age" class="font-bold text-espresso-900 tabular-nums">8 أشهر</span>
+                                                </div>
+                                                <div class="p-2 rounded-xl bg-stoneware-100">
+                                                    <span class="text-[10px] text-espresso-500 block">آخر وزن</span>
+                                                    <span id="sheep-weight" class="font-bold text-terracotta-600 tabular-nums">48.5 كجم</span>
+                                                </div>
+                                            </div>
+                                            <div class="text-[11px] text-espresso-500 flex justify-between pt-1">
+                                                <span>التحصين القادم</span>
+                                                <span id="sheep-vaccine" class="font-bold text-espresso-900">بعد 14 يومًا</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <button type="button" onclick="triggerNewSheepScan()" class="w-full py-2.5 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-stoneware-50 font-bold text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5H5.5a2 2 0 0 0-2 2V8M16 3.5h2.5a2 2 0 0 1 2 2V8M3.5 16v2.5a2 2 0 0 0 2 2H8M16 20.5h2.5a2 2 0 0 0 2-2V16"/><rect x="7.5" y="7.5" width="3.2" height="3.2" rx=".5"/><rect x="13.3" y="7.5" width="3.2" height="3.2" rx=".5"/><rect x="7.5" y="13.3" width="3.2" height="3.2" rx=".5"/><path d="M13.5 13.5h3v3h-3"/></svg>
+                                        <span>مسح رأس آخر</span>
+                                    </button>
+                                </div>
+
+                                <!-- SCREEN 3: BARN GATE QR & TASKS -->
+                                <div id="screen-3" class="screen-scene screen-hidden flex-col justify-between flex-1 gap-3">
+                                    <div class="space-y-3">
+                                        <div class="p-3 rounded-2xl bg-espresso-900 text-stoneware-50 flex items-center justify-between">
+                                            <div>
+                                                <span class="text-[10px] text-bronze-200 font-bold flex items-center gap-1.5">
+                                                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5H5.5a2 2 0 0 0-2 2V8M16 3.5h2.5a2 2 0 0 1 2 2V8M3.5 16v2.5a2 2 0 0 0 2 2H8M16 20.5h2.5a2 2 0 0 0 2-2V16"/><rect x="7.5" y="7.5" width="3.2" height="3.2" rx=".5"/><rect x="13.3" y="7.5" width="3.2" height="3.2" rx=".5"/><rect x="7.5" y="13.3" width="3.2" height="3.2" rx=".5"/><path d="M13.5 13.5h3v3h-3"/></svg>
+                                                    <span>تم مسح لوحة حظيرة النمو (03)</span>
+                                                </span>
+                                                <h4 class="text-sm font-bold tabular-nums mt-0.5">85 رأسًا · حصة العلف 60 كجم</h4>
+                                            </div>
+                                            <span id="barn-progress-label" class="text-xs font-bold tabular-nums text-bronze-200">2 / 3</span>
+                                        </div>
+
+                                        <div class="space-y-2">
+                                            <button type="button" onclick="toggleBarnTask(this)" class="barn-task w-full text-right flex items-center justify-between p-3 rounded-xl bg-white border border-terracotta-200 cursor-pointer transition-colors">
+                                                <div class="flex items-center gap-2.5">
+                                                    <span class="task-box w-5 h-5 rounded-md bg-espresso-900 text-stoneware-50 flex items-center justify-center text-[10px] font-bold">✓</span>
+                                                    <span class="text-xs font-bold text-espresso-900">صرف حصة العلف الصباحية</span>
+                                                </div>
+                                                <span class="task-status text-[11px] font-bold text-espresso-700">مكتمل</span>
+                                            </button>
+
+                                            <button type="button" onclick="toggleBarnTask(this)" class="barn-task w-full text-right flex items-center justify-between p-3 rounded-xl bg-white border border-terracotta-200 cursor-pointer transition-colors">
+                                                <div class="flex items-center gap-2.5">
+                                                    <span class="task-box w-5 h-5 rounded-md bg-espresso-900 text-stoneware-50 flex items-center justify-center text-[10px] font-bold">✓</span>
+                                                    <span class="text-xs font-bold text-espresso-900">تنظيف المعالف والمشارب</span>
+                                                </div>
+                                                <span class="task-status text-[11px] font-bold text-espresso-700">مكتمل</span>
+                                            </button>
+
+                                            <button type="button" onclick="toggleBarnTask(this)" class="barn-task w-full text-right flex items-center justify-between p-3 rounded-xl bg-white border border-stoneware-300 cursor-pointer transition-colors">
+                                                <div class="flex items-center gap-2.5">
+                                                    <span class="task-box w-5 h-5 rounded-md bg-stoneware-100 border border-stoneware-400 text-stoneware-50 flex items-center justify-center text-[10px] font-bold"></span>
+                                                    <span class="text-xs font-bold text-espresso-900">توثيق وزن مجموعة التسمين</span>
+                                                </div>
+                                                <span class="task-status text-[11px] font-semibold text-terracotta-600">مستحق</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="p-2.5 rounded-xl bg-white border border-stoneware-200 text-center text-[11px] text-espresso-500">
+                                        اضغط على أي مهمة لتجربة التوثيق الميداني
+                                    </div>
+                                </div>
+
+                                <!-- SCREEN 4: ALERTS & SUPPLIER -->
+                                <div id="screen-4" class="screen-scene screen-hidden flex-col justify-between flex-1 gap-3">
+                                    <div class="space-y-2.5">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-xs font-bold text-espresso-900">التنبيهات والمتابعة</span>
+                                            <span class="text-[11px] font-bold text-terracotta-600">تنبيهان اليوم</span>
+                                        </div>
+
+                                        <div class="p-3 rounded-2xl bg-terracotta-100 border border-terracotta-200">
+                                            <div class="text-[10px] font-bold text-terracotta-700">مخزون الأعلاف</div>
+                                            <h4 class="text-xs font-bold text-espresso-900 mt-0.5">علف البرسيم وصل للحد الأدنى (85 بالة)</h4>
+                                            <p class="text-[11px] text-espresso-600 mt-1">الكمية المقترحة للطلب: 200 بالة</p>
+                                        </div>
+
+                                        <div class="p-3 rounded-2xl bg-white border border-stoneware-200">
+                                            <div class="text-[10px] font-bold text-espresso-500">تنبيه الطقس · موقع المزرعة</div>
+                                            <h4 class="text-xs font-bold text-espresso-900 mt-0.5">رياح نشطة غدًا — يُنصح بتأمين الحظائر</h4>
+                                        </div>
+
+                                        <div class="p-3 rounded-2xl bg-white border border-stoneware-200 flex items-center justify-between text-xs">
+                                            <span class="text-espresso-500">حالة طلب المورد</span>
+                                            <strong id="supplier-prop-status" class="text-terracotta-600">بانتظار اعتماد المالك</strong>
+                                        </div>
+                                    </div>
+
+                                    <button type="button" id="btn-supplier-order" onclick="confirmSupplierOrder()" class="w-full py-2.5 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-stoneware-50 font-bold text-xs transition-colors cursor-pointer">
+                                        اعتماد وإرسال طلب الشراء للمورد
+                                    </button>
+                                </div>
+
+                                <!-- SCREEN 5: PRODUCTION & PRICING -->
+                                <div id="screen-5" class="screen-scene screen-hidden flex-col justify-between flex-1 gap-3">
+                                    <div class="space-y-3">
+                                        <div class="flex items-center justify-between">
+                                            <div>
+                                                <span class="text-[11px] text-terracotta-600 font-bold">عرض المكتب والأجهزة اللوحية</span>
+                                                <h4 class="text-sm font-bold text-espresso-900">الإنتاج والتسعير (AED)</h4>
+                                            </div>
+                                            <span class="text-xs font-bold text-espresso-700">درهم إماراتي</span>
+                                        </div>
+
+                                        <div class="p-3.5 rounded-2xl bg-white border border-stoneware-200 space-y-2.5">
+                                            <div class="flex items-center justify-between gap-2">
+                                                <div>
+                                                    <h5 class="text-xs font-bold text-espresso-900">خروف نعيمي إماراتي</h5>
+                                                    <span class="text-[11px] text-espresso-500 tabular-nums">التكلفة: 1,080 د.إ</span>
+                                                </div>
+                                                <div class="flex items-center gap-1.5">
+                                                    <button type="button" onclick="adjustPrice('sheep', -50)" class="w-7 h-7 rounded-lg border border-stoneware-300 bg-stoneware-100 hover:bg-stoneware-200 text-espresso-900 font-bold text-sm cursor-pointer" aria-label="خفض سعر الخروف">−</button>
+                                                    <span id="price-sheep" class="px-2 py-1 rounded-lg bg-stoneware-100 text-xs font-bold text-espresso-900 tabular-nums min-w-[70px] text-center">1,450 د.إ</span>
+                                                    <button type="button" onclick="adjustPrice('sheep', 50)" class="w-7 h-7 rounded-lg bg-espresso-900 hover:bg-espresso-800 text-stoneware-50 font-bold text-sm cursor-pointer" aria-label="زيادة سعر الخروف">+</button>
+                                                </div>
+                                            </div>
+                                            <div class="flex justify-between text-xs pt-2 border-t border-stoneware-200">
+                                                <span class="text-espresso-500">هامش الربح المتوقع</span>
+                                                <span id="profit-sheep" class="font-bold text-terracotta-600 tabular-nums">+370 د.إ (+34%)</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="p-3.5 rounded-2xl bg-white border border-stoneware-200 space-y-2.5">
+                                            <div class="flex items-center justify-between gap-2">
+                                                <div>
+                                                    <h5 class="text-xs font-bold text-espresso-900">حليب طازج · عبوة 2 لتر</h5>
+                                                    <span class="text-[11px] text-espresso-500 tabular-nums">التكلفة: 11 د.إ</span>
+                                                </div>
+                                                <div class="flex items-center gap-1.5">
+                                                    <button type="button" onclick="adjustPrice('milk', -2)" class="w-7 h-7 rounded-lg border border-stoneware-300 bg-stoneware-100 hover:bg-stoneware-200 text-espresso-900 font-bold text-sm cursor-pointer" aria-label="خفض سعر الحليب">−</button>
+                                                    <span id="price-milk" class="px-2 py-1 rounded-lg bg-stoneware-100 text-xs font-bold text-espresso-900 tabular-nums min-w-[70px] text-center">20 د.إ</span>
+                                                    <button type="button" onclick="adjustPrice('milk', 2)" class="w-7 h-7 rounded-lg bg-espresso-900 hover:bg-espresso-800 text-stoneware-50 font-bold text-sm cursor-pointer" aria-label="زيادة سعر الحليب">+</button>
+                                                </div>
+                                            </div>
+                                            <div class="flex justify-between text-xs pt-2 border-t border-stoneware-200">
+                                                <span class="text-espresso-500">هامش الربح المتوقع</span>
+                                                <span id="profit-milk" class="font-bold text-terracotta-600 tabular-nums">+9 د.إ (+82%)</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="p-2.5 rounded-xl bg-terracotta-100 text-center text-[11px] text-espresso-900 font-bold">
+                                        تُحدّث أسعار منفذ البيع تلقائيًا بعد الحفظ
+                                    </div>
+                                </div>
+
+                                <!-- SCREEN 6: SIMPLIFIED SALES OUTLET (POS) -->
+                                <div id="screen-6" class="screen-scene screen-hidden flex-col justify-between flex-1 gap-2.5">
+                                    <div class="space-y-2">
+                                        <!-- POS Feature Navigation Strip -->
+                                        <div class="grid grid-cols-4 gap-1 p-1 rounded-xl bg-white border border-stoneware-200 text-[10px] font-bold text-center">
+                                            <span class="py-1 rounded-lg bg-espresso-900 text-stoneware-50">البيع</span>
+                                            <span class="py-1 rounded-lg text-espresso-600">الحجوزات</span>
+                                            <span class="py-1 rounded-lg text-espresso-600">الفواتير</span>
+                                            <span class="py-1 rounded-lg text-espresso-600">المرتجعات</span>
+                                        </div>
+
+                                        <!-- Compact Search + Unified QR Scan Icon -->
+                                        <div class="flex items-center gap-1.5">
+                                            <div class="flex-1 h-8 px-2.5 rounded-lg bg-white border border-stoneware-200 flex items-center gap-1.5 text-[10px] text-espresso-400">
+                                                <i class="fa-solid fa-magnifying-glass text-[10px]"></i>
+                                                <span class="truncate">ابحث عن منتج أو كود الحيوان</span>
+                                            </div>
+                                            <button type="button" onclick="posAddDemoItem('خروف نعيمي', 1450)" class="w-8 h-8 rounded-lg bg-white border border-stoneware-300 hover:border-terracotta-500 text-espresso-800 flex items-center justify-center shrink-0 cursor-pointer transition-colors" aria-label="مسح رمز QR للحيوان">
+                                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5H5.5a2 2 0 0 0-2 2V8M16 3.5h2.5a2 2 0 0 1 2 2V8M3.5 16v2.5a2 2 0 0 0 2 2H8M16 20.5h2.5a2 2 0 0 0 2-2V16"/><rect x="7.5" y="7.5" width="3.2" height="3.2" rx=".5"/><rect x="13.3" y="7.5" width="3.2" height="3.2" rx=".5"/><rect x="7.5" y="13.3" width="3.2" height="3.2" rx=".5"/><path d="M13.5 13.5h3v3h-3"/></svg>
+                                            </button>
+                                        </div>
+
+                                        <!-- 2x2 Farm Products Grid -->
+                                        <div class="grid grid-cols-2 gap-2">
+                                            <button type="button" onclick="posAddDemoItem('حليب ماعز طازج', 18)" class="text-right p-2 rounded-xl bg-white border border-stoneware-200 hover:border-terracotta-400 transition-colors flex items-center gap-2 cursor-pointer">
+                                                <img src="/pos-milk.webp" alt="حليب ماعز طازج" class="w-10 h-10 rounded-lg object-contain bg-stoneware-50 p-1 shrink-0" loading="lazy">
+                                                <div class="min-w-0">
+                                                    <span class="text-[11px] font-bold text-espresso-900 block truncate">حليب ماعز طازج</span>
+                                                    <span class="text-[11px] font-extrabold text-terracotta-600 tabular-nums">18 د.إ</span>
+                                                </div>
+                                            </button>
+                                            <button type="button" onclick="posAddDemoItem('جبن ماعز بلدي', 35)" class="text-right p-2 rounded-xl bg-white border border-stoneware-200 hover:border-terracotta-400 transition-colors flex items-center gap-2 cursor-pointer">
+                                                <img src="/pos-cheese.webp" alt="جبن ماعز بلدي" class="w-10 h-10 rounded-lg object-contain bg-stoneware-50 p-1 shrink-0" loading="lazy">
+                                                <div class="min-w-0">
+                                                    <span class="text-[11px] font-bold text-espresso-900 block truncate">جبن ماعز بلدي</span>
+                                                    <span class="text-[11px] font-extrabold text-terracotta-600 tabular-nums">35 د.إ</span>
+                                                </div>
+                                            </button>
+                                            <button type="button" onclick="posAddDemoItem('سمن محلي', 95)" class="text-right p-2 rounded-xl bg-white border border-stoneware-200 hover:border-terracotta-400 transition-colors flex items-center gap-2 cursor-pointer">
+                                                <img src="/pos-ghee.webp" alt="سمن محلي" class="w-10 h-10 rounded-lg object-contain bg-stoneware-50 p-1 shrink-0" loading="lazy">
+                                                <div class="min-w-0">
+                                                    <span class="text-[11px] font-bold text-espresso-900 block truncate">سمن محلي</span>
+                                                    <span class="text-[11px] font-extrabold text-terracotta-600 tabular-nums">95 د.إ</span>
+                                                </div>
+                                            </button>
+                                            <button type="button" onclick="posAddDemoItem('سماد عضوي', 12)" class="text-right p-2 rounded-xl bg-white border border-stoneware-200 hover:border-terracotta-400 transition-colors flex items-center gap-2 cursor-pointer">
+                                                <img src="/pos-compost.webp" alt="سماد عضوي" class="w-10 h-10 rounded-lg object-contain bg-stoneware-50 p-1 shrink-0" loading="lazy">
+                                                <div class="min-w-0">
+                                                    <span class="text-[11px] font-bold text-espresso-900 block truncate">سماد عضوي</span>
+                                                    <span class="text-[11px] font-extrabold text-terracotta-600 tabular-nums">12 د.إ</span>
+                                                </div>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Compact Invoice & Cash/Card Checkout -->
+                                    <div id="printed-receipt" class="rounded-2xl bg-white border border-stoneware-300 p-2.5 space-y-2 transition-transform duration-300">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <div>
+                                                <span id="pos-demo-count" class="text-[10px] font-semibold text-espresso-500 block tabular-nums">الفاتورة الحالية · 3 أصناف</span>
+                                                <span id="pos-demo-total" class="text-sm font-extrabold text-espresso-900 tabular-nums">148 د.إ</span>
+                                            </div>
+                                            <div class="inline-flex rounded-lg border border-stoneware-300 p-0.5 bg-stoneware-50 text-[10px] font-bold">
+                                                <button type="button" id="pos-pay-cash" onclick="posSetDemoPay('cash')" class="px-2.5 py-1 rounded-md bg-espresso-900 text-stoneware-50 cursor-pointer transition-colors">نقدًا</button>
+                                                <button type="button" id="pos-pay-card" onclick="posSetDemoPay('card')" class="px-2.5 py-1 rounded-md text-espresso-600 cursor-pointer transition-colors">بطاقة</button>
+                                            </div>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-1.5">
+                                            <button type="button" onclick="printNewReceipt()" class="py-2 rounded-xl bg-espresso-900 hover:bg-espresso-800 text-stoneware-50 font-bold text-[11px] transition-colors cursor-pointer">
+                                                إتمام البيع
+                                            </button>
+                                            <button type="button" onclick="posReserveDemo()" class="py-2 rounded-xl bg-stoneware-100 hover:bg-stoneware-200 border border-stoneware-300 text-espresso-800 font-bold text-[11px] transition-colors cursor-pointer">
+                                                حفظ كحجز
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- Home Indicator -->
+                            <div class="h-4 bg-espresso-900 flex items-center justify-center shrink-0">
+                                <div class="w-24 h-1 bg-stoneware-50/25 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 3: PRICING & SUBSCRIPTION (100VH SNAP PAGE)
+         Synced With /api/subscription/offers (AED)
+    ============================================================= -->
+    <section id="pricing" data-page="2" class="snap-page bg-stoneware-100 border-b border-stoneware-300/80 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 w-full space-y-5">
+            <!-- Section Header -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 text-xs font-bold text-terracotta-600 mb-1.5">
+                        <span class="w-5 h-[2px] bg-terracotta-600 inline-block"></span>
+                        <span>الأسعار والاشتراك بالدرهم الإماراتي (AED)</span>
+                    </div>
+                    <h2 class="headline-balance text-2xl sm:text-3xl font-extrabold text-espresso-900 leading-tight">
+                        باقات واضحة تنمو مع <span class="text-terracotta-600">حجم قطيعك.</span>
+                    </h2>
+                </div>
+                <p class="text-xs sm:text-sm text-espresso-600 max-w-md">
+                    تشمل كل الباقات نظام الباركود، إدارة الحظائر، الأعلاف والمهام، مع تجربة مجانية قبل الالتزام.
+                </p>
+            </div>
+
+            <!-- 4 Interactive Plan Cards -->
+            <div id="pricing-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" role="radiogroup" aria-label="اختر باقة الاشتراك">
+                <!-- Populated & updated dynamically by renderPricingCards() -->
+            </div>
+
+            <!-- Interactive Add-ons + Live Quote Summary Bar -->
+            <div class="rounded-2xl bg-white border border-stoneware-300 shadow-[0_14px_34px_rgba(30,25,22,0.06)] p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <!-- Right: Optional Add-ons -->
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-xs sm:text-sm font-extrabold text-espresso-900">إضافات اختيارية حسب احتياج مزرعتك</h3>
+                        <span class="text-[11px] font-semibold text-espresso-500">تُحسب شهريًا وتُدفع سنويًا بالدرهم الإماراتي</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                        <!-- POS Sales Toggle -->
+                        <button type="button" id="addon-sales-toggle" onclick="toggleSalesAddon()" class="w-full text-right p-3 rounded-xl border border-stoneware-300 bg-stoneware-50 hover:border-terracotta-400 transition-colors flex items-center justify-between gap-2 cursor-pointer">
+                            <div>
+                                <span class="font-bold text-espresso-900 block">نقاط البيع والفوترة (POS)</span>
+                                <span id="addon-sales-price" class="text-sm font-extrabold text-terracotta-600 tabular-nums block mt-0.5">+25 د.إ / شهر</span>
+                                <span id="addon-sales-annual" class="text-[10px] text-espresso-500 tabular-nums block">299 د.إ / سنة · يشمل منفذ بيع</span>
+                            </div>
+                            <span id="addon-sales-check" class="w-5 h-5 rounded-md border border-stoneware-400 bg-white flex items-center justify-center text-[10px] font-bold shrink-0"></span>
+                        </button>
+
+                        <!-- Extra Sites Stepper -->
+                        <div class="p-3 rounded-xl border border-stoneware-300 bg-stoneware-50 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="font-bold text-espresso-900 block">موقع مزرعة إضافي</span>
+                                <span id="addon-sites-price" class="text-sm font-extrabold text-espresso-900 tabular-nums block mt-0.5">+17 د.إ / شهر</span>
+                                <span id="addon-sites-annual" class="text-[10px] text-espresso-500 tabular-nums block">199 د.إ / سنة</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button type="button" onclick="adjustAddon('sites', -1)" class="w-7 h-7 rounded-lg border border-stoneware-300 bg-white hover:bg-stoneware-200 text-espresso-900 font-bold cursor-pointer" aria-label="تقليل المواقع الإضافية">−</button>
+                                <span id="addon-sites-count" class="w-6 text-center font-bold text-espresso-900 tabular-nums">0</span>
+                                <button type="button" onclick="adjustAddon('sites', 1)" class="w-7 h-7 rounded-lg bg-espresso-900 hover:bg-espresso-800 text-stoneware-50 font-bold cursor-pointer" aria-label="إضافة موقع مزرعة">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Extra Users Pack Stepper -->
+                        <div class="p-3 rounded-xl border border-stoneware-300 bg-stoneware-50 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="font-bold text-espresso-900 block">حزمة +5 مستخدمين</span>
+                                <span id="addon-users-price" class="text-sm font-extrabold text-espresso-900 tabular-nums block mt-0.5">+8 د.إ / شهر</span>
+                                <span id="addon-users-annual" class="text-[10px] text-espresso-500 tabular-nums block">99 د.إ / سنة</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button type="button" onclick="adjustAddon('users', -1)" class="w-7 h-7 rounded-lg border border-stoneware-300 bg-white hover:bg-stoneware-200 text-espresso-900 font-bold cursor-pointer" aria-label="تقليل حزم المستخدمين">−</button>
+                                <span id="addon-users-count" class="w-6 text-center font-bold text-espresso-900 tabular-nums">0</span>
+                                <button type="button" onclick="adjustAddon('users', 1)" class="w-7 h-7 rounded-lg bg-espresso-900 hover:bg-espresso-800 text-stoneware-50 font-bold cursor-pointer" aria-label="إضافة حزمة مستخدمين">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Extra POS Outlets Stepper -->
+                        <div id="addon-outlets-box" class="p-3 rounded-xl border border-stoneware-200 bg-stoneware-50/60 opacity-60 flex items-center justify-between gap-2 transition-opacity">
+                            <div>
+                                <span class="font-bold text-espresso-900 block">منفذ بيع إضافي</span>
+                                <span id="addon-outlets-price" class="text-sm font-extrabold text-espresso-900 tabular-nums block mt-0.5">+17 د.إ / شهر</span>
+                                <span id="addon-outlets-annual" class="text-[10px] text-espresso-500 tabular-nums block">199 د.إ / سنة · يتطلب تفعيل نقطة البيع</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button type="button" id="addon-outlets-minus" onclick="adjustAddon('outlets', -1)" disabled class="w-7 h-7 rounded-lg border border-stoneware-300 bg-white text-espresso-900 font-bold disabled:cursor-not-allowed cursor-pointer" aria-label="تقليل منافذ البيع">−</button>
+                                <span id="addon-outlets-count" class="w-6 text-center font-bold text-espresso-900 tabular-nums">0</span>
+                                <button type="button" id="addon-outlets-plus" onclick="adjustAddon('outlets', 1)" disabled class="w-7 h-7 rounded-lg bg-espresso-900 text-stoneware-50 font-bold disabled:cursor-not-allowed cursor-pointer" aria-label="إضافة منفذ بيع">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Left: Live Calculated Quote + Subscribe CTA -->
+                <div class="lg:col-span-5 rounded-2xl bg-espresso-900 text-stoneware-50 p-4 sm:p-5 flex flex-col justify-between gap-3">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <span class="text-[11px] font-bold text-bronze-200 block">ملخص اشتراكك المختار</span>
+                            <h4 id="quote-plan-title" class="text-base font-extrabold mt-0.5">باقة النمو · حتى 500 رأس</h4>
+                            <p id="quote-plan-meta" class="text-[11px] text-stoneware-300 mt-1 tabular-nums">7 مستخدمين · موقع مزرعة واحد</p>
+                        </div>
+                        <div class="text-left shrink-0">
+                            <div id="quote-annual-total" class="text-3xl font-extrabold tabular-nums">50 <span class="text-xs font-semibold text-bronze-200">د.إ / شهر</span></div>
+                            <div id="quote-monthly-note" class="text-[11px] text-stoneware-300 tabular-nums mt-0.5">تُدفع سنويًا: 599 د.إ</div>
+                        </div>
+                    </div>
+
+                    <a id="quote-subscribe-cta" href="/?view=register&plan=growth" class="w-full py-3 rounded-xl bg-terracotta-600 hover:bg-terracotta-500 text-stoneware-50 font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm">
+                        <span>ابدأ تجربتك المجانية بهذه الباقة</span>
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 4: SIMPLICITY + DARK ESPRESSO SILHOUETTE CTA + FOOTER
+    ============================================================= -->
+    <section id="simplicity" data-page="3" class="snap-page bg-stoneware-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 w-full flex flex-col justify-between gap-4">
+            <!-- Top Row: 3 Effortless Field Use Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <article class="rounded-2xl bg-white border border-stoneware-300 p-4 space-y-1.5">
+                    <div class="w-8 h-8 rounded-xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center text-sm">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5H5.5a2 2 0 0 0-2 2V8M16 3.5h2.5a2 2 0 0 1 2 2V8M3.5 16v2.5a2 2 0 0 0 2 2H8M16 20.5h2.5a2 2 0 0 0 2-2V16"/><rect x="7.5" y="7.5" width="3.2" height="3.2" rx=".5"/><rect x="13.3" y="7.5" width="3.2" height="3.2" rx=".5"/><rect x="7.5" y="13.3" width="3.2" height="3.2" rx=".5"/><path d="M13.5 13.5h3v3h-3"/></svg>
+                    </div>
+                    <h3 class="text-sm sm:text-base font-bold text-espresso-900">مسح فوري بدون بحث طويل</h3>
+                    <p class="text-xs text-espresso-600 leading-relaxed">
+                        باركود على وسم الأذن ومدخل كل حظيرة يختصر ساعات التسجيل الورقي إلى ثوانٍ معدودة.
+                    </p>
+                </article>
+
+                <article class="rounded-2xl bg-white border border-stoneware-300 p-4 space-y-1.5">
+                    <div class="w-8 h-8 rounded-xl bg-stoneware-100 text-espresso-900 flex items-center justify-center text-sm">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+                    <h3 class="text-sm sm:text-base font-bold text-espresso-900">أتمتة المهام وتنبيهات ذكية</h3>
+                    <p class="text-xs text-espresso-600 leading-relaxed">
+                        جداول تعليف وتنظيف يومية تُتابَع تلقائيًا مع تنبيهات استباقية للمخزون والمواسم والطقس.
+                    </p>
+                </article>
+
+                <article class="rounded-2xl bg-white border border-stoneware-300 p-4 space-y-1.5">
+                    <div class="w-8 h-8 rounded-xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center text-sm">
+                        <i class="fa-solid fa-coins"></i>
+                    </div>
+                    <h3 class="text-sm sm:text-base font-bold text-espresso-900">حسابات دقيقة بالدرهم الإماراتي</h3>
+                    <p class="text-xs text-espresso-600 leading-relaxed">
+                        اربط استهلاك العلف ومشترياتك بأسعار البيع لتعرف التكلفة الحقيقية وربح كل عملية فورًا.
+                    </p>
+                </article>
+            </div>
+
+            <!-- Dark Espresso CTA with Bespoke Barn & Livestock Silhouette Panorama -->
+            <div class="relative overflow-hidden rounded-[26px] bg-espresso-900 text-stoneware-50 px-6 pt-7 pb-24 sm:px-12 sm:pt-8 sm:pb-24 text-center shadow-[0_22px_55px_rgba(30,25,22,0.16)]">
+                <div class="pointer-events-none select-none absolute inset-x-0 bottom-0 h-[62%] sm:h-[66%]" aria-hidden="true">
+                    <img
+                        src="/landing-horizon-dark.jpg"
+                        alt=""
+                        class="w-full h-full object-cover object-bottom opacity-95 horizon-mask-dark"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="relative z-10 max-w-2xl mx-auto space-y-3">
+                    <span class="inline-flex items-center gap-2 text-xs font-bold text-bronze-200">
+                        <span class="w-5 h-[1.5px] bg-terracotta-400"></span>
+                        جاهز خلال دقائق
+                        <span class="w-5 h-[1.5px] bg-terracotta-400"></span>
+                    </span>
+                    <h2 class="headline-balance text-2xl sm:text-3xl font-extrabold leading-tight">
+                        حوّل إدارة مزرعتك وحلالك إلى نظام رقمي متكامل
+                    </h2>
+                    <p class="text-stoneware-300 text-xs sm:text-sm leading-relaxed">
+                        سجّل مزرعتك مجانًا لمدة 30 يومًا وجرّب سجلات القطيع بالباركود، أتمتة المهام والتنبيهات، وإصدار الفواتير بالدرهم الإماراتي.
+                    </p>
+                    <div class="pt-1 flex flex-wrap items-center justify-center gap-3">
+                        <a href="/register" class="px-6 py-2.5 rounded-xl bg-terracotta-600 hover:bg-terracotta-500 text-stoneware-50 font-bold text-sm transition-colors inline-flex items-center gap-2 shadow-sm">
+                            <span>سجّل مزرعتك الآن مجانًا</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Structured 4-Column Footer (Info, Legal, Contact Us & Download App — No Logo) -->
+            <footer class="pt-4 border-t border-stoneware-300">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
+                    <!-- Column 1: معلومات -->
+                    <div>
+                        <h3 class="text-xs font-extrabold text-espresso-900 mb-2">معلومات</h3>
+                        <ul class="space-y-1.5 text-espresso-600 font-medium">
+                            <li>
+                                <a href="/guide" class="hover:text-terracotta-600 transition-colors">دليل الاستخدام</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 2: الوثائق القانونية -->
+                    <div>
+                        <h3 class="text-xs font-extrabold text-espresso-900 mb-2">الوثائق القانونية</h3>
+                        <ul class="space-y-1.5 text-espresso-600 font-medium">
+                            <li>
+                                <button type="button" onclick="openPolicyDialog('terms')" class="hover:text-terracotta-600 transition-colors cursor-pointer">الشروط والأحكام</button>
+                            </li>
+                            <li>
+                                <button type="button" onclick="openPolicyDialog('privacy')" class="hover:text-terracotta-600 transition-colors cursor-pointer">السياسات</button>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 2: تواصل معنا -->
+                    <div>
+                        <h3 class="text-xs font-extrabold text-espresso-900 mb-2">تواصل معنا</h3>
+                        <ul class="space-y-1.5 text-espresso-600 font-medium">
+                            <li>
+                                <a href="https://instagram.com/alhadeera.ae" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-terracotta-600 transition-colors">
+                                    <i class="fa-brands fa-instagram text-sm text-terracotta-600"></i>
+                                    <span>إنستغرام</span>
+                                    <span dir="ltr" class="text-espresso-500">@alhadeera.ae</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="mailto:info@alhadeera.ae" class="inline-flex items-center gap-2 hover:text-terracotta-600 transition-colors">
+                                    <i class="fa-regular fa-envelope text-sm text-terracotta-600"></i>
+                                    <span dir="ltr">info@alhadeera.ae</span>
+                                </a>
+                            </li>
+                            <li class="inline-flex items-center gap-2 text-espresso-500">
+                                <i class="fa-regular fa-clock text-sm text-terracotta-600"></i>
+                                <span>الأحد – الخميس · 9ص – 9م بتوقيت الإمارات</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 3: تحميل التطبيق -->
+                    <div>
+                        <h3 class="text-xs font-extrabold text-espresso-900 mb-2">تحميل التطبيق</h3>
+                        <div class="flex flex-wrap sm:flex-col gap-2 max-w-[205px]">
+                            <button type="button" onclick="showToast('تطبيق الحظيرة قريبًا على App Store — يمكنك الدخول مباشرة من المتصفح')" class="px-3 py-2 rounded-xl bg-espresso-900 hover:bg-espresso-800 text-stoneware-50 transition-colors flex items-center justify-between gap-2.5 cursor-pointer">
+                                <span class="text-right leading-tight">
+                                    <span class="block text-[9px] text-stoneware-300">متوفر قريبًا على</span>
+                                    <span class="block text-xs font-bold" dir="ltr">App Store</span>
+                                </span>
+                                <i class="fa-brands fa-apple text-base text-bronze-200"></i>
+                            </button>
+                            <button type="button" onclick="showToast('تطبيق الحظيرة قريبًا على Google Play — يمكنك الدخول مباشرة من المتصفح')" class="px-3 py-2 rounded-xl bg-white hover:bg-stoneware-100 border border-stoneware-300 text-espresso-900 transition-colors flex items-center justify-between gap-2.5 cursor-pointer">
+                                <span class="text-right leading-tight">
+                                    <span class="block text-[9px] text-espresso-500">متوفر قريبًا على</span>
+                                    <span class="block text-xs font-bold" dir="ltr">Google Play</span>
+                                </span>
+                                <i class="fa-brands fa-google-play text-sm text-terracotta-600"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-3 pt-2.5 border-t border-stoneware-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-espresso-400">
+                    <p>© الحظيرة — جميع الحقوق محفوظة.</p>
+                    <div class="flex items-center gap-3">
+                        <a href="/platform-admin.html" class="hover:text-terracotta-600 transition-colors underline underline-offset-4">إدارة المنصة</a>
+                        <span aria-hidden="true">·</span>
+                        <p>دولة الإمارات العربية المتحدة</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Legal & Policies Modal -->
+    <dialog id="policy-dialog" class="m-auto w-[min(92vw,700px)] max-h-[84vh] overflow-hidden rounded-3xl bg-white text-espresso-900 border border-stoneware-300 shadow-[0_28px_70px_rgba(30,25,22,0.28)] p-0 backdrop:bg-espresso-950/60 backdrop:backdrop-blur-xs">
+        <div class="flex flex-col max-h-[calc(84vh-2px)] overflow-hidden">
+            <div class="px-6 py-4 border-b border-stoneware-200 flex items-center justify-between gap-4 bg-stoneware-50 rounded-t-3xl shrink-0">
+                <div>
+                    <span class="text-[11px] font-bold text-terracotta-600 block">منصة الحظيرة · الوثائق القانونية</span>
+                    <h3 id="policy-dialog-title" class="text-lg font-extrabold text-espresso-900 mt-0.5">الشروط والسياسات</h3>
+                </div>
+                <button type="button" onclick="closePolicyDialog()" class="w-9 h-9 rounded-xl border border-stoneware-300 bg-white hover:bg-stoneware-100 text-espresso-700 flex items-center justify-center cursor-pointer" aria-label="إغلاق">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+            <nav id="policy-dialog-tabs" class="px-4 py-2 border-b border-stoneware-200 bg-stoneware-50/80 flex items-center gap-1.5 overflow-x-auto policy-scroll-clean shrink-0" aria-label="أقسام السياسات">
+                <button type="button" data-policy-tab="terms" onclick="scrollPolicySection('terms')" class="landing-policy-tab is-active">الشروط والأحكام</button>
+                <button type="button" data-policy-tab="privacy" onclick="scrollPolicySection('privacy')" class="landing-policy-tab">الخصوصية</button>
+                <button type="button" data-policy-tab="retention" onclick="scrollPolicySection('retention')" class="landing-policy-tab">حفظ البيانات</button>
+                <button type="button" data-policy-tab="transactions" onclick="scrollPolicySection('transactions')" class="landing-policy-tab">المعاملات والمرتجعات</button>
+            </nav>
+            <div id="policy-dialog-body" class="flex-1 min-h-0 px-6 py-5 overflow-y-auto policy-scroll-clean space-y-3 text-sm text-espresso-700 leading-relaxed"></div>
+            <div class="px-6 py-3.5 border-t border-stoneware-200 bg-stoneware-50 rounded-b-3xl flex justify-end shrink-0">
+                <button type="button" onclick="closePolicyDialog()" class="px-5 py-2 rounded-xl bg-espresso-900 hover:bg-espresso-800 text-stoneware-50 text-xs font-bold transition-colors cursor-pointer">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Quiet Toast Notification -->
+    <div id="toast-banner" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 bg-espresso-900 text-stoneware-50 px-4 py-3 rounded-xl text-xs font-bold shadow-lg transform translate-y-24 opacity-0 transition-all duration-200 flex items-center gap-2.5">
+        <i class="fa-solid fa-circle-check text-bronze-200"></i>
+        <span id="toast-text">تم التحديث بنجاح</span>
+    </div>
+
+    <script>
+        const snapContainer = document.getElementById('snap-container');
+        const snapPages = Array.from(document.querySelectorAll('.snap-page'));
+        const policyDialog = document.getElementById('policy-dialog');
+        let currentPage = 0;
+        let wheelLocked = false;
+
+        /* Subscription Plans & Live Quote Calculator (Synced with /api/subscription/offers) */
+        const pricingState = {
+            plans: [
+                { code: 'start', name: 'البداية', heads: 100, users: 3, sites: 1, annualFils: 19900, includesSales: false, tag: '' },
+                { code: 'farm', name: 'المزرعة', heads: 200, users: 5, sites: 1, annualFils: 39900, includesSales: false, tag: '' },
+                { code: 'growth', name: 'النمو', heads: 500, users: 7, sites: 1, annualFils: 59900, includesSales: false, tag: 'الأكثر اختيارًا' },
+                { code: 'business', name: 'الأعمال', heads: 1000, users: 10, sites: 1, annualFils: 99900, includesSales: true, tag: 'تشمل نقطة البيع' }
+            ],
+            addons: {
+                sales: { annualFils: 29900, units: 1 },
+                sites: { annualFils: 19900, units: 1 },
+                outlets: { annualFils: 19900, units: 1 },
+                users: { annualFils: 9900, units: 5 }
+            },
+            selectedIdx: 2,
+            extras: { sales: false, sites: 0, outlets: 0, users: 0 }
+        };
+
+        function formatAed(fils) {
+            return Math.round(fils / 100).toLocaleString('en-US');
+        }
+
+        function formatMonthlyAed(fils) {
+            return Math.max(1, Math.round(fils / 1200)).toLocaleString('en-US');
+        }
+
+        function renderPricingCards() {
+            const host = document.getElementById('pricing-cards');
+            if (!host) return;
+            host.replaceChildren();
+            pricingState.plans.forEach((plan, idx) => {
+                const isSelected = idx === pricingState.selectedIdx;
+                const priceAed = Math.round(plan.annualFils / 100);
+                const monthlyAed = Math.max(1, Math.round(priceAed / 12));
+
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.setAttribute('role', 'radio');
+                card.setAttribute('aria-checked', String(isSelected));
+                card.onclick = () => selectPlan(idx);
+                card.className = isSelected
+                    ? 'text-right rounded-2xl p-4 border-2 border-espresso-900 bg-espresso-900 text-stoneware-50 shadow-[0_18px_38px_rgba(30,25,22,0.18)] transition-all cursor-pointer flex flex-col justify-between gap-3'
+                    : 'text-right rounded-2xl p-4 border border-stoneware-300 bg-white hover:border-terracotta-400 text-espresso-900 transition-all cursor-pointer flex flex-col justify-between gap-3';
+
+                const top = document.createElement('div');
+                top.className = 'flex items-center justify-between gap-2';
+                const nameEl = document.createElement('h3');
+                nameEl.className = 'text-base font-extrabold';
+                nameEl.textContent = plan.name;
+                top.append(nameEl);
+
+                if (plan.tag) {
+                    const badge = document.createElement('span');
+                    badge.className = isSelected
+                        ? 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-terracotta-600 text-stoneware-50'
+                        : 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-terracotta-100 text-terracotta-700';
+                    badge.textContent = plan.tag;
+                    top.append(badge);
+                }
+
+                const priceBlock = document.createElement('div');
+                const priceLine = document.createElement('div');
+                priceLine.className = 'text-3xl font-extrabold tabular-nums leading-none';
+                priceLine.textContent = `${monthlyAed.toLocaleString('en-US')} `;
+                const curr = document.createElement('span');
+                curr.className = isSelected ? 'text-xs font-semibold text-bronze-200' : 'text-xs font-semibold text-espresso-500';
+                curr.textContent = 'د.إ / شهر';
+                priceLine.append(curr);
+
+                const annualLine = document.createElement('div');
+                annualLine.className = isSelected ? 'text-[11px] text-stoneware-300 mt-1.5 tabular-nums' : 'text-[11px] text-espresso-500 mt-1.5 tabular-nums';
+                annualLine.textContent = `تُدفع سنويًا: ${priceAed.toLocaleString('en-US')} د.إ / سنة`;
+                priceBlock.append(priceLine, annualLine);
+
+                const specs = document.createElement('ul');
+                specs.className = isSelected
+                    ? 'pt-2.5 border-t border-stoneware-50/15 space-y-1.5 text-xs text-stoneware-200'
+                    : 'pt-2.5 border-t border-stoneware-200 space-y-1.5 text-xs text-espresso-600';
+
+                const siteLabel = plan.sites === 1 ? 'موقع مزرعة واحد' : plan.sites === 2 ? 'موقعا مزرعة' : `${plan.sites} مواقع مزرعة`;
+                const specLines = [
+                    `حتى ${plan.heads.toLocaleString('en-US')} رأس في القطيع`,
+                    `${plan.users} ${plan.users > 10 ? 'مستخدمًا' : 'مستخدمين'} لصلاحيات الفريق`,
+                    `${siteLabel} · باركود شامل`
+                ];
+                if (plan.includesSales) {
+                    specLines.push('نقطة البيع والفوترة مشمولة · منفذ بيع واحد');
+                }
+                specLines.forEach((line, specIdx) => {
+                    const li = document.createElement('li');
+                    li.className = specIdx === 3
+                        ? (isSelected ? 'flex items-center gap-1.5 font-bold text-bronze-200' : 'flex items-center gap-1.5 font-bold text-terracotta-700')
+                        : 'flex items-center gap-1.5';
+                    const icon = document.createElement('i');
+                    icon.className = isSelected ? 'fa-solid fa-check text-[10px] text-bronze-200' : 'fa-solid fa-check text-[10px] text-terracotta-600';
+                    const span = document.createElement('span');
+                    span.textContent = line;
+                    li.append(icon, span);
+                    specs.append(li);
+                });
+
+                card.append(top, priceBlock, specs);
+                host.append(card);
+            });
+            updateQuoteSummary();
+        }
+
+        function formatArabicUnit(n, one, two, few, many) {
+            if (n === 1) return one;
+            if (n === 2) return two;
+            if (n >= 3 && n <= 10) return `${n} ${few}`;
+            return `${n} ${many}`;
+        }
+
+        function updateQuoteSummary() {
+            const plan = pricingState.plans[pricingState.selectedIdx] || pricingState.plans[0];
+            const { sales, sites, outlets, users } = pricingState.extras;
+            const addons = pricingState.addons;
+            const includesSales = Boolean(plan.includesSales);
+            const salesActive = includesSales || sales;
+
+            const activeOutlets = salesActive ? outlets : 0;
+            const totalFils = plan.annualFils
+                + (salesActive && !includesSales ? addons.sales.annualFils : 0)
+                + (sites * addons.sites.annualFils)
+                + (activeOutlets * addons.outlets.annualFils)
+                + (users * addons.users.annualFils);
+
+            const totalAed = Math.round(totalFils / 100);
+            const monthlyAed = Math.max(1, Math.round(totalAed / 12));
+            const totalUsers = plan.users + (users * addons.users.units);
+            const totalSites = plan.sites + (sites * addons.sites.units);
+            const totalOutlets = salesActive ? (addons.sales.units + activeOutlets * addons.outlets.units) : 0;
+
+            document.getElementById('quote-plan-title').textContent = `باقة ${plan.name} · حتى ${plan.heads.toLocaleString('en-US')} رأس`;
+            const metaParts = [
+                formatArabicUnit(totalUsers, 'مستخدم واحد', 'مستخدمان', 'مستخدمين', 'مستخدمًا'),
+                formatArabicUnit(totalSites, 'موقع مزرعة واحد', 'موقعا مزرعة', 'مواقع مزرعة', 'موقع مزرعة')
+            ];
+            if (salesActive) {
+                const outletText = formatArabicUnit(totalOutlets, 'منفذ بيع واحد', 'منفذا بيع', 'منافذ بيع', 'منفذ بيع');
+                metaParts.push(`${outletText}${includesSales ? ' مشمول' : ''}`);
+            }
+            document.getElementById('quote-plan-meta').textContent = metaParts.join(' · ');
+
+            const primaryTotalEl = document.getElementById('quote-annual-total');
+            primaryTotalEl.textContent = `${monthlyAed.toLocaleString('en-US')} `;
+            const unitSpan = document.createElement('span');
+            unitSpan.className = 'text-xs font-semibold text-bronze-200';
+            unitSpan.textContent = 'د.إ / شهر';
+            primaryTotalEl.append(unitSpan);
+            document.getElementById('quote-monthly-note').textContent = `تُدفع سنويًا: ${totalAed.toLocaleString('en-US')} د.إ`;
+
+            const cta = document.getElementById('quote-subscribe-cta');
+            cta.href = plan.code ? `/?view=register&plan=${encodeURIComponent(plan.code)}` : '/register';
+
+            document.getElementById('addon-sales-price').textContent = includesSales
+                ? 'مشمولة مجانًا'
+                : `+${formatMonthlyAed(addons.sales.annualFils)} د.إ / شهر`;
+            document.getElementById('addon-sales-annual').textContent = includesSales
+                ? `مشمولة ضمن باقة ${plan.name} · منفذ بيع واحد`
+                : `${formatAed(addons.sales.annualFils)} د.إ / سنة · يشمل منفذ بيع واحد`;
+            document.getElementById('addon-sites-price').textContent = `+${formatMonthlyAed(addons.sites.annualFils)} د.إ / شهر`;
+            document.getElementById('addon-sites-annual').textContent = `${formatAed(addons.sites.annualFils)} د.إ / سنة`;
+            document.getElementById('addon-users-price').textContent = `+${formatMonthlyAed(addons.users.annualFils)} د.إ / شهر`;
+            document.getElementById('addon-users-annual').textContent = `${formatAed(addons.users.annualFils)} د.إ / سنة`;
+            document.getElementById('addon-outlets-price').textContent = `+${formatMonthlyAed(addons.outlets.annualFils)} د.إ / شهر`;
+            document.getElementById('addon-outlets-annual').textContent = salesActive
+                ? `${formatAed(addons.outlets.annualFils)} د.إ / سنة`
+                : `${formatAed(addons.outlets.annualFils)} د.إ / سنة · يتطلب POS`;
+
+            document.getElementById('addon-sites-count').textContent = String(sites);
+            document.getElementById('addon-users-count').textContent = String(users);
+            document.getElementById('addon-outlets-count').textContent = String(activeOutlets);
+
+            const salesToggle = document.getElementById('addon-sales-toggle');
+            const salesCheck = document.getElementById('addon-sales-check');
+            salesToggle.classList.toggle('border-terracotta-600', salesActive);
+            salesToggle.classList.toggle('bg-terracotta-50', salesActive);
+            salesCheck.textContent = salesActive ? '✓' : '';
+            salesCheck.className = salesActive
+                ? 'w-5 h-5 rounded-md bg-terracotta-600 text-stoneware-50 flex items-center justify-center text-[10px] font-bold shrink-0'
+                : 'w-5 h-5 rounded-md border border-stoneware-400 bg-white flex items-center justify-center text-[10px] font-bold shrink-0';
+
+            const outletsBox = document.getElementById('addon-outlets-box');
+            outletsBox.classList.toggle('opacity-60', !salesActive);
+            document.getElementById('addon-outlets-minus').disabled = !salesActive;
+            document.getElementById('addon-outlets-plus').disabled = !salesActive;
+        }
+
+        function selectPlan(idx) {
+            if (!pricingState.plans[idx]) return;
+            pricingState.selectedIdx = idx;
+            const nextPlan = pricingState.plans[idx];
+            if (!nextPlan.includesSales && !pricingState.extras.sales) {
+                pricingState.extras.outlets = 0;
+            }
+            renderPricingCards();
+        }
+
+        function toggleSalesAddon() {
+            const plan = pricingState.plans[pricingState.selectedIdx] || pricingState.plans[0];
+            if (plan.includesSales) {
+                showToast(`نقطة البيع والفوترة مشمولة مجانًا ضمن باقة ${plan.name}`);
+                return;
+            }
+            pricingState.extras.sales = !pricingState.extras.sales;
+            if (!pricingState.extras.sales) pricingState.extras.outlets = 0;
+            updateQuoteSummary();
+        }
+
+        function adjustAddon(key, delta) {
+            const plan = pricingState.plans[pricingState.selectedIdx] || pricingState.plans[0];
+            const salesActive = Boolean(plan.includesSales) || pricingState.extras.sales;
+            if (key === 'outlets' && !salesActive) return;
+            const next = Math.max(0, Math.min(20, (pricingState.extras[key] || 0) + delta));
+            pricingState.extras[key] = next;
+            updateQuoteSummary();
+        }
+
+        async function loadPublishedOffers() {
+            try {
+                const res = await fetch('/api/subscription/offers');
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data?.currency === 'AED' && Array.isArray(data.plans) && data.plans.length) {
+                    pricingState.plans = data.plans.map((p, i) => ({
+                        code: p.code,
+                        name: p.name,
+                        heads: p.heads,
+                        users: p.users,
+                        sites: p.sites || 1,
+                        annualFils: p.annualFils,
+                        includesSales: Boolean(p.includesSales),
+                        tag: p.includesSales ? 'تشمل نقطة البيع' : (p.code?.startsWith('growth') || i === 2 ? 'الأكثر اختيارًا' : '')
+                    }));
+                    if (data.addons) {
+                        for (const k of ['sales', 'sites', 'outlets', 'users']) {
+                            if (data.addons[k]) pricingState.addons[k] = data.addons[k];
+                        }
+                    }
+                    if (pricingState.selectedIdx >= pricingState.plans.length) pricingState.selectedIdx = 0;
+                    renderPricingCards();
+                }
+            } catch {
+                /* Keep approved catalog defaults */
+            }
+        }
+
+        renderPricingCards();
+        void loadPublishedOffers();
+
+        let policyModulePromise = null;
+        let policiesRendered = false;
+
+        function loadPlatformPoliciesModule() {
+            if (!policyModulePromise) {
+                policyModulePromise = import('/platform-policies.js');
+            }
+            return policyModulePromise;
+        }
+
+        function setActivePolicyTab(kind) {
+            document.querySelectorAll('#policy-dialog-tabs [data-policy-tab]').forEach((btn) => {
+                btn.classList.toggle('is-active', btn.dataset.policyTab === kind);
+            });
+        }
+
+        function scrollPolicySection(kind, instant = false) {
+            const bodyEl = document.getElementById('policy-dialog-body');
+            const target = bodyEl?.querySelector(`[data-policy-section="${kind}"]`);
+            setActivePolicyTab(kind);
+            if (!bodyEl || !target) return;
+            const top = Math.max(0, target.offsetTop - bodyEl.offsetTop - 16);
+            bodyEl.scrollTo({ top, behavior: instant ? 'auto' : 'smooth' });
+        }
+
+        async function openPolicyDialog(kind = 'terms') {
+            const titleEl = document.getElementById('policy-dialog-title');
+            const bodyEl = document.getElementById('policy-dialog-body');
+            titleEl.textContent = 'الشروط والسياسات';
+            if (!policiesRendered) {
+                try {
+                    const { renderUnifiedPolicies } = await loadPlatformPoliciesModule();
+                    renderUnifiedPolicies(bodyEl, {
+                        sectionClass: 'landing-policy-section space-y-3',
+                        docTitleClass: 'landing-policy-doc-title',
+                        headingClass: 'text-sm font-extrabold text-espresso-900 pt-2 first:pt-0',
+                        listClass: 'list-disc pr-5 space-y-1.5 text-espresso-700',
+                        tableClass: 'landing-policy-table',
+                        metaClass: 'landing-policy-meta'
+                    });
+                    policiesRendered = true;
+                } catch {
+                    bodyEl.textContent = 'تعذر تحميل نص السياسات حاليًا. يرجى المحاولة مرة أخرى.';
+                }
+            }
+            if (!policyDialog.open) policyDialog.showModal();
+            const safeKind = ['terms', 'privacy', 'retention', 'transactions'].includes(kind) ? kind : 'terms';
+            requestAnimationFrame(() => scrollPolicySection(safeKind, true));
+        }
+
+        document.getElementById('policy-dialog-body')?.addEventListener('scroll', (e) => {
+            const bodyEl = e.currentTarget;
+            const sections = Array.from(bodyEl.querySelectorAll('[data-policy-section]'));
+            if (!sections.length) return;
+            const pivot = bodyEl.scrollTop + bodyEl.offsetTop + 48;
+            let active = sections[0].dataset.policySection;
+            for (const sec of sections) {
+                if (sec.offsetTop <= pivot) active = sec.dataset.policySection;
+            }
+            setActivePolicyTab(active);
+        }, { passive: true });
+
+        function closePolicyDialog() {
+            if (policyDialog.open) policyDialog.close();
+        }
+
+        policyDialog.addEventListener('click', (e) => {
+            if (e.target === policyDialog) closePolicyDialog();
+        });
+
+        function updatePageIndicators(idx) {
+            currentPage = idx;
+            document.querySelectorAll('[data-page-nav]').forEach(el => {
+                el.classList.toggle('is-active', parseInt(el.dataset.pageNav, 10) === idx);
+            });
+            document.querySelectorAll('[data-page-dot]').forEach(el => {
+                el.classList.toggle('is-active', parseInt(el.dataset.pageDot, 10) === idx);
+            });
+            const bar = document.getElementById('page-progress');
+            if (bar) bar.style.width = `${((idx + 1) / snapPages.length) * 100}%`;
+        }
+
+        function jumpToPage(idx) {
+            const clamped = Math.max(0, Math.min(snapPages.length - 1, idx));
+            const target = snapPages[clamped];
+            if (!target) return;
+            updatePageIndicators(clamped);
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function setMobileMenuOpen(isOpen) {
+            const panel = document.getElementById('mobile-nav-panel');
+            const backdrop = document.getElementById('mobile-nav-backdrop');
+            const toggleBtn = document.getElementById('mobile-menu-toggle');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (!panel || !toggleBtn || !icon) return;
+            panel.classList.toggle('hidden', !isOpen);
+            panel.setAttribute('aria-hidden', String(!isOpen));
+            if (backdrop) {
+                backdrop.classList.toggle('hidden', !isOpen);
+                backdrop.setAttribute('aria-hidden', String(!isOpen));
+            }
+            toggleBtn.setAttribute('aria-expanded', String(isOpen));
+            toggleBtn.setAttribute('aria-label', isOpen ? 'إغلاق القائمة' : 'فتح القائمة');
+            icon.className = isOpen ? 'fa-solid fa-xmark text-lg' : 'fa-solid fa-bars text-base';
+        }
+
+        function toggleMobileMenu() {
+            const panel = document.getElementById('mobile-nav-panel');
+            if (!panel) return;
+            setMobileMenuOpen(panel.classList.contains('hidden'));
+        }
+
+        function closeMobileMenu() {
+            setMobileMenuOpen(false);
+        }
+
+        function mobileJumpToPage(idx) {
+            closeMobileMenu();
+            jumpToPage(idx);
+        }
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768) closeMobileMenu();
+        });
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMobileMenu();
+        });
+
+        const pageObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    updatePageIndicators(parseInt(entry.target.dataset.page, 10));
+                }
+            });
+        }, { root: window.innerWidth >= 1024 ? snapContainer : null, threshold: 0.55 });
+        snapPages.forEach(p => pageObserver.observe(p));
+        if (window.location.hash && window.location.hash.length > 1) {
+            let hashId = '';
+            try {
+                hashId = decodeURIComponent(window.location.hash.slice(1));
+            } catch {
+                hashId = window.location.hash.slice(1);
+            }
+            const hashTarget = hashId ? document.getElementById(hashId) : null;
+            if (hashTarget && hashTarget.dataset.page !== undefined) {
+                requestAnimationFrame(() => jumpToPage(parseInt(hashTarget.dataset.page, 10)));
+            }
+        }
+
+        snapContainer.addEventListener('wheel', (e) => {
+            if (window.innerWidth < 1024 || policyDialog.open) return;
+            if (Math.abs(e.deltaY) < 18) return;
+            e.preventDefault();
+            if (wheelLocked) return;
+            const dir = e.deltaY > 0 ? 1 : -1;
+            const next = Math.max(0, Math.min(snapPages.length - 1, currentPage + dir));
+            if (next === currentPage) return;
+            wheelLocked = true;
+            jumpToPage(next);
+            setTimeout(() => { wheelLocked = false; }, 620);
+        }, { passive: false });
+
+        window.addEventListener('keydown', (e) => {
+            if (window.innerWidth < 1024 || policyDialog.open) return;
+            if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+            if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+                e.preventDefault();
+                jumpToPage(currentPage + 1);
+            } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+                e.preventDefault();
+                jumpToPage(currentPage - 1);
+            }
+        });
+
+        const stepConfigs = {
+            1: { modeTag: 'لوحة المالك', isTablet: false },
+            2: { modeTag: 'ماسح الباركود', isTablet: false },
+            3: { modeTag: 'بوابة الحظيرة', isTablet: false },
+            4: { modeTag: 'التنبيهات والموردون', isTablet: false },
+            5: { modeTag: 'الإنتاج والتسعير', isTablet: true },
+            6: { modeTag: 'منفذ البيع', isTablet: true }
+        };
+
+        let activeStep = 1;
+
+        function selectStep(stepNum) {
+            const config = stepConfigs[stepNum];
+            if (!config) return;
+            activeStep = stepNum;
+
+            document.getElementById('device-mode-tag').textContent = config.modeTag;
+            document.getElementById('step-counter').textContent = `المرحلة ${stepNum} من 6`;
+
+            const deviceFrame = document.getElementById('device-frame');
+            deviceFrame.classList.toggle('is-tablet', config.isTablet);
+
+            for (let i = 1; i <= 6; i++) {
+                const screen = document.getElementById(`screen-${i}`);
+                screen.classList.toggle('screen-active', i === stepNum);
+                screen.classList.toggle('screen-hidden', i !== stepNum);
+            }
+
+            document.querySelectorAll('.step-item').forEach(item => {
+                const n = parseInt(item.dataset.step, 10);
+                const isCurrent = n === stepNum;
+                item.classList.toggle('is-active', isCurrent);
+
+                const body = item.querySelector('.step-body');
+                if (body) body.classList.toggle('hidden', !isCurrent);
+
+                const num = item.querySelector('.step-num');
+                if (num) {
+                    num.className = isCurrent
+                        ? 'step-num w-8 h-8 rounded-lg bg-espresso-900 text-stoneware-50 font-bold text-xs flex items-center justify-center shrink-0 tabular-nums'
+                        : 'step-num w-8 h-8 rounded-lg bg-stoneware-200 text-espresso-800 font-bold text-xs flex items-center justify-center shrink-0 tabular-nums';
+                }
+
+                const chevron = item.querySelector('.step-chevron');
+                if (chevron) {
+                    chevron.classList.toggle('rotate-180', isCurrent);
+                    chevron.classList.toggle('text-terracotta-600', isCurrent);
+                    chevron.classList.toggle('text-espresso-500', !isCurrent);
+                }
+            });
+        }
+
+        function stepDelta(delta) {
+            let next = activeStep + delta;
+            if (next < 1) next = 6;
+            if (next > 6) next = 1;
+            selectStep(next);
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast-banner');
+            document.getElementById('toast-text').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 2400);
+        }
+
+        function flashScanner(elId) {
+            const flash = document.getElementById(elId);
+            if (!flash) return;
+            flash.classList.remove('scan-flash');
+            void flash.offsetWidth;
+            flash.classList.add('scan-flash');
+        }
+
+        const sampleAnimals = [
+            { id: '#UAE-804', raw: 'UAE-804', breed: 'خروف نعيمي إماراتي', age: '8 أشهر', weight: '48.5 كجم', pen: 'النمو 03', vaccine: 'بعد 14 يومًا' },
+            { id: '#UAE-912', raw: 'UAE-912', breed: 'ماعز عارضي محلي', age: '11 شهرًا', weight: '42.0 كجم', pen: 'الحظيرة 05', vaccine: 'مكتمل ✓' },
+            { id: '#UAE-637', raw: 'UAE-637', breed: 'نعجة نجدية منتجة', age: 'سنتان', weight: '56.0 كجم', pen: 'الإنتاج 01', vaccine: 'بعد 9 أيام' }
+        ];
+        let animalIdx = 0;
+
+        function syncAnimalViews(animal) {
+            const set = (id, value) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = value;
+            };
+            set('scanned-tag-id', animal.id);
+            set('sheep-breed-name', animal.breed);
+            set('sheep-age', animal.age);
+            set('sheep-weight', animal.weight);
+            set('sheep-vaccine', animal.vaccine);
+        }
+
+        function focusHeroBarn(el, summary) {
+            document.querySelectorAll('.hero-barn-row').forEach((row) => {
+                row.classList.remove('bg-stoneware-100/90');
+                row.classList.add('hover:bg-stoneware-100/70');
+            });
+            el.classList.add('bg-stoneware-100/90');
+            el.classList.remove('hover:bg-stoneware-100/70');
+            showToast(summary);
+        }
+
+        let heroFeedApproved = false;
+        function heroApproveFeedOrder() {
+            const btn = document.getElementById('hero-feed-approve-btn');
+            const bar = document.getElementById('hero-feed-bar');
+            const title = document.getElementById('hero-feed-title');
+            if (!btn) return;
+            heroFeedApproved = !heroFeedApproved;
+            if (heroFeedApproved) {
+                btn.textContent = 'تم الإرسال للمورد ✓';
+                btn.className = 'w-full py-2 px-3 rounded-lg bg-stoneware-50 text-espresso-900 text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap';
+                if (bar) {
+                    bar.style.width = '88%';
+                    bar.classList.remove('bg-terracotta-500');
+                    bar.classList.add('bg-bronze-500');
+                }
+                if (title) title.textContent = 'تم طلب 200 بالة برسيم';
+                showToast('تم اعتماد طلب 200 بالة برسيم وإرساله للمورد');
+            } else {
+                btn.textContent = 'اعتماد 200 بالة';
+                btn.className = 'w-full py-2 px-3 rounded-lg bg-terracotta-600 hover:bg-terracotta-500 text-stoneware-50 text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap';
+                if (bar) {
+                    bar.style.width = '18%';
+                    bar.classList.add('bg-terracotta-500');
+                    bar.classList.remove('bg-bronze-500');
+                }
+                if (title) title.textContent = 'البرسيم وصل 18%';
+            }
+        }
+
+        function triggerNewSheepScan() {
+            animalIdx = (animalIdx + 1) % sampleAnimals.length;
+            const animal = sampleAnimals[animalIdx];
+            flashScanner('device-scan-flash');
+            syncAnimalViews(animal);
+            showToast(`تم مسح الوسم ${animal.id} وعرض السجل بنجاح`);
+        }
+
+        let herdTotal = 1250;
+        function addNewBornSheep() {
+            herdTotal++;
+            document.getElementById('dash-herd-count').innerHTML = `${herdTotal.toLocaleString('en-US')} <span class="text-xs font-normal text-stoneware-300">رأس</span>`;
+            const heroHerd = document.getElementById('hero-kpi-herd');
+            if (heroHerd) heroHerd.textContent = herdTotal.toLocaleString('en-US');
+            showToast(`تم تسجيل مولود جديد — إجمالي القطيع ${herdTotal.toLocaleString('en-US')} رأس`);
+        }
+
+        function toggleBarnTask(el) {
+            const box = el.querySelector('.task-box');
+            const status = el.querySelector('.task-status');
+            const done = box.textContent.trim() === '✓';
+            if (done) {
+                box.textContent = '';
+                box.className = 'task-box w-5 h-5 rounded-md bg-stoneware-100 border border-stoneware-400 text-stoneware-50 flex items-center justify-center text-[10px] font-bold';
+                status.textContent = 'مستحق';
+                status.className = 'task-status text-[11px] font-semibold text-terracotta-600';
+                el.classList.remove('border-terracotta-200');
+                el.classList.add('border-stoneware-300');
+            } else {
+                box.textContent = '✓';
+                box.className = 'task-box w-5 h-5 rounded-md bg-espresso-900 text-stoneware-50 flex items-center justify-center text-[10px] font-bold';
+                status.textContent = 'مكتمل';
+                status.className = 'task-status text-[11px] font-bold text-espresso-700';
+                el.classList.add('border-terracotta-200');
+                el.classList.remove('border-stoneware-300');
+                showToast('تم توثيق إنجاز المهمة في سجل الحظيرة');
+            }
+            const completed = [...document.querySelectorAll('.barn-task .task-box')].filter(b => b.textContent.trim() === '✓').length;
+            const label = document.getElementById('barn-progress-label');
+            if (label) label.textContent = `${completed} / 3`;
+        }
+
+        function confirmSupplierOrder() {
+            selectStep(4);
+            const btn = document.getElementById('btn-supplier-order');
+            const propStatus = document.getElementById('supplier-prop-status');
+            btn.textContent = 'تم اعتماد الطلب وإرساله للمورد ✓';
+            btn.classList.remove('bg-terracotta-600', 'hover:bg-terracotta-700');
+            btn.classList.add('bg-espresso-900', 'hover:bg-espresso-800');
+            if (propStatus) {
+                propStatus.textContent = 'استلم المورد الطلب بنجاح ✓';
+                propStatus.className = 'text-espresso-900 font-bold';
+            }
+            showToast('تم اعتماد طلب الشراء وإرساله للمورد المعتمد');
+        }
+
+        const prices = { sheep: { value: 1450, cost: 1080, min: 1150 }, milk: { value: 20, cost: 11, min: 12 } };
+        function adjustPrice(key, delta) {
+            const item = prices[key];
+            if (!item) return;
+            item.value = Math.max(item.min, item.value + delta);
+            const profit = item.value - item.cost;
+            const margin = Math.round((profit / item.cost) * 100);
+            document.getElementById(`price-${key}`).textContent = `${item.value.toLocaleString('en-US')} د.إ`;
+            document.getElementById(`profit-${key}`).textContent = `+${profit.toLocaleString('en-US')} د.إ (+${margin}%)`;
+            showToast(`تم تحديث السعر إلى ${item.value.toLocaleString('en-US')} درهم إماراتي`);
+        }
+
+        const posDemo = { items: 3, total: 148, payment: 'cash' };
+        function updatePosDemoSummary() {
+            const countEl = document.getElementById('pos-demo-count');
+            const totalEl = document.getElementById('pos-demo-total');
+            if (countEl) countEl.textContent = `الفاتورة الحالية · ${formatArabicUnit(posDemo.items, 'صنف واحد', 'صنفان', 'أصناف', 'صنفًا')}`;
+            if (totalEl) totalEl.textContent = `${posDemo.total.toLocaleString('en-US')} د.إ`;
+        }
+        function posAddDemoItem(name, price) {
+            posDemo.items += 1;
+            posDemo.total += price;
+            updatePosDemoSummary();
+            showToast(`تمت إضافة ${name} (${price.toLocaleString('en-US')} د.إ) إلى الفاتورة`);
+        }
+        function posSetDemoPay(method) {
+            posDemo.payment = method;
+            const cashBtn = document.getElementById('pos-pay-cash');
+            const cardBtn = document.getElementById('pos-pay-card');
+            if (cashBtn && cardBtn) {
+                cashBtn.className = method === 'cash'
+                    ? 'px-2.5 py-1 rounded-md bg-espresso-900 text-stoneware-50 cursor-pointer transition-colors'
+                    : 'px-2.5 py-1 rounded-md text-espresso-600 cursor-pointer transition-colors';
+                cardBtn.className = method === 'card'
+                    ? 'px-2.5 py-1 rounded-md bg-espresso-900 text-stoneware-50 cursor-pointer transition-colors'
+                    : 'px-2.5 py-1 rounded-md text-espresso-600 cursor-pointer transition-colors';
+            }
+        }
+        function posReserveDemo() {
+            showToast(`تم حفظ الحجز بقيمة ${posDemo.total.toLocaleString('en-US')} د.إ`);
+        }
+        function printNewReceipt() {
+            const receipt = document.getElementById('printed-receipt');
+            const payLabel = posDemo.payment === 'card' ? 'بالبطاقة' : 'نقدًا';
+            if (receipt) {
+                receipt.style.transform = 'translateY(-4px) scale(0.985)';
+                setTimeout(() => {
+                    receipt.style.transform = 'translateY(0) scale(1)';
+                    showToast(`تم إتمام البيع (${payLabel}) وإصدار الفاتورة بقيمة ${posDemo.total.toLocaleString('en-US')} د.إ`);
+                }, 200);
+            }
+        }
+    </script>
+</body>
+</html>

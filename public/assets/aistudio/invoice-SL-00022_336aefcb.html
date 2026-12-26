@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>فاتورة بيع - SL-00022</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+  <style>
+    @font-face { font-family: PosTajawal; src: url("https://ais-dev-7cg3jdf37h2ul6i7afls6o-209177580923.europe-west3.run.app/pos-tajawal-regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: PosTajawal; src: url("https://ais-dev-7cg3jdf37h2ul6i7afls6o-209177580923.europe-west3.run.app/pos-tajawal-medium.ttf") format("truetype"); font-weight: 500 600; font-display: swap; }
+@font-face { font-family: PosTajawal; src: url("https://ais-dev-7cg3jdf37h2ul6i7afls6o-209177580923.europe-west3.run.app/pos-tajawal-bold.ttf") format("truetype"); font-weight: 700 900; font-display: swap; }
+.sale-invoice-toolbar { position: sticky; z-index: 2; inset-block-start: 0px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px clamp(16px, 4vw, 36px); border-block-end: 1px solid var(--pos-line); background: rgb(246, 243, 237); }
+.production-sale-receipt .sale-invoice-toolbar .pos-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 16px; border-radius: 10px; font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; box-shadow: none; }
+.production-sale-receipt .sale-invoice-toolbar .invoice-btn-icon { width: 16px; height: 16px; fill: none; stroke: currentcolor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+.production-sale-receipt .sale-invoice-toolbar .invoice-print-button { color: rgb(255, 255, 255) !important; background: rgb(23, 63, 53) !important; border: 1px solid rgb(23, 63, 53) !important; }
+.production-sale-receipt .sale-invoice-toolbar .invoice-print-button:hover { background: rgb(31, 82, 69) !important; border-color: rgb(31, 82, 69) !important; color: rgb(255, 255, 255) !important; }
+.production-sale-receipt .sale-invoice-toolbar .invoice-close-button { margin-inline-start: auto; color: rgb(22, 43, 36) !important; background: rgb(255, 255, 255) !important; border: 1px solid rgb(213, 207, 195) !important; }
+.production-sale-receipt .sale-invoice-toolbar .invoice-close-button:hover { background: rgb(250, 247, 241) !important; border-color: rgb(188, 180, 166) !important; }
+.sale-invoice-print-notice { padding: 10px clamp(16px, 4vw, 36px); border-block-end: 1px solid var(--pos-line); background: rgb(251, 248, 241); color: rgb(61, 53, 42); font-size: 13px; line-height: 1.6; }
+.sale-invoice-print-notice[hidden] { display: none !important; }
+.sale-invoice-print-notice a { color: rgb(23, 63, 53); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.sale-invoice { --invoice-ink: #18221e; --invoice-forest: #173f35; --invoice-muted: #5f6965; --invoice-line: #d9d6cf; --invoice-line-soft: #eceae4; box-sizing: border-box; padding: clamp(20px, 3.6vw, 36px); border-block-start: 2px solid var(--invoice-forest); background: rgb(255, 255, 255); color: var(--invoice-ink); font: 14.5px / 1.5 PosTajawal, Tajawal, "IBM Plex Sans Arabic", sans-serif; overflow-wrap: anywhere; }
+.sale-invoice *, .sale-invoice ::before, .sale-invoice ::after { box-sizing: border-box; }
+.sale-invoice :is(h2, h3, p, dl, dt, dd) { margin: 0px; }
+.sale-invoice h3 { font-size: 0.92em; font-weight: 800; color: var(--invoice-ink); margin-block-end: 8px; }
+.sale-invoice-heading { display: grid; grid-template-columns: minmax(0px, 1fr) auto; gap: 16px 24px; align-items: start; padding-block-end: 18px; border-block-end: 1.5px solid var(--invoice-ink); }
+.invoice-issuer { display: grid; min-width: 0px; gap: 3px; }
+.sale-invoice-heading h2 { font-size: clamp(22px, 3.2vw, 28px); line-height: 1.2; font-weight: 800; color: var(--invoice-ink); letter-spacing: -0.01em; }
+.invoice-farm { font-size: 1.12em; font-weight: 700; color: var(--invoice-ink); margin-block-start: 2px; }
+.invoice-site, .invoice-contacts { color: var(--invoice-muted); font-size: 0.88em; }
+.invoice-contacts { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin-block-start: 2px; }
+.invoice-contact-sep { color: rgb(181, 177, 168); }
+.invoice-identifier { display: grid; min-width: 235px; gap: 7px; padding: 11px 14px; border: 1px solid var(--invoice-line); border-radius: 10px; background: rgb(255, 255, 255); }
+.invoice-id-row, .invoice-date-row, .invoice-status-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.invoice-date-row, .invoice-status-row { padding-block-start: 7px; border-block-start: 1px dashed var(--invoice-line); }
+.invoice-identifier bdi { font-size: 1.12em; line-height: 1.2; font-weight: 800; color: var(--invoice-ink); font-variant-numeric: tabular-nums; }
+.invoice-identifier time { font-size: 0.88em; font-weight: 600; color: var(--invoice-ink); font-variant-numeric: tabular-nums; }
+.invoice-label, .invoice-currency, .invoice-rounding, .invoice-item-detail { color: var(--invoice-muted); font-size: 0.86em; }
+.sale-invoice .invoice-preview-note { margin-block-end: 14px; padding: 6px 12px; border: 1px dashed var(--invoice-line); border-radius: 8px; background: rgb(255, 255, 255); color: var(--invoice-muted); font-size: 0.84em; font-weight: 700; }
+.sale-invoice-parties { display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); align-items: stretch; gap: 14px; margin-block: 18px; }
+.sale-invoice-parties.is-single-party { grid-template-columns: minmax(0px, 1fr); }
+.invoice-info-card { padding: 12px 15px; border: 1px solid var(--invoice-line); border-radius: 10px; background: rgb(255, 255, 255); }
+.invoice-info-card h3 { padding-block-end: 6px; margin-block-end: 8px; border-block-end: 1px solid var(--invoice-line-soft); }
+.sale-invoice dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; align-items: baseline; }
+.sale-invoice dl > div + div { margin-block-start: 6px; }
+.sale-invoice dt { color: var(--invoice-muted); font-size: 0.9em; }
+.sale-invoice dd { min-width: 0px; font-weight: 700; color: var(--invoice-ink); text-align: end; }
+.invoice-status-badge { display: inline-block; padding: 1px 9px; border-radius: 6px; background: rgb(255, 255, 255); border: 1px solid var(--invoice-forest); color: var(--invoice-forest); font-size: 0.84em; font-weight: 700; }
+.invoice-items-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-block-end: 8px; }
+.sale-invoice .invoice-items-heading h3 { margin: 0px; }
+.invoice-currency { text-align: end; }
+.sale-invoice-table-wrap { border: 1px solid var(--invoice-line); border-radius: 10px; overflow: hidden; background: rgb(255, 255, 255); }
+.sale-invoice-lines { border-collapse: collapse; width: 100%; table-layout: fixed; }
+.sale-invoice-lines caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sale-invoice-lines th, .sale-invoice-lines td { padding: 9px 10px; vertical-align: middle; text-align: start; }
+.sale-invoice-lines thead th { background: rgb(255, 255, 255); color: var(--invoice-ink); font-weight: 800; font-size: 0.88em; border-block-end: 1.5px solid var(--invoice-ink); }
+.sale-invoice-lines th:not(.invoice-column-item):not(.invoice-column-amount), .sale-invoice-lines td:not(:nth-child(2)):not(:last-child) { text-align: center; font-variant-numeric: tabular-nums; }
+.sale-invoice-lines th.invoice-column-amount, .sale-invoice-lines td:last-child { text-align: end; padding-inline-end: 14px; font-variant-numeric: tabular-nums; }
+.invoice-column-index { width: 7%; }
+.invoice-column-quantity { width: 16%; }
+.invoice-column-price { width: 17%; }
+.invoice-column-amount { width: 18%; }
+.sale-invoice-lines tbody td { border-block-end: 1px solid var(--invoice-line-soft); background: rgb(255, 255, 255); }
+.sale-invoice-lines tbody tr:last-child td { border-block-end: 0px; }
+.sale-invoice-lines tbody td:first-child { color: var(--invoice-muted); font-weight: 600; }
+.sale-invoice-lines tbody td:last-child { font-weight: 700; color: var(--invoice-ink); }
+.invoice-item-detail { display: block; margin-block-start: 1px; }
+.invoice-qty-cell { white-space: nowrap; font-weight: 600; }
+.invoice-qty-unit { color: var(--invoice-muted); font-size: 0.88em; font-weight: 500; }
+.sale-invoice-summary { border-block-start: 1.5px solid var(--invoice-line); background: rgb(255, 255, 255); }
+.invoice-summary-row { display: grid; grid-template-columns: minmax(0px, 1fr) 18%; align-items: center; padding: 0px; border-block-end: 1px solid var(--invoice-line-soft); font-variant-numeric: tabular-nums; }
+.invoice-summary-row:last-child { border-block-end: 0px; }
+.invoice-summary-label { padding: 8.5px 14px; color: var(--invoice-muted); font-size: 0.92em; font-weight: 600; }
+.invoice-summary-amount { padding-block: 8.5px; padding-inline: 10px 14px; text-align: end; font-weight: 700; color: var(--invoice-ink); white-space: nowrap; }
+.invoice-summary-grand { background: rgb(255, 255, 255); border-block-start: 1.5px solid var(--invoice-ink); }
+.invoice-summary-grand .invoice-summary-label, .invoice-summary-grand .invoice-summary-amount { padding-block: 11px; }
+.invoice-grand-label-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.invoice-grand-label-group strong { color: var(--invoice-ink); font-size: 1.04em; font-weight: 800; }
+.invoice-payment-tag { display: inline-flex; align-items: center; padding: 1px 9px; border-radius: 6px; background: rgb(255, 255, 255); border: 1px solid var(--invoice-line); color: var(--invoice-ink); font-size: 0.84em; font-weight: 700; }
+.invoice-summary-grand .invoice-summary-amount { font-size: 1.16em; font-weight: 800; color: var(--invoice-ink); }
+.invoice-summary-sub { background: rgb(255, 255, 255); font-size: 0.9em; }
+.invoice-saved-text { margin-block-start: 16px; padding-block-start: 12px; border-block-start: 1px solid var(--invoice-line); }
+.invoice-saved-text p { white-space: pre-wrap; font-size: 0.92em; color: var(--invoice-muted); }
+.invoice-review { margin-block-end: 14px; padding: 8px 12px; border: 1px solid var(--invoice-line); border-radius: 9px; background: rgb(255, 255, 255); color: rgb(105, 70, 32); font-size: 0.88em; font-weight: 600; }
+.invoice-rounding { margin-block-start: 8px; }
+.sale-receipt-credit { margin-block-start: 20px; padding-block-start: 12px; border-block-start: 1px dashed var(--invoice-line); color: var(--invoice-muted); font-size: 12px; text-align: center; }
+.sale-invoice-print { display: none; }
+@media screen and (max-width: 580px) {
+  .sale-invoice { padding: 16px 14px; }
+  .sale-invoice-heading { grid-template-columns: 1fr; gap: 12px; }
+  .invoice-identifier { min-width: 0px; }
+  .sale-invoice-parties { grid-template-columns: 1fr; gap: 10px; }
+  .sale-invoice-lines { table-layout: auto; }
+  .sale-invoice-lines th { white-space: nowrap; }
+  .sale-invoice-lines :is(th, td) { padding: 7px 6px; font-size: 13px; }
+  .sale-invoice-lines th.invoice-column-amount, .sale-invoice-lines td:last-child { padding-inline-end: 10px; }
+  .sale-invoice-lines :is(th, td):first-child { display: none; }
+  .invoice-column-quantity, .invoice-column-price, .invoice-column-amount { width: 1%; }
+  .invoice-summary-row { grid-template-columns: minmax(0px, 1fr) auto; }
+  .invoice-summary-label { padding: 8px 10px; }
+  .invoice-summary-amount { padding-inline: 8px 10px; }
+}
+@page { size: a4; margin: 12mm 14mm; }
+@media print {
+  body.printing-production-sale { margin: 0px !important; padding: 0px !important; height: auto !important; min-height: 0px !important; max-height: none !important; background: rgb(255, 255, 255) !important; overflow: visible !important; }
+  html:has(body.printing-production-sale) { margin: 0px !important; padding: 0px !important; height: auto !important; min-height: 0px !important; max-height: none !important; background: rgb(255, 255, 255) !important; overflow: visible !important; }
+  body.printing-production-sale > :not(.sale-invoice-print), body.printing-production-sale dialog, body.printing-production-sale dialog::backdrop { display: none !important; }
+  body.printing-production-sale > .sale-invoice-print { font-size: 10pt; line-height: 1.45; display: block !important; width: 100% !important; max-width: none !important; margin: 0px !important; padding: 10pt 0px 0px !important; border-block-start: 1.5pt solid rgb(23, 63, 53) !important; background: rgb(255, 255, 255) !important; print-color-adjust: exact !important; }
+  .sale-invoice-print * { background-color: transparent !important; }
+  .sale-invoice-print .sale-invoice-heading { padding-block-end: 12pt; }
+  .sale-invoice-print .sale-invoice-heading h2 { font-size: 19pt; }
+  .sale-invoice-print .invoice-farm { font-size: 12pt; }
+  .sale-invoice-print .invoice-identifier { min-width: 175pt; padding: 8pt 10pt; }
+  .sale-invoice-print .sale-invoice-parties { gap: 10pt; margin-block: 12pt; }
+  .sale-invoice-print .invoice-info-card { padding: 9pt 11pt; }
+  .sale-invoice-print .sale-invoice-summary { break-inside: avoid; }
+  .sale-invoice-print .invoice-summary-label { padding: 6.5pt 11pt; }
+  .sale-invoice-print .invoice-summary-amount { padding-block: 6.5pt; padding-inline: 7pt 11pt; }
+  .sale-invoice-print .invoice-summary-grand .invoice-summary-label, .sale-invoice-print .invoice-summary-grand .invoice-summary-amount { padding-block: 8pt; }
+  .sale-invoice-print .sale-invoice-table-wrap { overflow: visible; border-radius: 6pt; }
+  .sale-invoice-print .sale-invoice-lines { line-height: 1.35; }
+  .sale-invoice-print .sale-invoice-lines :is(th, td) { padding: 6pt 7pt; }
+  .sale-invoice-print .sale-invoice-lines th.invoice-column-amount, .sale-invoice-print .sale-invoice-lines td:last-child { padding-inline-end: 11pt; }
+  .sale-invoice-print thead { display: table-header-group; }
+  .sale-invoice-print .invoice-items-heading { break-after: avoid; }
+  .sale-invoice-print :is(.sale-invoice-heading, .sale-invoice-parties, .sale-invoice-summary, .invoice-saved-text, tr) { break-inside: avoid; }
+  .sale-invoice-print .sale-receipt-credit { margin-block-start: 16pt; padding-block-start: 8pt; font-size: 8.5pt; display: block !important; }
+}
+    body { margin: 0; background: #f6f3ed; color: #18221e; font-family: PosTajawal, Tajawal, sans-serif; }
+    .standalone-bar {
+      position: sticky; top: 0; z-index: 5; display: flex; justify-content: center; gap: 10px;
+      padding: 12px 16px; background: #ffffff; border-bottom: 1px solid #d9d6cf;
+    }
+    .standalone-print-btn {
+      padding: 9px 20px; border: 1px solid #173f35; border-radius: 10px;
+      background: #173f35; color: #ffffff; font: 700 14px/1.4 PosTajawal, Tajawal, sans-serif; cursor: pointer;
+    }
+    .standalone-sheet { max-width: 820px; margin: 20px auto; background: #ffffff; border: 1px solid #d9d6cf; border-radius: 12px; overflow: hidden; }
+    @media print {
+      body { background: #ffffff !important; }
+      .standalone-bar { display: none !important; }
+      .standalone-sheet { max-width: none; margin: 0; border: 0; border-radius: 0; }
+      .sale-invoice { padding: 10pt 0 0 !important; border-block-start: 1.5pt solid #173f35 !important; font-size: 10pt !important; line-height: 1.45 !important; }
+      .sale-invoice * { background-color: transparent !important; }
+      .sale-invoice .sale-invoice-lines :is(th, td) { padding: 6pt 7pt !important; }
+      .sale-invoice .sale-invoice-lines th.invoice-column-amount,
+      .sale-invoice .sale-invoice-lines td:last-child { padding-inline-end: 11pt !important; }
+      .sale-invoice .invoice-summary-label { padding: 6.5pt 11pt !important; }
+      .sale-invoice .invoice-summary-amount { padding-block: 6.5pt !important; padding-inline: 7pt 11pt !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="standalone-bar">
+    <button type="button" class="standalone-print-btn" onclick="window.print()">طباعة أو حفظ PDF</button>
+  </div>
+  <main class="standalone-sheet"><article class="sale-invoice" dir="rtl" lang="ar"><header class="sale-invoice-heading"><div class="invoice-issuer"><h2>فاتورة بيع</h2><p class="invoice-farm"><bdi dir="auto">مزرعة بوتميم</bdi></p><p class="invoice-site"><bdi dir="auto">الموقع الرئيسي للمزرعة</bdi></p><p class="invoice-contacts"><bdi dir="ltr">+971503555998</bdi><span class="invoice-contact-sep">·</span><bdi dir="ltr">bu.tamim82@gmail.com</bdi></p></div><div class="invoice-identifier"><div class="invoice-id-row"><span class="invoice-label">رقم الفاتورة</span><bdi dir="ltr">SL-00022</bdi></div><div class="invoice-date-row"><span class="invoice-label">تاريخ الإصدار</span><time datetime="2026-11-15T07:58:41.527Z">15‏/11‏/2026، 11:58 ص</time></div><div class="invoice-status-row"><span class="invoice-label">الحالة</span><span class="invoice-status-badge">تم التحصيل والتسليم</span></div></div></header><div class="sale-invoice-parties"><section class="invoice-info-card"><h3>بيانات البيع</h3><dl><div><dt>المنفذ</dt><dd><bdi dir="auto">فرع الخوانيج</bdi></dd></div><div><dt>البائع</dt><dd><bdi dir="auto">maher</bdi></dd></div></dl></section><section class="invoice-info-card"><h3>بيانات العميل</h3><dl><div><dt>الاسم</dt><dd><bdi dir="auto">مها المنصوري</bdi></dd></div><div><dt>الهاتف</dt><dd><bdi dir="ltr">+12025550168</bdi></dd></div></dl></section></div><section class="sale-invoice-items"><div class="invoice-items-heading"><h3>بنود الفاتورة</h3><p class="invoice-currency">جميع المبالغ بالدرهم الإماراتي (AED)</p></div><div class="sale-invoice-table-wrap"><table class="sale-invoice-lines"><caption>بنود الفاتورة</caption><thead><tr><th class="invoice-column-index" scope="col">م</th><th class="invoice-column-item" scope="col">البند</th><th class="invoice-column-quantity" scope="col">الكمية</th><th class="invoice-column-price" scope="col">سعر الوحدة</th><th class="invoice-column-amount" scope="col">المجموع</th></tr></thead><tbody><tr><td>1</td><td><strong><bdi dir="auto">حليب ضأن مبستر</bdi></strong><span class="invoice-item-detail">ضأن · 500 مل</span></td><td class="invoice-qty-cell"><bdi dir="ltr">2</bdi> <span class="invoice-qty-unit">عبوة</span></td><td><bdi dir="ltr">9.00</bdi></td><td><bdi dir="ltr">18.00</bdi></td></tr><tr><td>2</td><td><strong><bdi dir="auto">سماد عضوي · الضأن</bdi></strong><span class="invoice-item-detail">ضأن</span></td><td class="invoice-qty-cell"><bdi dir="ltr">4</bdi> <span class="invoice-qty-unit">كجم</span></td><td><bdi dir="ltr">2.80</bdi></td><td><bdi dir="ltr">11.20</bdi></td></tr><tr><td>3</td><td><strong><bdi dir="auto">لبن ماعز طازج</bdi></strong><span class="invoice-item-detail">ماعز · 500 مل</span></td><td class="invoice-qty-cell"><bdi dir="ltr">2</bdi> <span class="invoice-qty-unit">عبوة</span></td><td><bdi dir="ltr">7.50</bdi></td><td><bdi dir="ltr">15.00</bdi></td></tr></tbody></table><div class="sale-invoice-summary"><div class="invoice-summary-row"><div class="invoice-summary-label">المجموع قبل الضريبة</div><div class="invoice-summary-amount"><bdi dir="ltr">44.20</bdi></div></div><div class="invoice-summary-row"><div class="invoice-summary-label">الضريبة (⁦0%⁩)</div><div class="invoice-summary-amount"><bdi dir="ltr">0.00</bdi></div></div><div class="invoice-summary-row invoice-summary-grand"><div class="invoice-summary-label"><div class="invoice-grand-label-group"><strong>إجمالي الفاتورة (AED)</strong><span class="invoice-payment-tag">نقدًا</span></div></div><div class="invoice-summary-amount"><bdi dir="ltr">44.20</bdi></div></div></div></div></section><footer class="sale-receipt-credit">أُنشئ عبر منصة الحظيرة · <bdi dir="ltr">alhadeera.com</bdi></footer></article></main>
+</body>
+</html>

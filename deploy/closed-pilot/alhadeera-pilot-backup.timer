@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily Alhadeera pilot backup
+
+[Timer]
+OnCalendar=*-*-* 03:15:00
+Persistent=yes
+RandomizedDelaySec=10min
+Unit=alhadeera-pilot-backup.service
+
+[Install]
+WantedBy=timers.target

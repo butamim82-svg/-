@@ -1,0 +1,33 @@
+.animal-cost-allocation-dialog{width:min(900px,calc(100vw - 28px));max-width:calc(100vw - 28px);color:var(--forest,#123f32)}
+.animal-cost-allocation-body{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important;min-width:0}
+.animal-cost-allocation-body>*{min-width:0}
+.animal-cost-allocation-site{margin:0;font-weight:700;color:var(--muted,#476253)}
+.animal-cost-allocation-filters,.animal-cost-allocation-content{min-width:0;margin:0;padding:0;border:0}
+.animal-cost-allocation-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}
+.animal-cost-allocation-filters legend,.animal-cost-allocation-content legend{padding:0 0 10px;font-weight:800}
+.animal-cost-allocation-filters label,.animal-cost-allocation-content>label,.animal-cost-allocation-animal-filters label{display:grid;min-width:0;gap:6px;font-size:13px;font-weight:700}
+.animal-cost-allocation-body input,.animal-cost-allocation-body select,.animal-cost-allocation-body button{max-width:100%;min-width:0;font:inherit}
+.animal-cost-allocation-body input:not([type=checkbox]),.animal-cost-allocation-body select{width:100%;min-height:44px;box-sizing:border-box}
+.animal-cost-allocation-body button{min-height:44px}
+.animal-cost-allocation-body input:focus-visible,.animal-cost-allocation-body select:focus-visible,.animal-cost-allocation-body button:focus-visible{outline:2px solid var(--field-focus-border,#367458);outline-offset:2px}
+.animal-cost-allocation-content{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.animal-cost-allocation-preview{min-width:0;padding:12px 14px;border:1px solid var(--border,#dce6dd);border-radius:12px;background:var(--surface-soft,#f0f6ef);line-height:1.6}
+.animal-cost-allocation-preview p,.animal-cost-allocation-preview small{margin:4px 0 0;font-size:13px;color:var(--muted,#476253)}
+.animal-cost-allocation-preview strong{font-variant-numeric:tabular-nums}
+.animal-cost-allocation-animal-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.animal-cost-allocation-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.animal-cost-allocation-toolbar strong{margin-inline-start:auto;font-size:13px}
+.animal-cost-allocation-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:280px;overflow:auto;overscroll-behavior:contain;padding:3px}
+.animal-cost-allocation-animal{display:flex!important;align-items:center;gap:10px;min-width:0;min-height:52px;padding:8px 10px;border:1px solid var(--border,#dce6dd);border-radius:10px;background:var(--surface,#fff);cursor:pointer;box-sizing:border-box}
+.animal-cost-allocation-animal:has(input:checked){background:var(--surface-soft,#edf5ee);border-color:var(--field-focus-border,#74a48c)}
+.animal-cost-allocation-animal input[type=checkbox]{flex:none;width:20px;height:20px;margin:0;accent-color:var(--forest,#123f32)}
+.animal-cost-allocation-animal-text{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+.animal-cost-allocation-animal-text strong{font-variant-numeric:tabular-nums}
+.animal-cost-allocation-animal-text small{font-size:12px;color:var(--muted,#476253)}
+.animal-cost-allocation-note,.animal-cost-allocation-status{margin:0;font-size:13px;line-height:1.6;color:var(--muted,#476253);overflow-wrap:anywhere}
+.animal-cost-allocation-status:empty{display:none}
+.animal-cost-allocation-content[disabled]{opacity:.65}
+.animal-cost-allocation-dialog .feed-form-actions{padding-bottom:max(16px,env(safe-area-inset-bottom));gap:10px}
+@media(max-width:600px){.animal-cost-allocation-dialog{width:calc(100vw - 20px);max-width:calc(100vw - 20px)}.animal-cost-allocation-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.animal-cost-allocation-refresh{grid-column:1/-1}.animal-cost-allocation-list{grid-template-columns:minmax(0,1fr);max-height:260px}.animal-cost-allocation-toolbar strong{flex-basis:100%;margin-inline-start:0}.animal-cost-allocation-animal-filters{grid-template-columns:minmax(0,1fr)}}
+.animal-cost-allocation-dialog .surface-head .small-action{min-width:64px;min-height:44px}
+.animal-cost-allocation-dialog .feed-form-actions .save-pen{min-height:44px}

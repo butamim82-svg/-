@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مهام الميدان | الحظيرة</title>
+  <link rel="stylesheet" href="/owner-preview.css">
+  <link rel="stylesheet" href="/feed-preview.css">
+  <style nonce="__CSP_NONCE__">
+    .field-shell { max-width: 640px; margin: 24px auto; padding: 0 16px 32px; display: grid; gap: 14px; }
+    .field-shell .surface { padding: 18px; }
+    .field-shell form, .field-shell article, .field-shell #field-rows { display: grid; gap: 10px; }
+    .field-shell article p, .field-shell h1 { margin: 0; }
+    .field-shell header { display: flex; gap: 8px; flex-wrap: wrap; }
+    .field-shell fieldset { display: grid; gap: 8px; margin: 8px 0; }
+    .field-shell #field-event, .field-shell #field-event-extra { display: grid; gap: 12px; }
+  </style>
+  <script nonce="__CSP_NONCE__" src="/field-tasks.js" type="module"></script>
+</head>
+<body>
+<main class="field-shell">
+  <header><a class="small-action" href="/owner-preview.html#tasks">لوحة المهام</a><a class="small-action" href="/" id="field-sign-in">تسجيل الدخول</a><button type="button" class="small-action" id="field-lock">قفل شاشة الميدان</button></header>
+  <section class="surface">
+    <p class="section-kicker">الحظيرة · وضع الميدان</p>
+    <h1>المهام المحمّلة</h1>
+    <p id="field-status" role="status">جاري التحقق من اتصالك…</p>
+    <button id="field-enable" type="button" class="save-pen" hidden>تهيئة هذا الجهاز</button>
+    <button id="field-sync" type="button" class="save-pen" hidden>مزامنة وتحديث المهام</button>
+  </section>
+  <section id="field-event-panel" class="surface" hidden>
+    <h2>تسجيل حالة في الميدان</h2>
+    <form id="field-event" class="feed-form-fields">
+      <label>العملية<select name="kind"><option value="illness">إصابة مرضية</option><option value="birth">ولادة</option><option value="death">نفوق</option></select></label>
+      <label>الحيوان<select name="animal" required></select></label>
+      <label>تاريخ الواقعة<input type="date" name="eventDate" required></label>
+      <div id="field-event-extra"></div>
+      <button class="save-pen" type="submit">حفظ التسجيل للمزامنة</button>
+    </form>
+  </section>
+  <div id="field-rows"></div>
+</main>
+</body>
+</html>

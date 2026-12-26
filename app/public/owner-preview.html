@@ -1,0 +1,1971 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>الحظيرة | معاينة لوحة المالك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="/owner-preview.css">
+  <link rel="stylesheet" href="/feed-preview.css">
+  <link rel="stylesheet" href="/pos-workspace.css">
+  <link rel="stylesheet" href="/subscription-workspace.css">
+  <link rel="stylesheet" href="/subscription-renewal-notice.css">
+  <link rel="stylesheet" href="/farm-form-layout.css">
+  <link rel="stylesheet" href="/alhadeera-design-system.css">
+  <script src="/owner-preview.js" nonce="__CSP_NONCE__" type="module"></script>
+</head>
+<body class="farm-workspace">
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <!-- Unified 24x24 Geometric Stroke Icon System (1.75px stroke, round caps & joins) -->
+    <!-- Livestock / Herd: clean stylized ram/sheep head silhouette -->
+    <symbol id="i-herd-tab" viewBox="0 0 24 24">
+      <path d="M7.5 10.5c-.4-2.8 1.8-5 4.5-5s4.9 2.2 4.5 5l-.8 5.2a3.8 3.8 0 0 1-7.4 0l-.8-5.2Z"/>
+      <path d="M7.5 10.2C5.2 10 3.5 11.2 3 13c1.6.7 3.2.5 4.6-.4"/>
+      <path d="M16.5 10.2c2.3-.2 4 1 4.5 2.8-1.6.7-3.2.5-4.6-.4"/>
+      <path d="M8.5 6.8C7 5.2 5 5.3 4.2 6.8"/>
+      <path d="M15.5 6.8c1.5-1.6 3.5-1.5 4.3 0"/>
+      <path d="M10.5 15.5c.8.6 2.2.6 3 0"/>
+    </symbol>
+    <symbol id="i-herd" viewBox="0 0 24 24">
+      <path d="M7.5 10.5c-.4-2.8 1.8-5 4.5-5s4.9 2.2 4.5 5l-.8 5.2a3.8 3.8 0 0 1-7.4 0l-.8-5.2Z"/>
+      <path d="M7.5 10.2C5.2 10 3.5 11.2 3 13c1.6.7 3.2.5 4.6-.4"/>
+      <path d="M16.5 10.2c2.3-.2 4 1 4.5 2.8-1.6.7-3.2.5-4.6-.4"/>
+      <path d="M8.5 6.8C7 5.2 5 5.3 4.2 6.8"/>
+      <path d="M15.5 6.8c1.5-1.6 3.5-1.5 4.3 0"/>
+      <path d="M10.5 15.5c.8.6 2.2.6 3 0"/>
+    </symbol>
+    <symbol id="i-nav-home" viewBox="0 0 24 24">
+      <rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/>
+      <rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/>
+      <rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/>
+      <rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>
+    </symbol>
+    <symbol id="i-nav-herd" viewBox="0 0 24 24">
+      <path d="M3 10.5 12 4l9 6.5"/>
+      <path d="M5 9.2V20h14V9.2"/>
+      <path d="M9.5 20v-6.5a2.5 2.5 0 0 1 5 0V20"/>
+    </symbol>
+    <symbol id="i-nav-tasks" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="16" height="17" rx="2"/>
+      <path d="M9 4V2.5h6V4M8.5 10.5l1.5 1.5 2.5-2.5M14.5 10.5h2.5M8.5 15.5l1.5 1.5 2.5-2.5M14.5 15.5h2.5"/>
+    </symbol>
+    <symbol id="i-nav-care" viewBox="0 0 24 24">
+      <path d="M12 20.5 4.8 13.7a5.2 5.2 0 0 1 7.2-7.5 5.2 5.2 0 0 1 7.2 7.5L12 20.5Z"/>
+      <path d="M7.5 12h2.3l1.4-2.5 1.8 5 1.4-2.5h2.1"/>
+    </symbol>
+    <symbol id="i-nav-feed" viewBox="0 0 24 24">
+      <path d="M12 20.5V10.5"/>
+      <path d="M12 15c-4 0-6.5-2.3-6.5-6 4 0 6.5 2.3 6.5 6Z"/>
+      <path d="M12 12c0-4 2.5-6.5 6.5-6.5 0 4-2.5 6.5-6.5 6.5Z"/>
+      <path d="M6 20.5h12"/>
+    </symbol>
+    <symbol id="i-nav-purchases" viewBox="0 0 24 24">
+      <path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4v-9Z"/>
+      <path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9"/>
+    </symbol>
+    <symbol id="i-nav-production" viewBox="0 0 24 24">
+      <path d="M4 20h16M6.5 20v-5.5M12 20V11M17.5 20V7"/>
+      <path d="m6.5 10 4.5-3.5L14.5 9l4-4.5"/>
+    </symbol>
+    <symbol id="i-nav-finance" viewBox="0 0 24 24">
+      <rect x="3" y="5.5" width="18" height="13" rx="2.2"/>
+      <path d="M3 10h18M7 14.8h3.5"/>
+    </symbol>
+    <symbol id="i-nav-support" viewBox="0 0 24 24">
+      <path d="M4.5 13v-1a7.5 7.5 0 0 1 15 0v1"/>
+      <rect x="3" y="12.5" width="3.2" height="5.5" rx="1.4"/>
+      <rect x="17.8" y="12.5" width="3.2" height="5.5" rx="1.4"/>
+      <path d="M19.5 18v.8a2.2 2.2 0 0 1-2.2 2.2H13.5"/>
+    </symbol>
+    <symbol id="i-nav-sales" viewBox="0 0 24 24">
+      <path d="M4 9.5 5.8 4.5h12.4L20 9.5"/>
+      <path d="M3.5 9.5h17v2a2.5 2.5 0 0 1-2.5 2.5h-12A2.5 2.5 0 0 1 3.5 11.5v-2Z"/>
+      <path d="M5.5 14v6h13v-6M10 20v-3.5h4V20"/>
+    </symbol>
+    <symbol id="i-barn" viewBox="0 0 24 24">
+      <path d="M3 10.5 12 4l9 6.5"/>
+      <path d="M5 9.2V20h14V9.2"/>
+      <path d="M9.5 20v-6.5a2.5 2.5 0 0 1 5 0V20"/>
+    </symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24">
+      <rect x="5" y="4" width="14" height="17" rx="2"/>
+      <path d="M9 4V2.5h6V4M9 10h6M9 14h6M9 18h4"/>
+    </symbol>
+    <symbol id="i-register-miscarriage" viewBox="0 0 24 24">
+      <path d="M12 20.5 4.8 13.7a5.2 5.2 0 0 1 7.2-7.5 5.2 5.2 0 0 1 7.2 7.5L12 20.5Z"/>
+      <path d="M9 12h6"/>
+    </symbol>
+    <symbol id="i-health" viewBox="0 0 24 24">
+      <path d="M12 20.5 4.8 13.7a5.2 5.2 0 0 1 7.2-7.5 5.2 5.2 0 0 1 7.2 7.5L12 20.5Z"/>
+      <path d="M7.5 12h2.3l1.4-2.5 1.8 5 1.4-2.5h2.1"/>
+    </symbol>
+    <symbol id="i-feed" viewBox="0 0 24 24">
+      <path d="M12 20.5V10"/>
+      <path d="M12 15.5c-4 0-6.5-2.2-6.5-6 4 0 6.5 2.2 6.5 6Z"/>
+      <path d="M12 12.5c0-4 2.5-6.5 6.5-6.5 0 4-2.5 6.5-6.5 6.5Z"/>
+      <path d="M7 20.5h10"/>
+    </symbol>
+    <symbol id="i-area" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="16" height="16" rx="2"/>
+      <path d="M9 4v5H4M20 15h-5v5"/>
+    </symbol>
+    <symbol id="i-equipment" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="2.2"/>
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 9.8V5.5M14.2 12h4.3M12 14.2v4.3M9.8 12H5.5"/>
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24">
+      <path d="M4 20V4M4 20h16M8.5 16.5v-5M13 16.5V8M17.5 16.5V5.5"/>
+    </symbol>
+    <symbol id="i-death" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="m9 9 6 6M15 9l-6 6"/>
+    </symbol>
+    <symbol id="i-weather" viewBox="0 0 48 48">
+      <circle cx="28" cy="20" r="11.5" fill="#ffd23f"/>
+      <circle cx="28" cy="20" r="10" fill="#ffbe18"/>
+      <path d="M31.5 38H14a7.5 7.5 0 0 1-.8-15 10.5 10.5 0 0 1 19.8-2.2A8.5 8.5 0 0 1 31.5 38Z" fill="#ffffff"/>
+      <path d="M31.5 38H14a7.5 7.5 0 0 1-6.9-4.5c2 1.2 4.5 1.8 7.4 1.8h16.5c3 0 5.5-.8 7.3-2.2A8.5 8.5 0 0 1 31.5 38Z" fill="#dfeeff"/>
+    </symbol>
+    <symbol id="i-weather-sun" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="15.5" fill="#ffe169" opacity="0.28"/>
+      <circle cx="24" cy="24" r="12.5" fill="#ffd23f"/>
+      <circle cx="23" cy="23" r="10.5" fill="#ffbe18"/>
+      <circle cx="19.5" cy="19.5" r="3.2" fill="#ffe98a" opacity="0.7"/>
+    </symbol>
+    <symbol id="i-weather-cloud" viewBox="0 0 48 48">
+      <path d="M36 33H17.5a6.5 6.5 0 0 1-.6-13 9.2 9.2 0 0 1 17.5-1.8A7.4 7.4 0 0 1 36 33Z" fill="#dbeaff" opacity="0.88"/>
+      <path d="M34.5 37.5H13.5a8 8 0 0 1-.8-16 11.2 11.2 0 0 1 21.2-2.4 9 9 0 0 1 .6 18.4Z" fill="#ffffff"/>
+      <path d="M34.5 37.5H13.5a8 8 0 0 1-7.4-4.8c2.2 1.4 4.8 2 7.8 2h20.2c3.2 0 5.9-.9 7.8-2.4a9 9 0 0 1-7.4 5.2Z" fill="#ddeeff"/>
+    </symbol>
+    <symbol id="i-weather-moon" viewBox="0 0 48 48">
+      <circle cx="34.5" cy="11.5" r="1.7" fill="#fff5cc"/>
+      <circle cx="39" cy="18.5" r="1.2" fill="#d8e8ff"/>
+      <circle cx="12" cy="12" r="1.2" fill="#e5f0ff" opacity="0.85"/>
+      <path d="M31.5 26.8A13 13 0 0 1 18.7 9.5a13 13 0 1 0 12.8 17.3Z" fill="#ffe066"/>
+      <path d="M36.5 39H20a5.6 5.6 0 0 1-.6-11.2 8 8 0 0 1 15.1-1.6A6.4 6.4 0 0 1 36.5 39Z" fill="#eef6ff" opacity="0.95"/>
+    </symbol>
+    <symbol id="i-weather-rain" viewBox="0 0 48 48">
+      <path d="M35.5 29.5H13.5a7.5 7.5 0 0 1-.8-15 10.8 10.8 0 0 1 20.6-2.3A8.6 8.6 0 0 1 35.5 29.5Z" fill="#ffffff"/>
+      <path d="M35.5 29.5H13.5a7.5 7.5 0 0 1-6.9-4.4c2 1.2 4.5 1.8 7.3 1.8h21.2c2.9 0 5.3-.8 7.1-2.1a8.6 8.6 0 0 1-6.7 4.7Z" fill="#d7e8fb"/>
+      <path d="m17 33.5-2.6 6.8M25 33.5l-2.6 6.8M33 33.5l-2.6 6.8" fill="none" stroke="#9ad8ff" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-weather-wind" viewBox="0 0 48 48">
+      <path d="M7 18.5h22.5a4.5 4.5 0 1 0-4.2-6" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M5.5 26.5h31.5a4.8 4.8 0 1 1-4.5 6.4" fill="none" stroke="#dff3ff" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M10.5 34.5h15.5a3.5 3.5 0 1 1-3.2 4.8" fill="none" stroke="#b3e3ff" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24">
+      <circle cx="9" cy="8" r="3.2"/>
+      <path d="M3 20v-1.5a5.5 5.5 0 0 1 11 0V20"/>
+      <path d="M16.5 5.5a3 3 0 0 1 0 5.5M18 14.5a4.5 4.5 0 0 1 3 4.2V20"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M19.5 10c0 5.2-7.5 11.5-7.5 11.5S4.5 15.2 4.5 10a7.5 7.5 0 0 1 15 0Z"/>
+      <circle cx="12" cy="10" r="2.5"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24">
+      <rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/>
+      <path d="M10.5 18h3"/>
+    </symbol>
+    <symbol id="i-field-scan" viewBox="0 0 24 24">
+      <path d="M8 3.5H5.5a2 2 0 0 0-2 2V8M16 3.5h2.5a2 2 0 0 1 2 2V8M3.5 16v2.5a2 2 0 0 0 2 2H8M16 20.5h2.5a2 2 0 0 0 2-2V16"/>
+      <rect x="7.5" y="7.5" width="3.2" height="3.2" rx=".5"/>
+      <rect x="13.3" y="7.5" width="3.2" height="3.2" rx=".5"/>
+      <rect x="7.5" y="13.3" width="3.2" height="3.2" rx=".5"/>
+      <path d="M13.5 13.5h3v3h-3"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M19 12H5M11 6l-6 6 6 6"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24">
+      <path d="M18 8.5a6 6 0 0 0-12 0c0 6.5-2.5 7.5-2.5 9h17c0-1.5-2.5-2.5-2.5-9"/>
+      <path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 7v5l3.2 2"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="m12 2.5 7.5 3v6c0 4.8-3.2 8.7-7.5 10.5-4.3-1.8-7.5-5.7-7.5-10.5v-6L12 2.5Z"/>
+      <path d="m8.8 12 2.2 2.3 4.5-4.8"/>
+    </symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+    </symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24">
+      <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8.5 17.5 4 19l1.5-4.5 11-11Z"/>
+      <path d="M14.5 5.5 17.5 8.5M4 20.5h16"/>
+    </symbol>
+    <symbol id="i-stock-use" viewBox="0 0 24 24">
+      <path d="M4 4h11v16H4V4Z"/>
+      <path d="M9 12h11m-3.5-3.5L20 12l-3.5 3.5"/>
+    </symbol>
+    <symbol id="i-stock-trash" viewBox="0 0 24 24">
+      <path d="M3.5 6h17M8.5 6V3.5h7V6M6 6l1 14a1.5 1.5 0 0 0 1.5 1.5h7A1.5 1.5 0 0 0 17 20l1-14M10 10.5v6.5M14 10.5v6.5"/>
+    </symbol>
+    <symbol id="i-stock-check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.5 4.5L19 7"/>
+    </symbol>
+    <symbol id="i-stock-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="i-stock-undo" viewBox="0 0 24 24">
+      <path d="M4.5 10h10a5.5 5.5 0 0 1 0 11H11M4.5 10 9 5.5M4.5 10 9 14.5"/>
+    </symbol>
+    <!-- Unified QR/Barcode icon -->
+    <symbol id="i-barcode" viewBox="0 0 24 24">
+      <path d="M8 3.5H5.5a2 2 0 0 0-2 2V8M16 3.5h2.5a2 2 0 0 1 2 2V8M3.5 16v2.5a2 2 0 0 0 2 2H8M16 20.5h2.5a2 2 0 0 0 2-2V16"/>
+      <rect x="7.5" y="7.5" width="3.2" height="3.2" rx=".5"/>
+      <rect x="13.3" y="7.5" width="3.2" height="3.2" rx=".5"/>
+      <rect x="7.5" y="13.3" width="3.2" height="3.2" rx=".5"/>
+      <path d="M13.5 13.5h3v3h-3"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 4v11.5M8 11.5l4 4 4-4M4.5 17.5V20h15v-2.5"/>
+    </symbol>
+    <symbol id="i-print" viewBox="0 0 24 24">
+      <path d="M6.5 9V3.5h11V9M6.5 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-1.5"/>
+      <rect x="6.5" y="14" width="11" height="6.5" rx="1"/>
+      <path d="M17.5 11.5h.01"/>
+    </symbol>
+    <symbol id="i-newborn" viewBox="0 0 24 24">
+      <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/>
+      <path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/>
+    </symbol>
+    <symbol id="i-animal-production" viewBox="0 0 24 24">
+      <circle cx="8" cy="8.5" r="3.5"/>
+      <circle cx="16.5" cy="15.5" r="3.5"/>
+      <path d="M11 11.5 13.5 13M14.5 5.5H19V10M19 5.5 14.5 10"/>
+    </symbol>
+    <symbol id="i-register-birth" viewBox="0 0 24 24">
+      <path d="M12 20.5 4.8 13.7a5.2 5.2 0 0 1 7.2-7.5 5.2 5.2 0 0 1 7.2 7.5L12 20.5Z"/>
+      <path d="M12 8.8v5.4M9.3 11.5h5.4"/>
+    </symbol>
+    <symbol id="i-use-pregnant" viewBox="0 0 24 24">
+      <path d="M12 20.5 4.8 13.7a5.2 5.2 0 0 1 7.2-7.5 5.2 5.2 0 0 1 7.2 7.5L12 20.5Z"/>
+      <circle cx="12" cy="12" r="2"/>
+    </symbol>
+    <symbol id="i-use-sires" viewBox="0 0 24 24">
+      <circle cx="10" cy="14" r="5.5"/>
+      <path d="M14 10 20 4M15.5 4H20v4.5"/>
+    </symbol>
+    <symbol id="i-use-newborn" viewBox="0 0 24 24">
+      <path d="m12 3 1.7 5L19 9.7l-5.3 1.7L12 16.5l-1.7-5.1L5 9.7 10.3 8 12 3Z"/>
+      <path d="M18.5 15.5l.7 2.1 2.1.7-2.1.7-.7 2.1-.7-2.1-2.1-.7 2.1-.7.7-2.1Z"/>
+    </symbol>
+    <symbol id="i-use-mating" viewBox="0 0 24 24">
+      <circle cx="8" cy="10" r="4"/>
+      <circle cx="16" cy="13" r="4"/>
+      <path d="m11 7 3.5-3.5M12 3.5h2.5V6M16 17v4.5M13.5 19.5h5"/>
+    </symbol>
+    <symbol id="i-use-medical" viewBox="0 0 24 24">
+      <rect x="3.5" y="6.5" width="17" height="13" rx="2.2"/>
+      <path d="M8.5 6.5V5a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 5v1.5M12 10v6M9 13h6"/>
+    </symbol>
+    <symbol id="i-use-arrival" viewBox="0 0 24 24">
+      <path d="m12 2.5 7.5 3v6c0 4.8-3.2 8.7-7.5 10.5-4.3-1.8-7.5-5.7-7.5-10.5v-6L12 2.5Z"/>
+      <path d="m8.8 12 2.2 2.3 4.5-4.8"/>
+    </symbol>
+    <symbol id="i-use-fattening" viewBox="0 0 24 24">
+      <path d="M12 3.5v17M5 7.5h14M5 7.5 2.5 13h5L5 7.5ZM19 7.5 16.5 13h5L19 7.5ZM8.5 20.5h7"/>
+    </symbol>
+    <symbol id="i-use-lactation" viewBox="0 0 24 24">
+      <path d="M9 3h6v3.5l2.5 3.5V19a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-9L9 6.5V3Z"/>
+      <path d="M8.5 6.5h7M6.5 14.5h11"/>
+    </symbol>
+    <symbol id="i-use-growth" viewBox="0 0 24 24">
+      <path d="M12 20.5V11"/>
+      <path d="M12 15.5c-4.5 0-7-2.5-7-6.5 4.5 0 7 2.5 7 6.5Z"/>
+      <path d="M12 12.5c0-4.5 2.5-7 7-7 0 4.5-2.5 7-7 7Z"/>
+    </symbol>
+    <symbol id="i-use-rest" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2.5v2.5M12 19v2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M2.5 12H5M19 12h2.5M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>
+    </symbol>
+    <symbol id="i-use-mating-prep" viewBox="0 0 24 24">
+      <rect x="3.5" y="5" width="17" height="15.5" rx="2"/>
+      <path d="M8 2.5V6.5M16 2.5V6.5M3.5 10h17M9.2 15.2l1.8 1.8 3.8-3.8"/>
+    </symbol>
+  </svg>
+
+  <div id="owner-startup" class="owner-startup" hidden>
+    <p id="owner-startup-message" role="status">جارٍ فتح لوحة المزرعة…</p>
+    <button id="owner-startup-retry" class="small-action" type="button" hidden>إعادة المحاولة</button>
+  </div>
+
+  <div class="shell owner-shell" hidden>
+    <div id="farm-sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+    <aside id="farm-sidebar" class="sidebar" aria-label="القائمة الرئيسية للمزرعة" inert>
+      <header class="sidebar-head">
+        <img class="brand-logo" src="/logo.png" alt="الحظيرة">
+        <button id="close-farm-sidebar" class="small-action sidebar-close" type="button" aria-label="إغلاق القائمة"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <nav class="side-nav" aria-label="التنقل الرئيسي">
+        <a id="overview-nav" class="nav-item active" href="#overview" aria-current="page"><svg aria-hidden="true"><use href="#i-nav-home"/></svg><span>نظرة عامة</span></a>
+        <div class="sidebar-group" role="group" aria-labelledby="farm-nav-daily">
+          <h2 id="farm-nav-daily">القطيع والعمل اليومي</h2>
+          <button id="pen-nav" class="nav-item" type="button"><svg aria-hidden="true"><use href="#i-nav-herd"/></svg><span>القطيع والحظائر</span></button>
+          <a id="tasks-nav" class="nav-item" href="#tasks" hidden><svg aria-hidden="true"><use href="#i-nav-tasks"/></svg><span>متابعة المهام</span></a>
+          <a id="care-nav" class="nav-item" href="#health" hidden><svg aria-hidden="true"><use href="#i-nav-care"/></svg><span>الصحة والتكاثر</span></a>
+        </div>
+        <div class="sidebar-group" role="group" aria-labelledby="farm-nav-stock">
+          <h2 id="farm-nav-stock">المخزون والإنتاج</h2>
+          <a id="feed-nav" class="nav-item" href="#feed"><svg aria-hidden="true"><use href="#i-nav-feed"/></svg><span>الأعلاف والمخزون</span></a>
+          <a id="purchases-nav" class="nav-item" href="#purchases" hidden><svg aria-hidden="true"><use href="#i-nav-purchases"/></svg><span>الموردون والمشتريات</span></a>
+          <a id="milk-nav" class="nav-item" href="#production" hidden><svg aria-hidden="true"><use href="#i-nav-production"/></svg><span>الإنتاج</span></a>
+        </div>
+        <div class="sidebar-group" role="group" aria-labelledby="farm-nav-finance">
+          <h2 id="farm-nav-finance">البيع والمالية</h2>
+          <button id="sales-nav" class="nav-item" type="button" aria-haspopup="dialog" data-open-sales hidden><svg aria-hidden="true"><use href="#i-nav-sales"/></svg><span>منفذ البيع</span></button>
+          <a id="finance-nav" class="nav-item" href="#finance" hidden><svg aria-hidden="true"><use href="#i-nav-finance"/></svg><span>المصروفات والتقارير</span></a>
+          <a id="growth-nav" class="nav-item" href="#growth-report" hidden><svg aria-hidden="true"><use href="#i-chart"/></svg><span>النمو وتكلفة التغذية</span></a>
+        </div>
+        <div class="sidebar-group" role="group" aria-labelledby="farm-nav-settings">
+          <h2 id="farm-nav-settings">المزرعة والدعم</h2>
+          <button id="team-nav" class="nav-item" type="button"><svg aria-hidden="true"><use href="#i-settings"/></svg><span>إعدادات المزرعة</span></button>
+          <a id="user-guide-nav" class="nav-item" href="/guide"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><span>دليل الاستخدام</span></a>
+          <button id="farm-support-button" type="button" class="nav-item" hidden><svg aria-hidden="true"><use href="#i-nav-support"/></svg><span>الدعم الفني</span></button>
+        </div>
+        <p id="setup-nav-note" class="setup-nav-note" hidden>تفتح بقية الأقسام بعد إكمال إعداد المزرعة.</p>
+      </nav>
+      <footer class="sidebar-foot">
+        <button id="logout-button" class="sidebar-logout" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H4v16h6m1-8h10m-4-4 4 4-4 4"/></svg>تسجيل الخروج</button>
+      </footer>
+    </aside>
+
+    <main id="overview" class="main">
+      <header class="topbar">
+        <img class="owner-mobile-brand" src="/logo.png" alt="الحظيرة">
+        <button id="open-farm-sidebar" class="small-action sidebar-toggle" type="button" aria-controls="farm-sidebar" aria-expanded="false" aria-label="فتح القائمة"><span class="sidebar-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="sidebar-toggle-label">القائمة</span></button>
+        <div class="farm-identity">
+          <div class="farm-identity-copy">
+            <strong id="farm-name">مزرعتك</strong>
+            <span class="identity-sep" aria-hidden="true"></span>
+            <span id="site-name" class="site-chip"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>الموقع الرئيسي</span></span>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span id="trial-status" class="trial-chip" hidden>تجربة مجانية</span>
+          <span class="topbar-divider topbar-divider--trial" aria-hidden="true"></span>
+          <div class="topbar-tools" role="group" aria-label="أدوات سريعة">
+            <div class="alerts-bell-wrap">
+              <button id="owner-alerts-bell" class="small-action icon-action alerts-bell-btn" type="button" aria-label="التنبيهات الفورية" title="التنبيهات الفورية" aria-haspopup="true" aria-expanded="false" hidden>
+                <svg aria-hidden="true"><use href="#i-bell"/></svg>
+                <span id="owner-alerts-badge" class="alerts-badge" hidden>0</span>
+              </button>
+              <div id="owner-alerts-popover" class="alerts-popover" role="region" aria-label="التنبيهات الفورية" hidden>
+                <header class="alerts-popover-head">
+                  <div>
+                    <strong>التنبيهات الفورية</strong>
+                    <span id="owner-alerts-popover-count" class="alerts-popover-count">مستقر</span>
+                  </div>
+                  <div class="alerts-popover-head-actions">
+                    <button id="owner-alerts-demo-toggle" class="quick-inline-toggle" type="button">معاينة نموذج</button>
+                    <button id="owner-alerts-popover-close" class="small-action" type="button">إغلاق</button>
+                  </div>
+                </header>
+                <div id="owner-alerts-popover-list" class="alerts-popover-list"></div>
+              </div>
+            </div>
+            <button id="field-button" class="small-action icon-action" type="button" aria-label="مسح رمز الحيوان أو الحظيرة" title="مسح رمز الحيوان أو الحظيرة" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-field-scan"/></svg></button>
+            <button id="language-button" class="small-action lang-toggle" type="button" aria-label="التبديل إلى الإنجليزية" lang="en" dir="ltr">EN</button>
+          </div>
+          <a id="login-link" class="small-action auth-action" href="/login" hidden>تسجيل الدخول</a>
+        </div>
+      </header>
+
+      <div class="content">
+        <section id="tasks-workspace" class="feed-workspace" aria-labelledby="farm-tasks-title" hidden>
+          <header class="page-banner" data-banner-art="tasks"><div><span class="workspace-kicker">تشغيل المزرعة</span><h1 id="farm-tasks-title">متابعة المهام</h1><p>مهام النظافة والتعليف من الجداول المعتمدة؛ تنفيذ العامل يحدّث نسبة الإنجاز.</p></div><div id="tasks-summary" class="page-banner-metrics" role="status" aria-label="ملخص المهام" aria-atomic="true"><div><span>المستحق</span><strong id="tasks-due-count">—</strong></div><div><span>المكتمل</span><strong id="tasks-completed-count">—</strong></div><div><span>المتأخر</span><strong id="tasks-late-count">—</strong></div><div><span>الإنجاز</span><strong id="tasks-completion-percent">—</strong></div></div></header>
+          <div class="records-filter-card"><div class="surface-head"><h2 id="tasks-period-title">مهام اليوم</h2><div class="pens-head-actions"><button id="tasks-today" type="button" class="pen-qr-button">اليوم</button></div></div>
+            <form id="tasks-filters" class="records-filters records-filters--five"><label>من تاريخ<input name="from" type="date"></label><label>إلى تاريخ<input name="to" type="date"></label><label>الحظيرة<select name="pen"></select></label><label>المسؤول<select name="assignee"></select></label><label>النوع<select name="kind"><option value="">كل المهام</option><option value="weight">الوزن</option><option value="cleaning">النظافة</option><option value="feeding">التعليف</option><option value="audit">الجرد</option><option value="inspection">التفقد</option><option value="hoof_trimming">قص الأظلاف</option><option value="shearing">جز الصوف/الوبر</option></select></label><button type="submit" class="save-pen records-filter-submit">عرض الفترة</button></form>
+          </div>
+          <p id="tasks-message" class="feed-alert" role="status" hidden></p>
+          <div class="records-list-card">
+            <div id="tasks-bulk-toolbar" class="task-bulk-toolbar">
+              <span id="tasks-bulk-count" role="status" aria-live="polite" hidden></span>
+              <div class="task-bulk-actions"><button id="tasks-bulk-complete" type="button" class="save-pen" disabled>إتمام المحدد</button></div>
+            </div>
+            <p id="tasks-bulk-status" class="feed-alert task-bulk-status" role="status" hidden></p>
+            <div class="herd-table-scroll task-table-scroll" tabindex="0" role="region" aria-label="جدول المهام"><table class="herd-table farm-task-table" aria-label="قائمة مهام المزرعة"><thead><tr><th scope="col" class="task-select-cell"><label class="task-select-control"><input id="tasks-select-page" type="checkbox" aria-label="تحديد المهام المتاحة في هذه الصفحة" disabled></label></th><th scope="col">المهمة</th><th scope="col">الموقع</th><th scope="col">التاريخ والتوقيت</th><th scope="col">النوع</th><th scope="col">المسؤول</th><th scope="col">الحالة</th><th scope="col">الإجراءات</th></tr></thead><tbody id="tasks-list"></tbody></table></div>
+            <nav id="tasks-pages" class="herd-pagination" aria-label="صفحات المهام" hidden><button id="tasks-previous" type="button">السابق</button><span id="tasks-page-label" role="status"></span><button id="tasks-next" type="button">التالي</button></nav>
+          </div>
+        </section>
+        <section id="welcome-banner" class="page-banner" data-banner-art="overview" aria-labelledby="welcome-title">
+          <div><time id="today-date" class="overview-date" hidden></time><span id="welcome-eyebrow" class="workspace-kicker">بداية مزرعتك</span><h1 id="welcome-title">لنبدأ تشغيل مزرعتك.</h1><p id="welcome-description">أضف الحظائر والقطيع وفريق العمل.</p></div>
+          <div class="page-banner-metrics" aria-label="ملخص المزرعة"><div><span>القطيع المسجّل</span><strong id="registered-heads">0</strong></div><div><span>الحظائر المسجّلة</span><strong id="registered-pens">0</strong></div><div><span>المواقع</span><strong id="site-count">0</strong></div></div>
+        </section>
+
+        <div id="overview-renewal-notice" aria-live="polite" hidden></div>
+        <div id="overview-expiry-notice" aria-live="polite" hidden></div>
+        <div id="dashboard-panels" class="lower-grid overview-priorities" tabindex="-1" hidden>
+          <section class="surface attention-surface" aria-labelledby="attention-title">
+            <header class="surface-head">
+              <div class="attention-head-copy">
+                <h2 id="attention-title">يحتاج انتباهك</h2>
+                <span id="attention-count" class="attention-count">مستقر</span>
+              </div>
+              <span class="plain-icon" aria-hidden="true"><svg><use href="#i-bell"/></svg></span>
+            </header>
+            <div class="attention-body">
+              <div id="attention-preview-bar" class="alerts-preview-banner" hidden>
+                <span>وضع معاينة تفاعلي للعرض — جرّب «طلب طبيب زائر» أو «طلب شراء سريع» دون تعديل بيانات مزرعتك.</span>
+                <button id="attention-preview-exit" class="alerts-mini-link" type="button">إنهاء المعاينة</button>
+              </div>
+              <div id="attention-empty" class="quiet-message">
+                <span id="attention-icon" class="quiet-check" aria-hidden="true">✓</span>
+                <div>
+                  <strong id="attention-message">الوضع مستقر</strong>
+                  <p id="attention-detail">لا توجد تنبيهات عاجلة أو بلاغات تتطلب تدخلاً الآن.</p>
+                  <button id="attention-demo-btn" class="quick-inline-toggle attention-empty-demo" type="button">معاينة نموذج التنبيهات التفاعلي</button>
+                </div>
+              </div>
+              <ul id="attention-list" class="attention-list" aria-label="قائمة التنبيهات المرتبة بالأولوية" hidden></ul>
+            </div>
+          </section>
+          <section class="surface tasks-surface" aria-labelledby="tasks-title">
+            <header class="surface-head">
+              <h2 id="tasks-title">مهام اليوم</h2>
+              <strong id="overview-work-title" class="overview-task-count">ملخص المهام</strong>
+            </header>
+            <progress id="overview-work-progress" max="1" value="0" aria-label="إنجاز مهام اليوم" hidden></progress>
+            <ul id="overview-work-list" hidden></ul>
+            <p id="overview-work-empty">تظهر هنا المهام المسجّلة لهذا اليوم.</p>
+            <a id="overview-work-link" href="#tasks" hidden>عرض كل المهام <span aria-hidden="true">←</span></a>
+          </section>
+          <section id="overview-kpis" class="overview-kpis" aria-labelledby="overview-kpis-title" hidden>
+            <h2 id="overview-kpis-title" class="visually-hidden">مؤشرات القرار الفوري</h2>
+            <div class="insight-grid">
+              <a class="insight-card insight-birth" href="#reproduction"><span class="insight-icon" aria-hidden="true"><svg><use href="#i-use-newborn"/></svg></span><span class="insight-label">ولادات قريبة</span><strong id="overview-births" class="insight-value">—</strong><small>متوقعة خلال 7 أيام</small></a>
+              <a class="insight-card insight-health" href="#health"><span class="insight-icon" aria-hidden="true"><svg><use href="#i-health"/></svg></span><span class="insight-label">إصابات مرضية</span><strong id="overview-illnesses" class="insight-value">—</strong><small>حالات مفتوحة الآن</small></a>
+              <a class="insight-card insight-feed" href="#feed"><span class="insight-icon" aria-hidden="true"><svg><use href="#i-feed"/></svg></span><span class="insight-label">كفاية العلف</span><strong class="insight-value"><span id="overview-feed-days">—</span> <span class="insight-unit">يومًا</span></strong><small id="overview-feed-note">حسب الرصيد والحصص النشطة</small></a>
+              <a class="insight-card insight-production" href="#production-conversions"><span class="insight-icon" aria-hidden="true"><svg><use href="#i-chart"/></svg></span><span class="insight-label">دفعات الإنتاج</span><div class="production-status" aria-label="حالة دفعات المنتجات"><span>بطيء <strong id="overview-slow">—</strong></span><span>قارب الانتهاء <strong id="overview-near">—</strong></span><span>تالف <strong id="overview-spoiled">—</strong></span></div></a>
+            </div>
+          </section>
+          <section id="weather-insight" class="weather-insight" data-period="day" data-weather="partly" aria-labelledby="weather-insight-title" hidden>
+            <div class="weather-scene" aria-hidden="true"></div>
+            <div class="weather-main-row">
+              <div class="weather-reading">
+                <h2 id="weather-insight-title" class="visually-hidden">الطقس في المزرعة</h2>
+                <div class="weather-temp-line"><strong id="weather-temperature">—°</strong><span id="weather-condition">بانتظار القراءة</span></div>
+                <div class="weather-location">
+                  <svg class="weather-pin-icon" aria-hidden="true"><use href="#i-pin"/></svg>
+                  <span id="weather-site">موقع المزرعة</span>
+                </div>
+              </div>
+              <span class="weather-icon" aria-hidden="true"><svg><use id="weather-symbol" href="#i-weather"/></svg></span>
+            </div>
+            <div class="weather-footer">
+              <div id="weather-metrics" class="weather-metrics" hidden></div>
+              <div class="weather-meta"><small>تحديث تلقائي كل 12 ساعة · <time id="weather-updated">—</time></small></div>
+            </div>
+          </section>
+          <section id="sales-insight" class="sales-insight surface" aria-labelledby="sales-insight-title" hidden>
+            <header class="sales-insight-head">
+              <div class="sales-insight-title-group">
+                <div class="sales-title-row">
+                  <h2 id="sales-insight-title">توقعات الأسعار ومواسم بيع المواشي</h2>
+                  <span id="season-source-badge" class="season-source-badge">خطة 12 شهراً</span>
+                </div>
+                <p id="overview-sales-trend" class="sales-insight-subtitle">منحنى الأسعار المتوقعة ومواسم الذروة والأعياد لتجهيز خطة التسمين قبل الموسم.</p>
+              </div>
+              <div class="sales-insight-toolbar">
+                <div id="season-series-legend" class="season-series-legend" aria-label="دليل خطوط أسعار المواشي"></div>
+              </div>
+            </header>
+
+            <div class="sales-chart-legend" aria-label="دليل ألوان خلفيات المواسم">
+              <span><i class="legend-swatch legend-swatch--ramadan" aria-hidden="true"></i>رمضان وعيد الفطر</span>
+              <span><i class="legend-swatch legend-swatch--adha" aria-hidden="true"></i>الحج وعيد الأضحى (الذروة الكبرى)</span>
+              <span><i class="legend-swatch legend-swatch--winter" aria-hidden="true"></i>الشتاء والإجازات</span>
+              <span><i class="legend-swatch legend-swatch--normal" aria-hidden="true"></i>أشهر عادية (تسمين وتجميع)</span>
+              <span class="legend-sales-month">مبيعات الشهر: <strong id="overview-sales-total"><bdi>—</bdi></strong></span>
+            </div>
+
+            <div class="season-chart-frame" role="region" aria-label="مخطط الأسعار المتوقعة للاثني عشر شهراً">
+              <aside class="season-y-axis" aria-label="محور السعر المتوقع">
+                <div class="season-y-head">
+                  <span>السعر المتوقع</span>
+                  <strong id="season-y-currency">(AED / رأس)</strong>
+                </div>
+                <div id="season-y-ticks" class="season-y-ticks"></div>
+                <div class="season-y-foot">الأشهر</div>
+              </aside>
+
+              <div id="season-chart-scroll" class="season-chart-scroll" tabindex="0">
+                <div id="season-chart-canvas" class="season-chart-canvas">
+                  <div id="season-months-columns" class="season-months-columns"></div>
+                  <div class="season-gridlines" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <svg id="season-price-svg" class="season-price-svg" viewBox="0 0 1120 368" preserveAspectRatio="none" aria-hidden="true">
+                    <defs id="season-svg-defs"></defs>
+                    <g id="season-series-areas"></g>
+                    <g id="season-series-strokes"></g>
+                  </svg>
+                  <div id="season-points-layer" class="season-points-layer" aria-hidden="true"></div>
+                  <div id="season-hover-tooltip" class="season-hover-tooltip" hidden></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="overview-season-focus" class="sales-season-focus" aria-live="polite">
+              <div class="season-focus-main">
+                <span id="detail-month-badge" class="season-focus-month">—</span>
+                <div class="season-focus-copy">
+                  <div class="season-focus-heading">
+                    <strong id="detail-month-title">اختر شهراً من المخطط</strong>
+                    <span id="detail-season-tag" class="season-focus-tag">موسم</span>
+                  </div>
+                  <p id="detail-month-advice">—</p>
+                </div>
+              </div>
+              <div class="season-focus-price">
+                <span>متوسط السعر المتوقع</span>
+                <div id="detail-month-prices" class="season-focus-prices"></div>
+              </div>
+            </div>
+
+            <div id="season-readiness-strip" class="season-readiness-strip" aria-label="ملخص أقرب موسم وجاهزية القطيع">
+              <div class="season-readiness-cell">
+                <span class="season-readiness-label">أقرب موسم بيع قادم</span>
+                <strong id="season-next-name" class="season-readiness-value">—</strong>
+                <small id="season-next-date" class="season-readiness-note">—</small>
+              </div>
+              <div class="season-readiness-cell">
+                <span class="season-readiness-label">الوقت المتبقي للموسم</span>
+                <strong id="season-next-countdown" class="season-readiness-value season-readiness-value--accent">—</strong>
+                <small id="season-next-weeks" class="season-readiness-note">—</small>
+              </div>
+              <div class="season-readiness-cell">
+                <span class="season-readiness-label">المواشي الجاهزة والتسمين</span>
+                <strong id="season-ready-total" class="season-readiness-value">—</strong>
+                <small id="season-ready-breakdown" class="season-readiness-note">—</small>
+                <div class="season-readiness-target-row">
+                  <small id="season-ready-target" class="season-readiness-target">—</small>
+                  <button id="season-edit-standard" class="season-edit-standard" type="button" hidden>تعديل المعيار</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section id="setup-flow" class="setup-flow" aria-label="خطوات بدء تشغيل المزرعة" hidden>
+        <div class="section-heading"><div><span class="section-kicker">بداية عملية</span><h2 id="setup-heading">ثلاث خطوات، ومزرعتك تنطلق.</h2></div><p id="setup-progress" aria-live="polite">الخطوة 1 من 3</p></div>
+        <div id="setup-stage" class="setup-stage"></div>
+        <div id="setup-stage-actions" class="setup-stage-actions" hidden><button id="defer-team-inline" class="save-pen setup-team-continue" type="button" hidden>سأدعو الفريق لاحقًا <svg aria-hidden="true"><use href="#i-arrow"/></svg></button><button id="advance-setup" class="save-pen" type="button" disabled>متابعة</button></div>
+        <div id="setup-finish" class="start-grid" hidden>
+          <article id="pen-start-card" class="start-card card-barn"><div class="card-top"><span class="card-icon"><svg><use href="#i-barn"/></svg></span><span class="step-index">01</span></div><h3>عرّف الحظائر</h3><p>سمِّ الحظائر وحدّد استخدام كل منها، لتعرف مكان القطيع وتوزّع العمل بوضوح.</p><button id="add-pen-button" class="card-link" type="button">إضافة حظيرة <svg><use href="#i-arrow"/></svg></button></article>
+          <article id="herd-start-card" class="start-card card-herd" hidden><div class="card-top"><span class="card-icon"><svg><use href="#i-herd"/></svg></span><span class="step-index">02</span></div><h3>سجّل القطيع الافتتاحي</h3><p>أدخل الحيوانات الموجودة في مزرعتك، وأضف بيانات كل رأس حسب ما يتوفر لديك.</p><div class="starter-actions"><button id="add-animal-button" class="card-link" type="button">إضافة رأس <svg><use href="#i-arrow"/></svg></button><button id="import-animal-button" class="card-link" type="button">إضافة مجموعة <svg><use href="#i-download"/></svg></button></div></article>
+          <article id="team-start-card" class="start-card card-team" hidden><div class="card-top"><span class="card-icon"><svg><use href="#i-users"/></svg></span><span class="step-index">03</span></div><h3>ادعُ فريقك</h3><p>امنح كل عامل حسابًا وصلاحياته، أو ابدأ وحدك وأضف الفريق لاحقًا.</p><div class="starter-actions"><button id="open-team-invite" class="card-link" type="button">دعوة عضو <svg><use href="#i-arrow"/></svg></button><button id="defer-team" class="card-link card-link-secondary" type="button">سأدعو الفريق لاحقًا</button></div></article>
+          <article id="finish-start-card" class="start-card card-finish" hidden><div class="card-top"><span class="card-icon" aria-hidden="true">✓</span><span class="step-index">تم</span></div><h3>اكتملت خطوات البداية</h3><p>بيانات مزرعتك جاهزة. يمكنك إضافة مزيد من الحظائر والحيوانات وأعضاء الفريق من أقسامها في أي وقت.</p><button id="finish-setup" class="finish-setup-button" type="button">إنهاء الإعداد وبدء العمل <svg><use href="#i-arrow"/></svg></button></article>
+        </div>
+        </section>
+
+        <section id="herd-view-head" class="page-banner" data-banner-art="herd" aria-labelledby="herd-view-title" hidden>
+          <div><span class="workspace-kicker">سجلات المزرعة</span><h1 id="herd-view-title">الحظائر</h1><p id="herd-view-description">مكان كل حظيرة واستخدامها والقطيع المسجّل فيها.</p></div>
+          <div id="pens-banner-summary" class="page-banner-metrics" aria-label="ملخص الحظائر">
+            <div><span>إجمالي الحظائر</span><strong id="pens-total">0</strong></div>
+            <div><span>القطيع المسكّن</span><strong id="pens-housed">0</strong></div>
+            <div><span>متوسط الإشغال</span><strong id="pens-occupancy">—</strong></div>
+            <div><span id="pens-capacity-label">السعة المتاحة</span><strong id="pens-capacity-value">—</strong></div>
+          </div>
+          <div id="herd-banner-summary" class="page-banner-metrics" aria-label="ملخص القطيع" hidden>
+            <div><span>القطيع المسجل</span><strong id="herd-total">0</strong></div>
+            <div><span>داخل الحظائر</span><strong id="herd-assigned">0</strong></div>
+            <div><span>دون حظيرة</span><strong id="herd-unassigned">0</strong></div>
+          </div>
+        </section>
+        <nav id="livestock-tabs" class="livestock-tabs" aria-label="القطيع والحظائر" hidden><a id="pens-tab" href="#pens"><svg><use href="#i-barn"/></svg> الحظائر <span id="pens-tab-count"></span></a><a id="herd-tab" href="#herd"><svg aria-hidden="true"><use href="#i-herd-tab"/></svg> القطيع <span id="herd-tab-count"></span></a></nav>
+        <section id="settings-view-head" class="page-banner" aria-labelledby="settings-view-title" hidden>
+          <div><span class="workspace-kicker">إدارة المزرعة</span><h1 id="settings-view-title">إعدادات المزرعة</h1><p>أدر بيانات المزرعة وفريق العمل والاشتراك والمعايير.</p></div>
+        </section>
+        <nav id="settings-cards" class="settings-cards" aria-label="أقسام إعدادات المزرعة" hidden>
+          <a class="settings-card" data-settings-target="farm" href="#settings-farm"><span class="settings-card-icon"><svg><use href="#i-barn"/></svg></span><strong>بيانات المزرعة</strong><small>الهوية والتواصل والأصناف والمواقع</small></a>
+          <a class="settings-card" data-settings-target="team" href="#settings-team"><span class="settings-card-icon"><svg><use href="#i-users"/></svg></span><strong>المستخدمون والصلاحيات</strong><small>الفريق والأدوار والمواقع المسموحة</small></a>
+          <a class="settings-card" data-settings-target="subscription" href="#settings-subscription"><span class="settings-card-icon"><svg><use href="#i-chart"/></svg></span><strong>الاشتراك والإضافات</strong><small>الباقة والحدود والتجديد والفواتير</small></a>
+          <a class="settings-card" data-settings-target="standards" href="#settings-standards"><span class="settings-card-icon"><svg><use href="#i-health"/></svg></span><strong>معايير المزرعة</strong><small>الصحة والتغذية والإنتاج والأداء</small></a>
+          <a class="settings-card" data-settings-target="sales" href="#settings-sales"><span class="settings-card-icon"><svg><use href="#i-shield"/></svg></span><strong>منفذ البيع والضريبة</strong><small>إعداد المنفذ والضريبة والمنشأة</small></a>
+          <a class="settings-card" data-settings-target="retention" href="#settings-retention"><span class="settings-card-icon"><svg><use href="#i-clock"/></svg></span><strong>البيانات والأرشفة</strong><small>التنزيل ومدد حفظ البيانات</small></a>
+          <a class="settings-card" data-settings-target="opening" href="#settings-opening"><span class="settings-card-icon"><svg><use href="#i-download"/></svg></span><strong>البيانات الافتتاحية</strong><small>القطيع الموجود والأرصدة الأولية</small></a>
+        </nav>
+        <section id="settings-farm-panel" class="surface settings-detail" aria-labelledby="settings-farm-title" hidden>
+          <div class="surface-head"><div><span class="section-kicker">بيانات المزرعة</span><h2 id="settings-farm-title">مزرعتك ومواقعها الجغرافية</h2></div><span class="settings-country"><svg aria-hidden="true"><use href="#i-pin"/></svg><span id="settings-country-name">الإمارات العربية المتحدة</span></span></div>
+          <form id="settings-farm-form" class="settings-farm-form">
+            <div class="settings-form-grid"><label>اسم المزرعة <b>*</b><input name="name" required minlength="2" maxlength="160"></label><label>المدينة <b>*</b><input name="city" required minlength="2" maxlength="120"></label><label>عدد الرؤوس المتوقع <b>*</b><input name="estimatedHeadCount" type="number" min="0" step="1" required></label></div>
+            <fieldset class="settings-species"><legend>الأصناف في المزرعة <b>*</b><small>يمكن اختيار أكثر من صنف</small></legend><span id="settings-species-count" class="settings-species-count"></span><div class="settings-species-options"><label><input type="checkbox" name="species" value="goat"><span class="settings-species-icon" aria-hidden="true">🐐</span><span>الماعز</span><span class="settings-species-check" aria-hidden="true">✓</span></label><label><input type="checkbox" name="species" value="sheep"><span class="settings-species-icon" aria-hidden="true">🐑</span><span>الضأن</span><span class="settings-species-check" aria-hidden="true">✓</span></label><label><input type="checkbox" name="species" value="cattle"><span class="settings-species-icon" aria-hidden="true">🐄</span><span>البقر</span><span class="settings-species-check" aria-hidden="true">✓</span></label><label><input type="checkbox" name="species" value="camel"><span class="settings-species-icon" aria-hidden="true">🐪</span><span>الجمال</span><span class="settings-species-check" aria-hidden="true">✓</span></label></div></fieldset>
+            <div class="settings-subhead"><h3>المواقع</h3><span id="settings-site-limit"></span></div><div id="settings-sites-list" class="settings-sites-list"></div>
+            <div class="settings-contact"><label>هاتف المزرعة للتواصل <b>*</b><input id="settings-contact-phone" type="tel" dir="ltr" required></label><label>بريد المزرعة للتواصل <b>*</b><input id="settings-contact-email" type="email" dir="ltr" required></label></div>
+            <p class="settings-note">بيانات التواصل هنا للمزرعة، ولا تغيّر وسيلة تسجيل دخول المالك.</p>
+            <p id="settings-farm-message" class="settings-form-message" role="status" hidden></p><div class="settings-form-footer"><span>تُحفظ التغييرات في حساب مزرعتك.</span><div><button id="settings-save-farm" class="save-pen" type="submit">حفظ التغييرات</button><button id="settings-cancel-farm" class="settings-cancel" type="button">إلغاء</button></div></div>
+          </form>
+        </section>
+        <section id="team-view-head" class="workspace-banner workspace-team settings-subhead-banner" aria-labelledby="team-view-title" hidden><div><span class="workspace-kicker">فريق المزرعة</span><h2 id="team-view-title">المستخدمون والصلاحيات</h2><p>اعرف من يعمل في مزرعتك وما المواقع المسموحة له، وأضف مستخدمًا جديدًا عند الحاجة.</p></div><button id="team-add-member" class="small-action" type="button"><svg><use href="#i-plus"/></svg> إضافة مستخدم</button></section>
+        <section id="settings-subscription-panel" class="settings-detail subscription-page" aria-labelledby="settings-subscription-title" hidden><div id="subscription-workspace"><p class="sub-loading" role="status">جارٍ تحميل الباقات والإضافات…</p></div></section>
+        <section id="settings-outlet-panel" class="surface settings-detail" aria-labelledby="settings-outlet-title" hidden>
+          <div class="surface-head"><div><span class="section-kicker">منفذ البيع والضريبة</span><h2 id="settings-outlet-title">إعداد منفذ البيع</h2></div></div>
+          <form id="settings-outlet-form" class="settings-farm-form">
+            <div class="settings-form-grid">
+              <label>اسم المنفذ <b>*</b><input name="outletName" required minlength="2" maxlength="120" autocomplete="off" placeholder="مثل: منفذ مزرعة بوتميم"></label>
+              <label>موقع المنفذ <b>*</b><select name="outletSiteId" required></select></label>
+            </div>
+            <div class="settings-contact">
+              <label>رقم هاتف العملاء <small>(اختياري)</small><input name="outletCustomerPhone" type="tel" dir="ltr" maxlength="40" autocomplete="off" placeholder="+971501234567"></label>
+              <label>البريد الإلكتروني للعملاء <small>(اختياري)</small><input name="outletCustomerEmail" type="email" dir="ltr" maxlength="160" autocomplete="off" placeholder="sales@farm.com"></label>
+            </div>
+            <p class="settings-note">يظهر اسم المنفذ وبيانات تواصل العملاء الاختيارية أعلاه في فواتير البيع، ولا تُعرض بيانات مالك المزرعة الشخصية في الفاتورة. ويُصرف المخزون والقطيع الجاهز من الموقع المرتبط بالمنفذ.</p>
+            <p id="settings-outlet-message" class="settings-form-message" role="status" hidden></p>
+            <div class="settings-form-footer"><span>تُحفظ إعدادات المنفذ وتُطبق فورًا عند فتح منفذ البيع.</span><div><button id="settings-save-outlet" class="save-pen" type="submit">حفظ إعدادات المنفذ</button><button id="settings-cancel-outlet" class="settings-cancel" type="button">إلغاء</button></div></div>
+          </form>
+        </section>
+        <section id="settings-tax-panel" class="surface settings-detail" aria-labelledby="settings-tax-title" hidden>
+          <div class="surface-head"><div><span class="section-kicker">منفذ البيع والضريبة</span><h2 id="settings-tax-title">بيانات المنشأة والضريبة</h2></div></div>
+          <form id="settings-tax-form" class="settings-farm-form settings-tax-form">
+            <div class="settings-form-grid settings-tax-grid"><label>رقم الرخصة التجارية<input name="commercialLicenseNumber" maxlength="80" autocomplete="off" placeholder="رقم الرخصة التجارية"></label><label>الرقم الضريبي<input name="taxRegistrationNumber" maxlength="80" autocomplete="off" placeholder="الرقم الضريبي"></label><label>نسبة الضريبة (%)<input name="taxRatePercent" type="number" min="0" max="100" step="0.01" inputmode="decimal" placeholder="0.00"></label></div>
+            <label class="settings-tax-toggle"><span><strong>تطبيق الضريبة على مبيعات المزرعة</strong><small>عند إيقافها تبقى البيانات محفوظة، ولا تُضاف الضريبة إلى المبيعات الجديدة.</small></span><input id="settings-tax-enabled" type="checkbox" role="switch"></label>
+            <p class="settings-note">هذا الإعداد لمبيعات المزرعة فقط؛ ضريبة اشتراك الحظيرة تُدار بصورة مستقلة.</p>
+            <p id="settings-tax-message" class="settings-form-message" role="status" hidden></p><div class="settings-form-footer"><span>تسري التغييرات على المبيعات الجديدة بعد الحفظ.</span><div><button id="settings-save-tax" class="save-pen" type="submit">حفظ التغييرات</button><button id="settings-cancel-tax" class="settings-cancel" type="button">إلغاء</button></div></div>
+          </form>
+        </section>
+        <section id="settings-standards-panel" class="surface settings-detail" aria-labelledby="settings-standards-title" hidden>
+          <div class="surface-head"><div><span class="section-kicker">إعدادات المزرعة</span><h2 id="settings-standards-title">معايير المزرعة</h2></div></div>
+          <div class="standards-workspace">
+            <div class="standards-index" role="tablist" aria-label="مجموعات معايير المزرعة" aria-orientation="horizontal">
+              <button id="tasks-cleaning-standards" class="standards-tab" type="button" role="tab" aria-selected="true" aria-controls="standards-cleaning-panel"><svg aria-hidden="true"><use href="#i-clipboard"/></svg><span>النظافة</span></button>
+              <button id="standards-weight-tab" class="standards-tab" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="standards-weight-panel"><svg aria-hidden="true"><use href="#i-chart"/></svg><span>الوزن والنمو والجاهزية</span></button>
+              <button id="standards-audit-tab" class="standards-tab" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="standards-audit-panel"><svg aria-hidden="true"><use href="#i-barcode"/></svg><span>جرد الحظائر</span></button>
+              <button id="standards-inspection-tab" class="standards-tab" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="standards-inspection-panel"><svg aria-hidden="true"><use href="#i-equipment"/></svg><span>المياه والتجهيزات</span></button>
+              <button id="standards-space-tab" class="standards-tab" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="standards-space-panel"><svg aria-hidden="true"><use href="#i-area"/></svg><span>مساحة الحظائر</span></button>
+              <button id="standards-care-tab" class="standards-tab" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="standards-care-panel"><svg aria-hidden="true"><use href="#i-health"/></svg><span>التطعيم والعناية</span></button>
+              <button id="standards-stage-tab" class="standards-tab" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="standards-stage-panel"><svg aria-hidden="true"><use href="#i-health"/></svg><span>المراحل والتكاثر</span></button>
+              <button id="standards-quarantine-tab" class="standards-tab" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="standards-quarantine-panel"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>حجر الاستقبال</span></button>
+              <button id="standards-manure-tab" class="standards-tab" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="standards-manure-panel"><svg aria-hidden="true"><use href="#i-chart"/></svg><span>الروث</span></button>
+            </div>
+            <div class="standards-content">
+            <div id="standards-manure-panel" role="tabpanel" aria-labelledby="standards-manure-tab" tabindex="0" hidden>
+              <form id="manure-standards-form" class="settings-farm-form" aria-labelledby="manure-standards-title">
+                <h3 id="manure-standards-title">معايير تقدير الروث</h3>
+                <p class="settings-note">الكميات بالكيلوجرام لكل رأس في اليوم. تُستخدم مع عدد القطيع في الحظيرة عند تأكيد إتمام عمل «إزالة الروث والمخلفات الرطبة من الممرات وأماكن الرقاد».</p>
+                <p id="manure-standards-source" class="settings-note"></p>
+                <div id="manure-standards-fields" class="manure-standards-grid"></div>
+                <p id="manure-standards-message" class="settings-form-message" role="status" hidden></p>
+                <div class="settings-form-footer"><span>التعديل للتأكيدات القادمة؛ تبقى التقديرات السابقة محفوظة بقيمها.</span><div><button id="manure-standards-save" class="save-pen" type="submit" disabled>حفظ التغييرات</button><button id="manure-standards-cancel" class="settings-cancel" type="button" disabled>إلغاء</button><button id="manure-standards-reset" class="settings-cancel" type="button" disabled>استعادة الافتراضي</button></div></div>
+              </form>
+            </div>
+            <div id="standards-cleaning-panel" role="tabpanel" aria-labelledby="tasks-cleaning-standards" tabindex="0">
+          <form id="cleaning-standards-form" class="settings-farm-form cleaning-standards-form" aria-labelledby="cleaning-standards-title">
+            <div class="cleaning-standards-heading"><div><h3 id="cleaning-standards-title">جدولة أعمال النظافة</h3><p class="settings-note">تظهر الأعمال المستحقة لفريق الموقع في الحظائر التي فيها قطيع. يبدأ العمل عند إشغال الحظيرة إذا تركت تاريخ البدء فارغًا.</p></div><span id="cleaning-standards-count" class="date-pill">8 أعمال</span></div>
+            <p id="cleaning-standards-source" class="settings-note"></p>
+            <div id="cleaning-standards-rows" class="cleaning-standards-rows"></div>
+            <button id="cleaning-standards-add" class="pen-qr-button compact-action" type="button" disabled>＋ إضافة عمل نظافة</button>
+            <p id="cleaning-standards-message" class="settings-form-message" role="status" hidden></p>
+            <div class="settings-form-footer"><span>تخصيص التكرار خاص بمزرعتك.</span><div><button id="cleaning-standards-save" class="save-pen" type="submit" disabled>حفظ التغييرات</button><button id="cleaning-standards-cancel" class="settings-cancel" type="button" disabled>إلغاء</button><button id="cleaning-standards-reset" class="settings-cancel" type="button" disabled>استعادة الافتراضي</button></div></div>
+          </form>
+            </div>
+            <div id="routine-standards">
+              <div id="standards-weight-panel" role="tabpanel" aria-labelledby="standards-weight-tab" tabindex="0" hidden>
+                <div class="standards-unified-stack">
+                  <div class="standards-unified-section">
+                    <div class="standards-guide"><button id="bcs-standard-button" type="button" class="pen-qr-button">دليل حالة الجسم المصور</button></div>
+                    <div id="standards-weight-content"></div>
+                  </div>
+                  <div class="standards-unified-section" id="standards-sale-readiness-section">
+                    <form id="sale-readiness-form" class="settings-farm-form" aria-labelledby="sale-readiness-title">
+                      <h3 id="sale-readiness-title">معيار جاهزية البيع والتسمين</h3>
+                      <p class="settings-note">يُعتمد هذا الهدف في النظرة العامة لفرز المواشي الجاهزة للبيع عن المواشي قيد التسمين لكل صنف، مع تطبيق الحد الأدنى لسن الأضاحي تلقائيًا في موسم عيد الأضحى.</p>
+                      <p id="sale-readiness-source" class="settings-note"></p>
+                      <div id="sale-readiness-fields" class="readiness-standards-list"></div>
+                      <p id="sale-readiness-message" class="settings-form-message" role="status" hidden></p>
+                      <div class="settings-form-footer"><span>تتحدث قراءات الجاهزية والتسمين في النظرة العامة فور الحفظ.</span><div>
+                        <button id="sale-readiness-save" class="save-pen" type="submit" disabled>حفظ التغييرات</button>
+                        <button id="sale-readiness-cancel" class="settings-cancel" type="button" disabled>إلغاء</button>
+                        <button id="sale-readiness-reset" class="settings-cancel" type="button" disabled>استعادة الافتراضي</button>
+                      </div></div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+              <div id="standards-audit-panel" role="tabpanel" aria-labelledby="standards-audit-tab" tabindex="0" hidden><div id="standards-audit-content"></div></div>
+              <div id="standards-inspection-panel" role="tabpanel" aria-labelledby="standards-inspection-tab" tabindex="0" hidden><div id="standards-inspection-content"></div></div>
+            </div>
+            <div id="standards-space-panel" role="tabpanel" aria-labelledby="standards-space-tab" tabindex="0" hidden>
+          <form id="settings-space-form" class="settings-farm-form">
+            <h3>معيار مساحة الرأس في الحظيرة</h3>
+            <p class="settings-space-intro">تبدأ كل مزرعة بمعيار المساحة الذي تحدده إدارة المنصة لكل صنف. يمكنك تغييره لمزرعتك؛ السعة = مساحة الحظيرة ÷ المعيار، مقربة للأسفل، ونسبة الإشغال = القطيع الحالي ÷ السعة.</p>
+            <div class="settings-form-grid settings-space-grid"><label>الضأن · م²/رأس<input name="sheep" type="number" min="0.01" max="1000" step="0.01" inputmode="decimal" placeholder="معيار المنصة"></label><label>الماعز · م²/رأس<input name="goat" type="number" min="0.01" max="1000" step="0.01" inputmode="decimal" placeholder="معيار المنصة"></label><label>البقر · م²/رأس<input name="cattle" type="number" min="0.01" max="1000" step="0.01" inputmode="decimal" placeholder="معيار المنصة"></label><label>الجمال · م²/رأس<input name="camel" type="number" min="0.01" max="1000" step="0.01" inputmode="decimal" placeholder="معيار المنصة"></label></div>
+            <p class="settings-note">ترك الحقل فارغًا يعني استخدام معيار المنصة. إذا لم تضبطه إدارة المنصة أيضًا، يظهر عدد القطيع دون نسبة. تجاوز السعة ينبهك ولا يمنع التسكين تلقائيًا.</p>
+            <p id="settings-space-message" class="settings-form-message" role="status" hidden></p><div class="settings-form-footer"><span>تتحدث نسب الإشغال بعد حفظ المعايير.</span><div><button id="settings-save-space" class="save-pen" type="submit">حفظ التغييرات</button><button id="settings-cancel-space" class="settings-cancel" type="button">إلغاء</button><button id="settings-reset-space" class="settings-cancel" type="button">استعادة الافتراضي</button></div></div>
+          </form>
+            </div>
+            <div id="standards-care-panel" role="tabpanel" aria-labelledby="standards-care-tab" tabindex="0" hidden>
+          <form id="care-standards-form" class="settings-farm-form">
+            <div class="surface-head"><h2>معايير التطعيم والفطام وقص الأظلاف وجز الوبر</h2></div>
+            <div class="settings-form-grid">
+              <label>الصنف<select id="care-standards-species"><option value="sheep">الضأن</option><option value="goat">الماعز</option><option value="cattle">الأبقار</option><option value="camel">الإبل</option></select></label>
+              <p id="care-standards-source" class="settings-note"></p>
+            </div>
+            <div id="care-standards-dirty-bar" class="care-dirty-bar" role="status" hidden>
+              <div class="care-dirty-copy">
+                <strong id="care-standards-dirty-title">توجد تعديلات غير محفوظة</strong>
+                <span id="care-standards-dirty-text">احفظ تغييراتك قبل الانتقال إلى صنف آخر حتى لا تُفقد.</span>
+              </div>
+              <div id="care-standards-dirty-actions" class="care-dirty-actions" hidden>
+                <button id="care-dirty-save-switch" class="save-pen" type="button">حفظ والانتقال</button>
+                <button id="care-dirty-discard-switch" class="settings-cancel" type="button">تجاهل والانتقال</button>
+                <button id="care-dirty-stay" class="settings-cancel" type="button">البقاء هنا</button>
+              </div>
+            </div>
+            <div class="seasonal-care-grid">
+              <section class="hoof-reminder-card" aria-labelledby="care-hoof-title">
+                <div class="hoof-reminder-head">
+                  <div class="hoof-reminder-title-group">
+                    <span class="hoof-reminder-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><circle cx="8" cy="14" r="1" fill="currentColor"/><circle cx="12" cy="14" r="1" fill="currentColor"/><circle cx="16" cy="14" r="1" fill="currentColor"/><circle cx="8" cy="18" r="1" fill="currentColor"/><circle cx="12" cy="18" r="1" fill="currentColor"/></svg>
+                    </span>
+                    <h3 id="care-hoof-title">قص الأظلاف</h3>
+                  </div>
+                  <label class="hoof-switch" aria-label="تفعيل التذكير الشهري لقص الأظلاف">
+                    <input id="care-hoof-enabled" type="checkbox" role="switch">
+                    <span class="hoof-switch-track" aria-hidden="true"></span>
+                  </label>
+                </div>
+                <p class="hoof-reminder-sub">اختر الأشهر للتذكير في اليوم الأول من كل شهر محدد.</p>
+                <div id="care-hoof-months" class="hoof-months-grid" role="group" aria-label="أشهر التذكير لقص الأظلاف"></div>
+                <p id="care-hoof-next" class="hoof-reminder-next" role="status"></p>
+              </section>
+              <section id="care-shearing-card" class="hoof-reminder-card" aria-labelledby="care-shearing-title">
+                <div class="hoof-reminder-head">
+                  <div class="hoof-reminder-title-group">
+                    <span class="hoof-reminder-icon hoof-reminder-icon--shearing" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+                    </span>
+                    <h3 id="care-shearing-title">جز الصوف</h3>
+                  </div>
+                  <label class="hoof-switch" aria-label="تفعيل التذكير الشهري لجز الصوف والوبر">
+                    <input id="care-shearing-enabled" type="checkbox" role="switch">
+                    <span class="hoof-switch-track" aria-hidden="true"></span>
+                  </label>
+                </div>
+                <p id="care-shearing-sub" class="hoof-reminder-sub">اختر الأشهر للتذكير بجز الصوف في اليوم الأول من كل شهر محدد.</p>
+                <div id="care-shearing-months" class="hoof-months-grid" role="group" aria-label="أشهر التذكير لجز الصوف والوبر"></div>
+                <p id="care-shearing-next" class="hoof-reminder-next" role="status"></p>
+              </section>
+            </div>
+            <h3>التطعيمات</h3>
+            <p class="settings-note">اضغط على أي تطعيم لتعديل أشهره من التقويم أو عمر الجرعة الأولى بسهولة. حدّد الصنف المؤهل للالتهاب الرئوي البلوري قبل إضافته إلى تقويمه.</p>
+            <div id="care-standards-vaccines" class="care-standard-list"></div>
+            <button id="care-standards-add" class="pen-qr-button compact-action" type="button">إضافة تطعيم</button>
+            <h3>نافذة تقييم الفطام</h3>
+            <p class="settings-note">فعّل الفئة وحدّد نافذة عمر الفطام بالأسابيع من تاريخ الميلاد باستخدام العدّاد أو الخيارات السريعة.</p>
+            <div id="care-standards-weaning" class="weaning-cards-grid"></div>
+            <p id="care-standards-message" class="settings-form-message" role="status" hidden></p>
+            <div class="settings-form-footer"><span>التغييرات خاصة بالصنف المحدد.</span><div><button id="care-standards-save" class="save-pen" type="submit">حفظ التغييرات</button><button id="care-standards-cancel" class="settings-cancel" type="button">إلغاء</button><button id="care-standards-reset" class="settings-cancel" type="button" disabled>استعادة الافتراضي</button></div></div>
+          </form>
+            </div>
+            <div id="standards-quarantine-panel" role="tabpanel" aria-labelledby="standards-quarantine-tab" tabindex="0" hidden>
+              <form id="quarantine-standard-form" class="settings-farm-form" aria-label="مدة حجر الاستقبال">
+                <h3>مدة حجر الاستقبال</h3><p class="settings-note">تسري المدة على الحيوانات التي تدخل حجر الاستقبال لاحقًا؛ لا تغيّر مدة الحالات المسجلة سابقًا.</p>
+                <div class="weaning-card is-active quarantine-standard-card">
+                  <div class="weaning-card-head">
+                    <div class="weaning-card-title-wrap">
+                      <strong class="weaning-card-title">عدد أيام حجر الاستقبال للحالات الجديدة</strong>
+                      <span class="weaning-card-hint">اختر مدة جاهزة أو عدّل عدد الأيام بالعدّاد (من 1 إلى 180 يومًا).</span>
+                      <span id="quarantine-standard-badge" class="weaning-summary-badge">15 يومًا (أسبوعان تقريبًا)</span>
+                    </div>
+                  </div>
+                  <div class="weaning-card-body">
+                    <div class="vaccine-age-controls">
+                      <div class="vaccine-age-presets" role="group" aria-label="مدد حجر استقبال سريعة">
+                        <button type="button" class="vaccine-age-chip" data-quarantine-days="7">7 أيام</button>
+                        <button type="button" class="vaccine-age-chip" data-quarantine-days="14">14 يومًا</button>
+                        <button type="button" class="vaccine-age-chip" data-quarantine-days="15">15 يومًا</button>
+                        <button type="button" class="vaccine-age-chip" data-quarantine-days="21">21 يومًا</button>
+                        <button type="button" class="vaccine-age-chip" data-quarantine-days="30">30 يومًا</button>
+                      </div>
+                      <div class="vaccine-age-stepper">
+                        <button id="quarantine-days-minus" type="button" class="vaccine-step-btn" aria-label="إنقاص يوم">−</button>
+                        <input name="days" type="number" min="1" max="180" step="1" required aria-label="عدد الأيام للحالات الجديدة">
+                        <span class="vaccine-age-unit">يوم</span>
+                        <button id="quarantine-days-plus" type="button" class="vaccine-step-btn" aria-label="زيادة يوم">+</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <p id="quarantine-standard-message" class="settings-form-message" role="status" hidden></p>
+                <div class="settings-form-footer"><span>القيمة الافتراضية الأولية: 15 يومًا.</span><div><button class="save-pen" type="submit">حفظ التغييرات</button><button id="quarantine-standard-cancel" class="settings-cancel" type="button">إلغاء</button><button id="quarantine-standard-reset" class="settings-cancel" type="button">استعادة الافتراضي</button></div></div>
+              </form>
+            </div>
+            <div id="standards-stage-panel" role="tabpanel" aria-labelledby="standards-stage-tab" tabindex="0" hidden>
+              <div class="standards-unified-stack">
+                <div class="standards-unified-section">
+                  <div id="stage-standards"></div>
+                </div>
+                <div class="standards-unified-section" id="standards-sacrifice-age-section">
+                  <form id="sacrifice-age-form" class="settings-farm-form" aria-labelledby="sacrifice-age-title">
+                    <h3 id="sacrifice-age-title">الحد الأدنى لسن الأضاحي</h3>
+                    <p class="settings-note">فعّل الصنف واختر العمر الشرعي المناسب أو عدّل عدد الأيام بالعدّاد.</p>
+                    <div id="sacrifice-age-fields" class="weaning-cards-grid"></div>
+                    <p id="sacrifice-age-message" class="settings-note" role="status"></p>
+                    <div class="settings-form-footer"><div>
+                      <button id="sacrifice-age-save" class="save-pen" type="submit" disabled>حفظ التغييرات</button>
+                      <button id="sacrifice-age-cancel" class="settings-cancel" type="button" disabled>إعادة تحميل القيم المحفوظة</button>
+                    </div></div>
+                  </form>
+                </div>
+              </div>
+            </div>
+            </div>
+          </div>
+        </section>
+        <section id="settings-info-panel" class="surface settings-detail" aria-labelledby="settings-info-title" hidden><div class="surface-head"><div><span class="section-kicker">إعدادات المزرعة</span><h2 id="settings-info-title"></h2></div></div><div id="settings-info-content" class="settings-info-content"></div></section>
+
+        <section id="team-invite" class="surface team-invite" aria-labelledby="team-invite-title" hidden>
+          <div class="team-invite-head"><div><span class="team-invite-kicker"><svg><use href="#i-users"/></svg> فريق المزرعة</span><h2 id="team-invite-title">أضف مستخدمًا جديدًا.</h2><p>حدّد وسيلة التواصل والدور والمواقع التي يمكن للعضو العمل فيها.</p></div><button id="close-team-invite" class="small-action" type="button">إغلاق</button></div>
+          <div class="team-invite-layout">
+            <div class="team-invite-form">
+              <div class="team-invite-fields">
+              <div class="team-invite-contact">
+              <div class="team-form-section"><span class="team-section-number">01</span><div><h3>بيانات الدعوة</h3><p>يمكن للعامل استخدام رقم هاتفه إذا لم يكن لديه بريد إلكتروني.</p></div></div>
+              <fieldset class="team-contact-field"><legend>وسيلة التواصل</legend><div class="team-contact-options"><label><input type="radio" name="team-contact-method" value="phone" checked><svg><use href="#i-phone"/></svg> رقم الهاتف</label><label><input type="radio" name="team-contact-method" value="email"><span class="team-email-icon" aria-hidden="true">@</span> البريد الإلكتروني</label></div></fieldset>
+              <label class="team-field"><span id="team-contact-label">رقم الهاتف <b>*</b></span><input id="team-contact" type="tel" dir="ltr" autocomplete="off" placeholder="+971501234567" inputmode="tel"></label>
+              </div>
+              <div class="team-invite-permissions">
+              <div class="team-form-section team-form-divider"><span class="team-section-number">02</span><div><h3>الدور والصلاحية</h3><p>تظهر للعضو الأدوات المرتبطة بدوره فقط.</p></div></div>
+              <label class="team-field"><span>الدور <b>*</b></span><select id="team-role"><option value="pastor">الراعي / عامل المزرعة</option><option value="manager">مدير المزرعة</option><option value="visiting_vet">طبيب بيطري زائر</option><option value="seller">المبيعات</option><option value="buyer">المشتريات</option><option value="accountant">المحاسب</option></select></label>
+              <p id="team-role-description" class="team-role-description">ينفّذ المهام الميدانية ويسجّل حركة القطيع والرعاية وفق صلاحيات دوره.</p>
+              <fieldset class="team-sites-field"><legend>المواقع المسموحة <b>*</b></legend><p>اختر المواقع التي سيعمل فيها العضو.</p><div id="team-site-options" class="team-site-options"><label><input type="checkbox" checked><svg><use href="#i-pin"/></svg> الموقع الرئيسي</label></div></fieldset>
+              <div id="team-vet-options" class="team-vet-options" hidden><strong><svg><use href="#i-health"/></svg> وصول الطبيب الزائر</strong><label class="team-field"><span>آخر يوم للتفويض</span><input id="team-vet-until" type="date"></label><fieldset class="team-sites-field"><legend>الحيوانات المسموحة</legend><div id="team-vet-animals" class="team-site-options"></div></fieldset></div>
+              </div>
+              </div>
+              <div class="team-invite-actions"><button id="preview-team-invite" class="save-pen" type="button">إنشاء رابط الدعوة <svg><use href="#i-arrow"/></svg></button><span>انسخ الرابط وأرسله للعضو.</span></div>
+              <div id="team-invite-result" class="team-invite-result" hidden><strong>الرابط جاهز وصالح لمدة 7 أيام</strong><div><input id="team-invite-link" dir="ltr" readonly aria-label="رابط الدعوة"><button id="copy-team-invite" class="small-action" type="button">نسخ الرابط</button></div><small>يجب أن يسجل العضو بحساب موثّق يطابق رقم الهاتف أو البريد المحدد.</small></div>
+            </div>
+            <aside class="team-invite-aside" aria-label="معاينة تفاصيل العضو"><div class="team-preview-icon"><svg><use href="#i-users"/></svg></div><span class="team-preview-eyebrow">بطاقة العضو الجديد</span><h3 id="team-preview-role">الراعي / عامل المزرعة</h3><p id="team-preview-contact">أدخل رقم الهاتف لمعاينة الدعوة.</p><div class="team-preview-divider"></div><dl><div><dt>المزرعة</dt><dd id="team-preview-farm">مزرعتك</dd></div><div><dt>المواقع</dt><dd id="team-preview-sites">الموقع الرئيسي</dd></div><div><dt>حالة الدعوة</dt><dd id="team-preview-status">لم تُنشأ بعد</dd></div></dl><p class="team-preview-note"><svg><use href="#i-shield"/></svg> يحدّد المالك الصلاحيات، ويُنشأ رمز فريد للعضو عند تفعيل حسابه.</p></aside>
+          </div>
+        </section>
+
+        <section id="team-panel" class="surface team-panel" aria-labelledby="team-panel-title" hidden><div class="surface-head"><div><span class="section-kicker">إعدادات المزرعة</span><h2 id="team-panel-title">المستخدمون الحاليون</h2></div><span id="team-active-count" class="team-active-count"></span></div><div class="team-table-scroll" tabindex="0" role="region" aria-label="جدول المستخدمين الحاليين"><table class="team-table"><thead><tr><th>كود المستخدم</th><th>الاسم</th><th>الحالة</th><th>الصلاحيات والمواقع</th><th>البريد الإلكتروني</th><th>رقم الهاتف</th><th>آخر تسجيل دخول</th><th>الإجراءات</th></tr></thead><tbody id="team-list"></tbody></table></div><div id="team-pending" class="team-pending" hidden><h3>دعوات بانتظار القبول</h3><div id="team-pending-list"></div></div></section>
+        <dialog id="team-edit-dialog" class="team-edit-dialog" aria-labelledby="team-edit-title"><div class="surface-head"><div><span class="section-kicker">إعدادات المزرعة</span><h2 id="team-edit-title">تعديل صلاحيات المستخدم</h2></div><button id="close-team-edit" class="small-action" type="button">إغلاق</button></div><form id="team-edit-form" class="team-edit-form"><p id="team-edit-person" class="team-edit-person"></p><p class="team-edit-help">البريد ورقم الهاتف بيانات دخول يحدّثها صاحب الحساب بعد التحقق منها.</p><label class="team-field"><span>الدور <b>*</b></span><select id="team-edit-role" required><option value="visiting_vet">طبيب بيطري زائر</option><option value="pastor">الراعي / عامل المزرعة</option><option value="manager">مدير المزرعة</option><option value="seller">المبيعات</option><option value="buyer">المشتريات</option><option value="accountant">المحاسب</option></select></label><fieldset class="team-sites-field"><legend>المواقع المسموحة <b>*</b></legend><div id="team-edit-sites" class="team-site-options"></div></fieldset><div id="team-edit-vet-options" class="team-vet-options" hidden><label class="team-field"><span>آخر يوم للتفويض</span><input id="team-edit-vet-until" type="date"></label><fieldset class="team-sites-field"><legend>الحيوانات المسموحة</legend><div id="team-edit-vet-animals" class="team-site-options"></div></fieldset></div><p id="team-edit-message" class="team-edit-message" role="status" hidden></p><button id="save-team-edit" class="save-pen" type="submit">حفظ التعديل</button></form></dialog>
+
+        <section id="pen-editor" class="surface pen-editor" aria-labelledby="pen-editor-title" hidden>
+          <div class="surface-head"><div><span class="section-kicker">الخطوة الأولى</span><h2 id="pen-editor-title">إضافة حظيرة</h2></div><button id="close-pen-editor" class="small-action" type="button">إغلاق</button></div>
+          <form id="pen-form" class="pen-form">
+            <div class="pen-fields">
+              <label>اسم الحظيرة <span class="required">*</span><input name="name" maxlength="120" required placeholder="مثل: حظيرة الأمهات 01" autocomplete="off"></label>
+              <label id="pen-site-field">الموقع <span class="required">*</span><select name="siteId" required></select></label>
+              <label>الصنف <span class="required">*</span><select name="species" required><option value="">اختر الصنف</option></select></label>
+              <label>الجنس <span class="required">*</span><select name="sexScope" required><option value="">اختر الجنس</option><option value="male">ذكر</option><option value="female">أنثى</option><option value="mixed">مختلط</option></select></label>
+              <div class="pen-use-field"><span class="pen-field-label">الاستخدام <span class="required">*</span></span><input type="hidden" name="useCode" value=""><div id="pen-use-picker" class="pen-use-picker"><button id="pen-use-trigger" class="pen-use-trigger" type="button" aria-expanded="false" aria-controls="pen-use-menu"><span class="pen-use-trigger-icon"><svg aria-hidden="true"><use href="#i-barn"/></svg></span><span class="pen-use-trigger-copy"><strong id="pen-use-selected">اختر استخدام الحظيرة</strong><small id="pen-use-description">اضغط للاختيار من القائمة</small></span><svg class="pen-use-chevron" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="pen-use-menu" class="pen-use-menu" hidden></div></div></div>
+              <label>المساحة المتاحة للحيوانات (م²) <span class="required">*</span><input name="areaM2" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" required placeholder="مثال: 120"></label>
+              <label>الجوانب <span class="required">*</span><select name="sides" required><option value="">اختر نوع الجوانب</option><option value="open">مفتوحة</option><option value="partially_closed">مغلقة جزئيًا</option><option value="closed">مغلقة بالكامل</option></select></label>
+              <label>التظليل <span class="required">*</span><select name="shade" required><option value="">اختر التظليل</option><option value="full">مظللة بالكامل</option><option value="none">غير مظللة</option></select></label>
+            </div>
+            <fieldset class="equipment-field"><legend>التجهيزات</legend><p>يمكن اختيار أكثر من تجهيز. اتركها دون تحديد إذا لم توجد تجهيزات.</p><div class="equipment-options">
+              <label><input type="checkbox" name="equipment" value="fans"><svg class="equipment-icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="3"/><path d="M20 17c-2-5-1-10 2-11 4-1 7 4 4 8l-4 4M23 20c5-2 10-1 11 2 1 4-4 7-8 4l-4-4M20 23c2 5 1 10-2 11-4 1-7-4-4-8l4-4M17 20c-5 2-10 1-11-2-1-4 4-7 8-4l4 4"/><circle cx="20" cy="20" r="17"/></svg><span>مراوح</span><span class="equipment-check" aria-hidden="true">✓</span></label>
+              <label><input type="checkbox" name="equipment" value="mist_fans"><svg class="equipment-icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="18" cy="17" r="3"/><path d="M18 14c-2-5-1-8 2-9 3-1 6 3 3 7l-3 3M21 17c5-2 8-1 9 2 1 3-3 6-7 3l-3-3M18 20c2 5 1 8-2 9-3 1-6-3-3-7l3-3M15 17c-5 2-8 1-9-2-1-3 3-6 7-3l3 3"/><path d="M14 35h.1m7-1h.1m7 1h.1"/><circle cx="18" cy="17" r="15"/></svg><span>مراوح رذاذ</span><span class="equipment-check" aria-hidden="true">✓</span></label>
+              <label><input type="checkbox" name="equipment" value="cooling"><svg class="equipment-icon" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="8" width="30" height="17" rx="3"/><path d="M11 14h18M12 21h11m-8 9 2-2 2 2-2 2m6-2 2-2 2 2-2 2"/></svg><span>تكييف</span><span class="equipment-check" aria-hidden="true">✓</span></label>
+              <label><input type="checkbox" name="equipment" value="heating"><svg class="equipment-icon" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="12" width="28" height="20" rx="3"/><path d="M12 16v12m6-12v12m6-12v12m6-12v12M12 8c0-2 2-2 2-4m6 4c0-2 2-2 2-4m6 4c0-2 2-2 2-4"/></svg><span>تدفئة</span><span class="equipment-check" aria-hidden="true">✓</span></label>
+            </div></fieldset>
+            <div class="pen-form-actions"><p id="pen-form-message" role="status" hidden></p><button id="save-pen" class="save-pen" type="submit">حفظ الحظيرة</button></div>
+          </form>
+        </section>
+
+        <section id="pens-panel" class="pens-panel" aria-labelledby="pens-title" hidden>
+          <div class="records-filter-card">
+            <div class="surface-head"><div><span class="section-kicker">إدارة الحظائر</span><h2 id="pens-title">حظائرك المسجلة</h2></div><div class="pens-head-actions"><span id="pen-count" class="date-pill"></span><button id="add-another-pen" class="pen-qr-button pen-add-button" type="button"><svg><use href="#i-plus"/></svg> إضافة حظيرة</button></div></div>
+            <div id="pens-workspace" class="pens-workspace" hidden>
+              <div class="records-filters records-filters--five"><label>بحث في الحظائر<input id="pens-search" type="search" placeholder="اسم الحظيرة أو كودها"></label><label>الموقع<select id="pens-site-filter"><option value="all">كل المواقع</option></select></label><label>الصنف<select id="pens-species-filter"><option value="all">كل الأصناف</option></select></label><label>الاستخدام<select id="pens-use-filter"><option value="all">كل الاستخدامات</option></select></label><label>الإشغال<select id="pens-status-filter"><option value="all">كل الحالات</option><option value="occupied">مشغولة</option><option value="vacant">خالية</option></select></label></div>
+              <p id="pens-result-count" class="pens-result-count" role="status"></p>
+            </div>
+          </div>
+          <div class="records-list-card"><div id="pens-list" class="pens-list"></div><div id="pens-empty-state" class="pens-empty-state" hidden><span><svg><use href="#i-barn"/></svg></span><h3 id="pens-empty-title">لا توجد حظائر بعد</h3><p id="pens-empty-description">أضف حظيرتك الأولى لتبدأ تنظيم القطيع.</p><button id="pens-empty-add" class="pen-qr-button" type="button">إضافة حظيرة</button></div></div>
+        </section>
+
+
+        <dialog id="field-actions-dialog" class="field-actions-dialog" aria-labelledby="field-actions-title">
+          <div class="field-actions-head"><div><span class="section-kicker">وضع الميدان</span><h2 id="field-actions-title">ماذا تريد أن تنجز؟</h2><p id="field-actions-pen"></p></div><button id="close-field-actions" class="small-action" type="button" aria-label="إغلاق">✕</button></div>
+          <template id="field-task-illustrations">
+            <svg data-kind="audit" viewBox="0 0 88 72" aria-hidden="true"><rect x="18" y="12" width="48" height="52" rx="7" fill="#E8EFEA" stroke="#2E654C" stroke-width="2"/><rect x="28" y="7" width="28" height="12" rx="5" fill="#2E654C"/><path d="m29 32 5 5 9-11m-14 27 5 5 9-11" fill="none" stroke="#2E654C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M49 32h10M49 53h10" stroke="#A7B9AA" stroke-width="3" stroke-linecap="round"/></svg>
+            <svg data-kind="feeding" viewBox="0 0 88 72" aria-hidden="true"><path d="M17 39h54l-7 22H24z" fill="#B98757"/><path d="M21 39h46" stroke="#805B3D" stroke-width="3"/><path d="M23 35q5-20 13-10 7-12 15-1 9-9 15 11" fill="#D8BA79"/><path d="M33 24q-2-7 3-10m12 9q3-8 1-13m12 19q6-7 5-12" fill="none" stroke="#86A272" stroke-width="3" stroke-linecap="round"/></svg>
+            <svg data-kind="cleaning" viewBox="0 0 88 72" aria-hidden="true"><path d="M25 15 53 58" stroke="#805B3D" stroke-width="6" stroke-linecap="round"/><path d="M43 51q11 4 23-5l7 13q-15 10-27 2z" fill="#C69A62"/><path d="M16 47h22l-3 16H19z" fill="#A6C4B2" stroke="#2E654C" stroke-width="2"/><path d="M20 44q0-8 7-8t7 8" fill="none" stroke="#2E654C" stroke-width="3"/><path d="m65 14 2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#D8BA79"/></svg>
+            <svg data-kind="inspection" viewBox="0 0 88 72" aria-hidden="true"><path d="M43 7c-8 12-16 20-16 29a16 16 0 0 0 32 0c0-9-8-17-16-29Z" fill="#97C9D8" stroke="#39738C" stroke-width="2"/><path d="M35 35a9 9 0 0 0 8 10" fill="none" stroke="#E9F8FC" stroke-width="3" stroke-linecap="round"/><path d="M14 54h60l-6 12H20z" fill="#C8DBD0" stroke="#416652" stroke-width="2"/><path d="M22 58q6-5 11 0t11 0 11 0 11 0" fill="none" stroke="#4C96AC" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg data-kind="intake" viewBox="0 0 88 72" aria-hidden="true"><rect x="12" y="45" width="64" height="5" rx="2" fill="#B98757"/><rect x="17" y="36" width="5" height="26" rx="2" fill="#B98757"/><rect x="66" y="36" width="5" height="26" rx="2" fill="#B98757"/><ellipse cx="43" cy="33" rx="20" ry="14" fill="#F3E8D5"/><circle cx="62" cy="31" r="10" fill="#263B32"/><ellipse cx="70" cy="37" rx="5" ry="4" fill="#263B32"/><circle cx="65" cy="28" r="1.5" fill="#fff"/><rect x="31" y="42" width="4" height="15" rx="2" fill="#263B32"/><rect x="49" y="42" width="4" height="15" rx="2" fill="#263B32"/><path d="M27 28q-5-7-9 0M34 20q-4-8-9-1M43 18q-2-8-8-4M51 20q3-7-4-8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+            <svg data-kind="report" viewBox="0 0 88 72" aria-hidden="true"><rect x="22" y="9" width="44" height="54" rx="7" fill="#F3E8D5" stroke="#8B6847" stroke-width="2.5"/><path d="M31 9v54m7-41h18m-18 9h10m-10 9h7" fill="none" stroke="#8B6847" stroke-width="2.5" stroke-linecap="round"/><circle cx="61" cy="53" r="12" fill="#D8BA79" stroke="#2E654C" stroke-width="2"/><path d="M61 47v7m0 4h.01" fill="none" stroke="#2E654C" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </template>
+          <p id="field-pen-task-status" class="field-task-status" role="status" hidden></p>
+          <div id="field-pen-action-grid" class="field-action-grid"></div>
+        </dialog>
+
+        <dialog id="field-animal-actions-dialog" class="field-actions-dialog" aria-labelledby="field-animal-actions-title">
+          <div class="field-actions-head"><div><h2 id="field-animal-actions-title">إجراءات الحيوان</h2><p id="field-actions-animal"></p></div><button id="close-field-animal-actions" class="small-action" type="button" aria-label="إغلاق">✕</button></div>
+          <template id="field-animal-illustrations">
+            <svg data-kind="dossier" viewBox="0 0 88 72" aria-hidden="true">
+              <rect x="20" y="10" width="48" height="54" rx="8" fill="#E8EFEA" stroke="#2E654C" stroke-width="2"/>
+              <rect x="31" y="6" width="26" height="10" rx="4" fill="#A6C4B2" stroke="#2E654C" stroke-width="2"/>
+              <path d="M44 26v14M37 33h14" stroke="#B98757" stroke-width="3" stroke-linecap="round"/>
+              <path d="M30 48h28M30 55h18" stroke="#2E654C" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <svg data-kind="exam" viewBox="0 0 88 72" aria-hidden="true">
+              <circle cx="38" cy="34" r="18" fill="#E8EFEA" stroke="#2E654C" stroke-width="2.5"/>
+              <path d="M38 25v18M29 34h18" stroke="#2E654C" stroke-width="3" stroke-linecap="round"/>
+              <path d="m52 48 14 14" stroke="#B98757" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+            <svg data-kind="recovery" viewBox="0 0 88 72" aria-hidden="true">
+              <circle cx="44" cy="36" r="24" fill="#E3F2E9" stroke="#2E654C" stroke-width="2.5"/>
+              <path d="m32 37 8 8 17-18" fill="none" stroke="#1E6B47" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg data-kind="weight" viewBox="0 0 88 72" aria-hidden="true">
+              <path d="M20 36h48l7 19a5 5 0 0 1-5 7H18a5 5 0 0 1-5-7z" fill="#A6C4B2" stroke="#2E654C" stroke-width="2"/>
+              <rect x="22" y="11" width="44" height="34" rx="10" fill="#E8EFEA" stroke="#2E654C" stroke-width="2"/>
+              <path d="M31 33a13 13 0 0 1 26 0z" fill="#D8BA79"/>
+              <path d="m44 33 7-8M26 53h36" fill="none" stroke="#2E654C" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <svg data-kind="illness" viewBox="0 0 88 72" aria-hidden="true">
+              <path d="M19 17v12a14 14 0 0 0 28 0V17m-14 26v4a12 12 0 0 0 24 0v-4" fill="none" stroke="#2E654C" stroke-width="4" stroke-linecap="round"/>
+              <rect x="14" y="13" width="10" height="7" rx="3" fill="#A6C4B2" stroke="#2E654C" stroke-width="2"/>
+              <rect x="42" y="13" width="10" height="7" rx="3" fill="#A6C4B2" stroke="#2E654C" stroke-width="2"/>
+              <circle cx="57" cy="40" r="8" fill="#D8BA79" stroke="#2E654C" stroke-width="2"/>
+              <path d="M65 18h12m-6-6v12" stroke="#B98757" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <svg data-kind="treatment" viewBox="0 0 88 72" aria-hidden="true">
+              <rect x="25" y="8" width="26" height="10" rx="3" fill="#2E654C"/>
+              <path d="M27 18h22v7l6 5v25a7 7 0 0 1-7 7H28a7 7 0 0 1-7-7V30l6-5z" fill="#A6C4B2" stroke="#2E654C" stroke-width="2"/>
+              <path d="M22 35h32v17H22z" fill="#E8EFEA"/>
+              <path d="M32 43.5h12m-6-6v12" fill="none" stroke="#2E654C" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M51 54l14-10a7 7 0 1 1 8 11L59 65a7 7 0 0 1-8-11z" fill="#D8BA79" stroke="#805B3D" stroke-width="2"/>
+              <path d="m59 49 8 11" fill="none" stroke="#805B3D" stroke-width="2"/>
+            </svg>
+            <svg data-kind="vaccination" viewBox="0 0 88 72" aria-hidden="true">
+              <path d="m51 31 18 7v12c0 9-7 15-18 19-11-4-18-10-18-19V38z" fill="#A6C4B2" stroke="#2E654C" stroke-width="2" stroke-linejoin="round"/>
+              <path d="m44 50 5 5 9-10" fill="none" stroke="#2E654C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <g transform="rotate(42 34 29)" stroke="#2E654C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="27" y="16" width="14" height="29" rx="3" fill="#E8EFEA"/>
+                <path d="M28 30h12v12H28z" fill="#D8BA79" stroke="none"/>
+                <path d="M34 16V7m-6 0h12m-16 9h20m-10 29v13m0-34h6m-6 6h6" fill="none"/>
+              </g>
+            </svg>
+            <svg data-kind="placement" viewBox="0 0 88 72" aria-hidden="true">
+              <path d="M20 31 44 13l24 18v30H20z" fill="#A6C4B2" stroke="#2E654C" stroke-width="2" stroke-linejoin="round"/>
+              <path d="m16 31 28-21 28 21" fill="none" stroke="#2E654C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M36 61V38h16v23" fill="#F3E8D5" stroke="#2E654C" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M8 46h20m-7-7 7 7-7 7" fill="none" stroke="#B98757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg data-kind="death" viewBox="0 0 88 72" aria-hidden="true">
+              <path d="M23 35a21 21 0 1 1 42 0v7a7 7 0 0 1-7 7h-5l-2 11H37l-2-11h-5a7 7 0 0 1-7-7z" fill="#F1DDD7" stroke="#843E39" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="35" cy="35" r="4" fill="#843E39"/><circle cx="53" cy="35" r="4" fill="#843E39"/>
+              <path d="m41 44 3-4 3 4m-3 9v6" fill="none" stroke="#843E39" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg data-kind="birth" viewBox="0 0 88 72" aria-hidden="true">
+              <path d="M41 53 19 33a12 12 0 0 1 18-16l5 6 5-6a12 12 0 0 1 18 16L42 55z" fill="#DCEBE1" stroke="#2E654C" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M42 43 32.5 34.5a5.2 5.2 0 0 1 7.6-7L42 29.8l1.9-2.3a5.2 5.2 0 0 1 7.6 7L42 43z" fill="#D8BA79" stroke="#2E654C" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="m17 12 1.6 4.4 4.4 1.6-4.4 1.6L17 24l-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#D8BA79"/>
+              <circle cx="63" cy="49" r="12" fill="#2E654C" stroke="#F7FAF7" stroke-width="2"/>
+              <path d="M63 44v10M58 49h10" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+            </svg>
+            <svg data-kind="miscarriage" viewBox="0 0 88 72" aria-hidden="true">
+              <path d="M41 53 19 33a12 12 0 0 1 18-16l5 6 5-6a12 12 0 0 1 18 16L42 55z" fill="#F1DDD7" stroke="#843E39" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M21 33h12l4-6 6 12 4-6h9" fill="none" stroke="#843E39" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="63" cy="49" r="12" fill="#B6645C" stroke="#FFF8F6" stroke-width="2"/>
+              <path d="M58 49h10" stroke="#FFF8F6" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </template>
+          <p id="field-animal-task-status" class="field-task-status" role="status" hidden></p>
+          <div id="field-animal-action-grid" class="field-action-grid"></div>
+        </dialog>
+
+        <section id="pen-intake" class="surface pen-editor" aria-labelledby="pen-intake-title" hidden>
+          <div class="surface-head"><div><span class="section-kicker">إدخال جماعي بالمسح</span><h2 id="pen-intake-title">إدخال الحيوانات إلى الحظيرة</h2></div><button id="close-pen-intake" class="small-action" type="button">إغلاق</button></div>
+          <div class="intake-body"><p id="intake-pen-description"></p><p>امسح QR كل حيوان على التوالي. راجع القائمة والعدد الظاهرين، ثم أكّد إدخالها إلى الحظيرة. يقبل هذا المسار الحيوانات المسجلة دون حظيرة في الموقع نفسه.</p><div class="intake-scanner"><video id="intake-video" playsinline muted hidden></video><div class="intake-scanner-controls"><button id="start-intake-camera" class="pen-qr-button" type="button">مسح QR الحيوانات</button><button id="stop-intake-camera" class="pen-qr-button" type="button" hidden>إيقاف الكاميرا</button></div></div><p id="intake-message" class="intake-message" role="status" hidden></p><div class="intake-review"><strong id="intake-count">0 حيوانات ممسوحة</strong><ol id="intake-list"></ol><button id="confirm-pen-intake" class="save-pen" type="button" disabled>تأكيد إدخال الحيوانات</button></div></div>
+        </section>
+
+        <section id="animal-editor" class="surface pen-editor" aria-labelledby="animal-editor-title" hidden>
+          <div class="surface-head"><div><span class="section-kicker">الخطوة الثانية</span><h2 id="animal-editor-title">تسجيل رأس من القطيع الافتتاحي</h2></div><button id="close-animal-editor" class="small-action" type="button">إغلاق</button></div>
+          <form id="animal-form" class="pen-form">
+            <p class="form-intro">هذا التسجيل للحيوانات الموجودة في المزرعة الآن. الحيوان القادم لاحقًا من خارج المزرعة يُسجّل في مسار الوصول والحجر.</p>
+            <details id="herd-dictation" class="form-intro">
+              <summary>إملاء بيانات الحيوان</summary>
+              <p>اختر حقلًا ثم أمْلِ قيمته. قد يعالج المتصفح الصوت عبر خدمته عند استخدام الميكروفون.</p>
+              <div class="pen-fields">
+                <label>لغة الإملاء<select id="herd-dictation-language"><option value="ar-AE">العربية</option><option value="en-US">English</option></select></label>
+                <label>الحقل<select id="herd-dictation-field"><option value="breed">السلالة</option><option value="species">الصنف</option><option value="sex">الجنس</option><option value="source">المصدر</option><option value="weightKg">الوزن بالكيلو</option><option value="birthDate">تاريخ الميلاد بصيغة YYYY-MM-DD</option></select></label>
+                <label>النص للمراجعة<input id="herd-dictation-text" maxlength="120" autocomplete="off"></label>
+              </div>
+              <button id="herd-dictation-start" class="pen-qr-button" type="button">ابدأ الإملاء</button>
+              <button id="herd-dictation-apply" class="pen-qr-button" type="button">وضع في الحقل</button>
+              <p id="herd-dictation-status" role="status"></p>
+            </details>
+            <div class="pen-fields">
+              <label>الحظيرة الحالية <small>اختياري</small><select name="penId"><option value="">من دون حظيرة حاليًا</option></select></label>
+              <label>الموقع <span class="required">*</span><select name="siteId" required></select></label>
+              <label>الصنف <span class="required">*</span><select name="species" required><option value="">اختر الصنف</option></select></label>
+              <label>الجنس <span class="required">*</span><select name="sex" required><option value="">اختر الجنس</option><option value="male">ذكر</option><option value="female">أنثى</option></select></label>
+              <label>الاستخدام الحالي <small>اختياري</small><select name="primaryUseCode"><option value="unspecified">غير محدد حاليًا</option><option value="pregnant">الحوامل</option><option value="sires">الفحول</option><option value="newborn">المواليد</option><option value="mating">التزاوج</option><option value="medical_isolation">العزل الطبي</option><option value="arrival_isolation">عزل الاستقبال</option><option value="fattening">التسمين</option><option value="lactation">الإرضاع</option><option value="growth">النمو</option><option value="rest">الراحة</option><option value="mating_preparation">الإعداد للتزاوج</option></select><small>استخدام الحيوان مستقل عن استخدام الحظيرة وحالته الصحية.</small></label>
+              <label>المصدر التاريخي <span class="required">*</span><select name="source" required><option value="">اختر المصدر</option><option value="farm_production">إنتاج المزرعة</option><option value="outside_farm">من خارج المزرعة سابقًا</option></select></label>
+              <label>السلالة<input name="breed" maxlength="120" placeholder="اختياري" autocomplete="off"></label>
+              <label>تاريخ الميلاد<input name="birthDate" type="date"></label>
+              <label>الحالة الصحية عند التسجيل <span class="required">*</span><select name="healthStatus" required><option value="unknown">غير محددة</option><option value="healthy">سليم ظاهريًا</option><option value="needs_attention">يحتاج متابعة</option><option value="medical_isolation">عزل طبي</option></select></label>
+              <label>الوزن الحالي بالكيلوجرام<input name="weightKg" type="number" min="0.001" max="10000" step="0.001" inputmode="decimal" placeholder="اختياري"></label>
+              <label>تاريخ قياس الوزن<input name="weightDate" type="date" disabled></label>
+            </div>
+            <div class="pen-form-actions"><p id="animal-form-message" role="status" hidden></p><button id="save-animal" class="save-pen" type="submit">حفظ الحيوان</button></div>
+          </form>
+        </section>
+
+        <dialog id="herd-entry-dialog" class="herd-import-dialog" aria-labelledby="herd-entry-title">
+          <div class="surface-head"><h2 id="herd-entry-title">إضافة رأس</h2><button id="close-herd-entry" class="small-action" type="button">إغلاق</button></div>
+          <div class="herd-entry-options">
+            <button id="herd-entry-existing" class="pen-qr-button herd-entry-option" type="button"><svg aria-hidden="true"><use href="#i-herd"/></svg><strong>حيوان موجود مسبقًا</strong><span>حيوان موجود في المزرعة ولم يُسجّل بعد.</span></button>
+            <button id="herd-entry-arrival" class="pen-qr-button herd-entry-option" type="button"><svg aria-hidden="true"><use href="#i-use-arrival"/></svg><strong>وصول جديد من الخارج</strong><span>تسجيل الوصول وإجراءات حجر الاستقبال.</span></button>
+            <p id="herd-entry-owner-note" class="purchases-description care-children" hidden>تسجيل الحيوانات الموجودة مسبقًا متاح لمالك المزرعة.</p>
+          </div>
+        </dialog>
+        <dialog id="herd-import" class="herd-import-dialog" aria-labelledby="herd-import-title">
+          <div class="surface-head"><div><span class="section-kicker">إضافة مجموعة للقطيع</span><h2 id="herd-import-title">تسجيل مجموعة حيوانات</h2></div><button id="close-herd-import" class="small-action" type="button">إغلاق</button></div>
+          <div class="herd-import-tabs" role="tablist" aria-label="طريقة إضافة المجموعة">
+            <button id="herd-import-tab-quick" type="button" role="tab" aria-selected="true" aria-controls="herd-quick-batch-pane">إضافة سريعة بالعدد</button>
+            <button id="herd-import-tab-excel" type="button" role="tab" aria-selected="false" aria-controls="herd-excel-import-pane">استيراد من Excel</button>
+          </div>
+          <div id="herd-quick-batch-pane" class="import-body quick-batch-pane" role="tabpanel" aria-labelledby="herd-import-tab-quick">
+            <div class="quick-batch-flow" aria-label="خطوات العمل">
+              <span><strong>1</strong> أدخل العدد والبيانات المشتركة</span>
+              <span><strong>2</strong> اطبع باركود A4 للأقراط</span>
+              <span><strong>3</strong> امسح القرط لاستكمال الوزن</span>
+            </div>
+            <form id="quick-batch-form" class="quick-batch-form">
+              <div class="quick-batch-count-box">
+                <label class="quick-batch-count-label">عدد الرؤوس في الدفعة <span class="required">*</span>
+                  <input id="quick-batch-count" name="count" type="number" min="1" max="500" step="1" value="10" inputmode="numeric" required>
+                </label>
+                <div class="quick-batch-presets" role="group" aria-label="أعداد سريعة">
+                  <button type="button" data-quick-count="5">5</button>
+                  <button type="button" data-quick-count="10">10</button>
+                  <button type="button" data-quick-count="20">20</button>
+                  <button type="button" data-quick-count="50">50</button>
+                </div>
+              </div>
+              <div class="pen-fields">
+                <label>الحظيرة الحالية <small>اختياري</small><select name="penId"><option value="">من دون حظيرة حاليًا</option></select></label>
+                <label>الموقع <span class="required">*</span><select name="siteId" required></select></label>
+                <label>الصنف <span class="required">*</span><select name="species" required><option value="">اختر الصنف</option></select></label>
+                <label>الجنس <span class="required">*</span><select name="sex" required><option value="">اختر الجنس</option><option value="female">أنثى</option><option value="male">ذكر</option></select></label>
+                <label>السلالة <small>اختياري</small><input name="breed" maxlength="120" placeholder="مثال: نعيمي / عارضي" autocomplete="off"></label>
+                <label>المصدر <span class="required">*</span><select name="source" required><option value="farm_production">إنتاج المزرعة</option><option value="outside_farm">من خارج المزرعة سابقًا</option></select></label>
+                <label>الاستخدام الحالي <small>اختياري</small><select name="primaryUseCode"><option value="unspecified">غير محدد حاليًا</option><option value="pregnant">الحوامل</option><option value="sires">الفحول</option><option value="newborn">المواليد</option><option value="mating">التزاوج</option><option value="medical_isolation">العزل الطبي</option><option value="arrival_isolation">عزل الاستقبال</option><option value="fattening">التسمين</option><option value="lactation">الإرضاع</option><option value="growth">النمو</option><option value="rest">الراحة</option><option value="mating_preparation">الإعداد للتزاوج</option></select></label>
+                <label>الحالة الصحية <span class="required">*</span><select name="healthStatus" required><option value="healthy">سليم ظاهريًا</option><option value="unknown">غير محددة</option><option value="needs_attention">يحتاج متابعة</option><option value="medical_isolation">عزل طبي</option></select></label>
+                <label>تاريخ ميلاد تقريبي <small>اختياري</small><input name="birthDate" type="date"></label>
+              </div>
+              <p class="import-help">يُنشئ النظام أكوادًا متسلسلة لكل رأس تلقائيًا. يمكنك لاحقًا مسح باركود أي رأس بالجوال لإضافة وزنه أو تحديث بياناته الفردية.</p>
+              <div class="pen-form-actions">
+                <p id="quick-batch-message" role="status" hidden></p>
+                <button id="submit-quick-batch" class="save-pen" type="submit">إنشاء الدفعة وتوليد الأكواد</button>
+              </div>
+            </form>
+            <div id="quick-batch-success" class="quick-batch-success" hidden>
+              <div class="quick-batch-success-icon" aria-hidden="true">✓</div>
+              <h3 id="quick-batch-success-title"></h3>
+              <p id="quick-batch-success-range" class="quick-batch-range" dir="ltr"></p>
+              <p class="quick-batch-success-note">اطبع ملصقات الباركود الآن والصقها على الأقراط، وعند تركيب القرط لكل حيوان امسح الباركود بالجوال لتسجيل وزنه أو استكمال بياناته.</p>
+              <div class="quick-batch-success-actions">
+                <button id="print-created-batch-qr" class="save-pen" type="button"><svg aria-hidden="true"><use href="#i-barcode"/></svg> طباعة باركود A4 لهذه الدفعة</button>
+                <div class="quick-batch-secondary-actions">
+                  <button id="add-another-batch" class="small-action" type="button">إضافة دفعة أخرى</button>
+                  <button id="finish-quick-batch" class="small-action" type="button">عرض القطيع</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="herd-excel-import-pane" class="import-body" role="tabpanel" aria-labelledby="herd-import-tab-excel" hidden>
+            <p>نزّل القالب واملأ سطرًا لكل حيوان. الحظيرة اختيارية؛ عند تركها فارغة حدّد الموقع والصنف. يُراجع الملف قبل حفظ المجموعة.</p><a id="download-herd-template" class="pen-qr-button compact-action" href="#"><svg><use href="#i-download"/></svg> تنزيل القالب</a><label class="import-file-label">ملف Excel بصيغة ‎.xlsx<input id="herd-import-file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label><p class="import-help">الحد الأقصى: 1000 سطر و10 ميجابايت للملف. استخدم كود الحظيرة الظاهر في قائمة الحظائر إذا أردت إسناد الحيوان إليها.</p><div class="pen-form-actions"><p id="herd-import-message" role="status" hidden></p><button id="preview-herd-import" class="save-pen" type="button">مراجعة الملف</button><button id="commit-herd-import" class="save-pen" type="button" disabled hidden>حفظ المجموعة</button></div><div id="herd-import-results" class="import-results" aria-live="polite" hidden></div>
+          </div>
+        </dialog>
+
+        <section id="herd-panel" class="pens-panel" aria-labelledby="herd-title" hidden>
+          <div class="records-filter-card"><div class="surface-head"><div><span class="section-kicker">سجل القطيع</span><h2 id="herd-title">الحيوانات المسجلة</h2></div><div class="pens-head-actions"><span id="herd-count" class="date-pill"></span><button id="add-another-animal" class="pen-qr-button compact-action" type="button"><svg><use href="#i-plus"/></svg> إضافة رأس</button><button id="import-more-animals" class="pen-qr-button compact-action" type="button"><svg><use href="#i-download"/></svg> إضافة مجموعة</button><button id="herd-batch-qr-button" class="pen-qr-button compact-action" type="button" title="طباعة مجموعة ملصقات باركود على ورق A4"><svg><use href="#i-barcode"/></svg> طباعة باركود A4</button><button id="herd-export-button" class="pen-qr-button compact-icon" type="button" aria-label="تنزيل أو طباعة قائمة القطيع" title="تنزيل أو طباعة"><svg><use href="#i-print"/></svg></button></div></div><div class="records-filters records-filters--three"><label>بحث في القطيع<input id="herd-search" type="search" placeholder="كود الحيوان أو السلالة أو الحظيرة"></label><label>الحظيرة<select id="herd-pen-filter"><option value="all">كل الحظائر</option><option value="unassigned">دون حظيرة</option></select></label><label>الحالة الصحية<select id="herd-health-filter"><option value="all">كل الحالات الصحية</option><option value="healthy">سليم ظاهريًا</option><option value="needs_attention">يحتاج متابعة</option><option value="medical_isolation">عزل طبي</option><option value="unknown">غير محددة</option></select></label></div></div>
+          <div class="records-list-card"><div class="herd-table-scroll"><table class="herd-table"><thead><tr><th>الكود</th><th>الصنف والجنس</th><th>السلالة</th><th>الموقع / الحظيرة</th><th>العمر</th><th>الاستخدام</th><th>الوزن</th><th>الحالة الصحية</th><th>الإجراءات</th></tr></thead><tbody id="herd-list"></tbody></table></div><div id="herd-pagination" class="herd-pagination"></div></div>
+        </section>
+        <dialog id="herd-export-dialog" class="herd-export-dialog" aria-labelledby="herd-export-title"><div class="surface-head"><div><span class="section-kicker">سجل القطيع</span><h2 id="herd-export-title">طباعة أو تنزيل القائمة</h2></div><button id="close-herd-export" class="small-action" type="button">إغلاق</button></div><p id="herd-export-summary" class="herd-export-summary"></p><div class="herd-export-actions"><button id="print-herd-list" class="pen-qr-button compact-action" type="button"><svg><use href="#i-print"/></svg> طباعة</button><a id="download-herd-list" class="pen-qr-button compact-action" href="#"><svg><use href="#i-download"/></svg> تنزيل Excel</a></div><div class="herd-export-report"><h3 id="herd-print-title"></h3><p id="herd-print-meta"></p><table><thead><tr><th>الكود</th><th>الصنف</th><th>الجنس</th><th>السلالة</th><th>الموقع</th><th>الحظيرة</th><th>الاستخدام</th><th>الوزن كجم</th><th>الحالة الصحية</th></tr></thead><tbody id="herd-print-rows"></tbody></table></div></dialog>
+
+        <section id="feed-workspace" class="feed-workspace" aria-labelledby="feed-title" hidden>
+          <header class="page-banner" data-banner-art="feed"><div><span class="workspace-kicker">المخزون والتغذية</span><h1 id="feed-title">العلف يعرف طريقه.</h1><p>سجّل الدفعات في مواقعها، ثم حدّد ما يُقدَّم لكل حظيرة في كل موعد.</p></div><div class="page-banner-metrics"><div><span>أصناف العلف</span><strong id="feed-item-count">—</strong></div><div><span>الرصيد الصالح</span><strong id="feed-stock-total">—</strong></div><div><span>يغطي الحصص</span><strong id="feed-cover-days">—</strong></div></div></header>
+          <nav class="livestock-tabs feed-tabs" aria-label="الأعلاف والمخزون">
+            <a id="feed-stock-tab" class="active" href="#feed" aria-current="page"><svg aria-hidden="true"><use href="#i-feed"/></svg> المخزون <span id="feed-stock-count"></span></a>
+            <a id="feed-rations-tab" href="#feed-rations"><svg aria-hidden="true"><use href="#i-clipboard"/></svg> الحصص الغذائية <span id="feed-ration-count"></span></a>
+            <a id="feed-growth-link" href="#growth-report" hidden><svg aria-hidden="true"><use href="#i-chart"/></svg> النمو وتكلفة التغذية</a>
+          </nav>
+          <div class="records-filter-card">
+            <div class="surface-head">
+              <div><span id="feed-toolbar-kicker" class="section-kicker">دفعات العلف</span><h2 id="feed-toolbar-title">المخزون المسجل</h2></div>
+              <div class="pens-head-actions feed-toolbar-actions">
+                <button id="feed-new-ration" class="pen-qr-button pen-add-button" type="button" hidden><svg aria-hidden="true"><use href="#i-plus"/></svg> حصة غذائية</button>
+                <button id="feed-inventory" class="pen-qr-button compact-action" type="button"><svg aria-hidden="true"><use href="#i-clipboard"/></svg> الجرد</button>
+              </div>
+            </div>
+            <div class="records-filters">
+              <label><span id="feed-search-label">بحث في المخزون</span><input id="feed-search" type="search" placeholder="اسم العلف أو رقم الدفعة"></label>
+              <label>الموقع<select id="feed-site-filter"><option value="all">كل المواقع</option></select></label>
+            </div>
+            <p id="feed-result-count" class="pens-result-count"></p>
+          </div>
+          <p id="feed-alert" class="feed-alert" role="status" hidden></p>
+          <div id="feed-stock-section" class="records-list-card"><div class="feed-table-scroll"><table class="herd-table feed-table"><thead><tr><th>العلف</th><th>الموقع</th><th>الدفعة / المصدر</th><th>تاريخ الإدخال</th><th>الصلاحية</th><th>الرصيد</th><th>التكلفة / كجم</th><th>الإجراء</th></tr></thead><tbody id="feed-batches-list"></tbody></table></div><p class="feed-section-note">يتحدّث الرصيد عند الاستلام والصرف والجرد وتحضير الخلطات.</p></div>
+          <div id="purchase-stock-card" class="records-list-card" hidden><div class="surface-head"><h2>مخزون المواد الأخرى</h2></div><div id="purchase-stock-list" class="purchases-content"></div></div>
+          <div id="feed-rations-section" hidden><div id="feed-rations-list" class="pens-list feed-rations-list"></div><p class="feed-section-note">التغطية تقدير من الأرصدة الصالحة وعدد الحيوانات المطابقة اليوم.</p></div>
+        </section>
+        <section id="growth-workspace" class="feed-workspace" aria-labelledby="growth-title" hidden>
+          <header class="page-banner" data-banner-art="feed"><div><span class="workspace-kicker">الإنتاج والأداء</span><h1 id="growth-title">النمو وتكلفة التغذية</h1><p>قارن تغيّر وزن المجموعة بالمستهدف وتابع كمية العلف المصروفة وتكلفتها.</p></div></header>
+          <nav id="growth-feed-tabs" class="livestock-tabs feed-tabs" aria-label="التغذية والأداء">
+            <a href="#feed">المخزون</a><a href="#feed-rations">الحصص الغذائية</a><a href="#growth-report" class="active" aria-current="page">النمو وتكلفة التغذية</a>
+          </nav>
+          <div class="records-filter-card">
+            <div class="surface-head"><h2>المجموعة والفترة</h2></div>
+            <form id="growth-filter" class="records-filters records-filters--four">
+              <label>الحظيرة<select name="penId" required></select></label>
+              <label>الجنس<select name="sex"><option value="all">الكل</option><option value="female">الإناث</option><option value="male">الذكور</option></select></label>
+              <label>الاستخدام<select name="use"></select></label>
+              <label>السلالة (اختياري)<input name="breed" maxlength="120" placeholder="كل السلالات"></label>
+              <label>أقل عمر بالأيام<input name="minAge" type="number" min="0" max="12000" step="1" placeholder="دون حد أدنى"></label>
+              <label>أعلى عمر بالأيام<input name="maxAge" type="number" min="0" max="12000" step="1" placeholder="دون حد أعلى"></label>
+              <label>تاريخ بداية قياس الوزن<input name="from" type="date" required></label>
+              <label>تاريخ نهاية قياس الوزن<input name="to" type="date" required></label>
+              <button class="save-pen records-filter-submit" type="submit">عرض التقرير</button>
+            </form>
+          </div>
+          <p id="growth-status" class="feed-alert" role="status" hidden></p>
+          <div id="growth-results" class="records-list-card" hidden>
+            <div class="surface-head"><h2 id="growth-report-heading">نتائج الفترة</h2></div>
+            <div class="purchases-content">
+              <p id="growth-coverage"></p>
+              <p id="growth-feed-summary"></p>
+              <p id="growth-notes" class="purchases-description"></p>
+            </div>
+            <div class="herd-table-scroll"><table class="herd-table">
+              <thead><tr><th>المؤشر</th><th>الفعلي المسجّل</th></tr></thead>
+              <tbody id="growth-metrics"></tbody>
+            </table></div>
+            <details class="purchases-content"><summary>تفاصيل الأوزان المستخدمة</summary>
+              <div class="herd-table-scroll"><table class="herd-table">
+                <thead><tr><th>كود الحيوان</th><th>أول وزن في الفترة</th><th>آخر وزن في الفترة</th><th>تغيّر الوزن</th><th>التغيّر يوميًا</th></tr></thead>
+                <tbody id="growth-weights"></tbody>
+              </table></div>
+            </details>
+            <details class="purchases-content"><summary>حالة الجسم والتغذية والتكاليف</summary>
+              <p id="growth-nutrition"></p><p id="growth-bcs"></p><p id="growth-milk"></p>
+              <p class="purchases-description">حصة الرأس من العلف تقديرية، وتُقسم تكلفة كل صرف بالتساوي على الرؤوس التي شملها. تكلفة المستحضر مرتبطة بحركة المخزون المسجّلة لكل حيوان.</p>
+              <div class="herd-table-scroll"><table class="herd-table"><thead><tr><th>الحيوان</th><th>حصة العلف التقديرية</th><th>المستحضرات المسجّلة</th></tr></thead><tbody id="growth-costs"></tbody></table></div>
+            </details>
+          </div>
+        </section>
+        <section id="milk-workspace" class="feed-workspace" aria-labelledby="milk-title" hidden>
+          <header class="page-banner" data-banner-art="production">
+            <div><span class="workspace-kicker">الإنتاج والتقارير</span><h1 id="milk-title">إنتاج الحليب</h1><p>تابع الحلب والكميات المستبعدة والصافي حسب الحظيرة.</p></div>
+            <div class="page-banner-metrics"><div><span>إجمالي المحلوب</span><strong id="milk-total">—</strong></div><div><span>المستبعد</span><strong id="milk-discarded">—</strong></div><div><span>الصافي الصالح</span><strong id="milk-available">—</strong></div></div>
+          </header>
+          <nav class="livestock-tabs feed-tabs production-tabs" aria-label="أقسام الإنتاج">
+            <a href="#production" class="active" aria-current="page">الحليب</a>
+            <a href="#production-manure">الروث</a>
+            <a href="#production-conversions">التحويل والإنتاج</a>
+            <a href="#production-pricing" data-product-pricing-link>تسعير المنتجات</a><a href="#production-animal-pricing" data-animal-pricing-link>تسعير المواشي</a>
+          </nav>
+          <div class="records-filter-card">
+            <div class="surface-head"><div><span class="section-kicker">الحليب</span><h2 id="milk-table-title">سجل الحلب</h2></div><button id="milk-new" class="pen-qr-button pen-add-button" type="button" disabled><svg aria-hidden="true"><use href="#i-plus"/></svg> تسجيل حلبة</button></div>
+            <div class="records-filters"><label>الشهر<input id="milk-month" type="month"></label><label>الحظيرة<select id="milk-pen-filter"><option value="">كل الحظائر</option></select></label></div>
+          </div>
+          <p id="milk-status" class="feed-alert" role="status" hidden></p>
+          <div class="records-list-card">
+            <div class="herd-table-scroll"><table class="herd-table" aria-labelledby="milk-table-title"><thead><tr><th>التاريخ والوردية</th><th>الموقع / الحظيرة</th><th>الصنف</th><th>الإناث المحلوبة</th><th>الإجمالي</th><th>المستبعد وسببه</th><th>الصافي الصالح</th><th>المتبقي للتحويل</th><th>متوسط الحلبة للأنثى</th></tr></thead><tbody id="milk-rows"></tbody></table></div>
+            <p class="feed-section-note">المتوسط يُحسب من إجمالي الحلبة وعدد الإناث المحلوبة.</p>
+          </div>
+        </section>
+        <dialog id="milk-dialog" class="feed-dialog" aria-labelledby="milk-dialog-title">
+          <form id="milk-form">
+            <div class="surface-head"><h2 id="milk-dialog-title">تسجيل حلبة</h2><button id="milk-close" class="small-action" type="button">إغلاق</button></div>
+            <div class="feed-form-fields">
+              <label>الحظيرة<select name="penId" required></select></label>
+              <label>تاريخ الحلب<input name="date" type="date" required></label>
+              <label>الوردية<select name="shift" required><option value="">اختر الوردية</option><option value="morning">صباحية</option><option value="evening">مسائية</option></select></label>
+              <label>طريقة التسجيل<select name="recordingMode"><option value="group">إجمالي الحلبة</option><option value="individual">قياس لكل حيوان</option></select></label>
+              <label>إجمالي المحلوب (لتر)<input name="total" type="number" min="0.001" max="100000" step="0.001" required></label>
+              <fieldset class="milk-roster care-children"><legend>الإناث المختارة للحلبة</legend><p id="milk-roster-status" class="purchases-description" role="status"></p><p id="milk-individual-hint" class="settings-note" hidden>سجّل اللترات لكل رأس، وأدخل صفرًا إذا قست الإنتاج وما كان فيه حليب.</p><button id="milk-select-all" class="pen-qr-button compact-action" type="button" hidden>تحديد الجميع</button><div id="milk-roster-list" class="milk-roster-list"></div></fieldset>
+              <p id="milk-withdrawal-alert" class="feed-alert care-children" role="status" hidden></p>
+              <label id="milk-mode-label" class="care-children" hidden>كيف تعاملت مع الحليب المحظور؟<select name="mode" disabled><option value="">اختر طريقة التعامل</option><option value="separated">فصلته وقست كميته</option><option value="mixed">اختلط بالحليب الآخر</option></select></label>
+              <label id="milk-withdrawal-label" hidden>كمية سحب الدواء المقاسة (لتر)<input name="withdrawal" type="number" min="0.001" max="100000" step="0.001" disabled></label>
+              <label id="milk-other-label">مستبعد لسبب آخر (لتر)<input name="other" type="number" min="0" max="100000" step="0.001" value="0"></label>
+              <label id="milk-reason-label" hidden>سبب الاستبعاد الآخر<input name="otherReason" maxlength="300" disabled></label>
+              <p id="milk-net-preview" class="feed-ration-preview care-children" role="status"></p>
+            </div>
+            <p id="milk-error" class="feed-alert care-error" role="alert" hidden></p>
+            <footer class="feed-form-actions"><button id="milk-save" class="save-pen" type="submit">حفظ الحلبة</button></footer>
+          </form>
+        </dialog>
+        <section id="manure-workspace" class="feed-workspace" aria-labelledby="manure-title" hidden>
+          <header class="page-banner" data-banner-art="production">
+            <div><span class="workspace-kicker">الإنتاج والتقارير</span><h1 id="manure-title">تقدير كمية الروث</h1><p>تقدير يُسجّل تلقائيًا عند تأكيد إتمام عمل إزالة الروث في الحظيرة.</p></div>
+            <div class="page-banner-metrics">
+              <div><span>التقدير على أساس طازج</span><strong id="manure-estimated-fresh">—</strong></div>
+              <div><span>التقدير على أساس جاف</span><strong id="manure-estimated-dry">—</strong></div>
+              <div><span>تقدير دون أساس وزن محدد</span><strong id="manure-estimated-unknown">—</strong></div>
+            </div>
+          </header>
+          <nav class="livestock-tabs feed-tabs production-tabs" aria-label="أقسام الإنتاج">
+            <a href="#production">الحليب</a><a href="#production-manure" class="active" aria-current="page">الروث</a><a href="#production-conversions">التحويل والإنتاج</a><a href="#production-pricing" data-product-pricing-link>تسعير المنتجات</a><a href="#production-animal-pricing" data-animal-pricing-link>تسعير المواشي</a>
+          </nav>
+          <div class="records-filter-card">
+            <div class="surface-head"><h2 id="manure-log-title">تقدير كمية الروث</h2><button id="manure-weigh" type="button" class="pen-qr-button" hidden>تسجيل دفعة موزونة</button></div>
+            <div class="records-filters"><label>الموقع<select id="manure-site"></select></label><label>الشهر<input id="manure-month" type="month"></label></div>
+          </div>
+          <p id="manure-status" class="feed-alert" role="status" hidden></p>
+          <div class="records-list-card">
+            <div class="herd-table-scroll"><table class="herd-table" aria-labelledby="manure-log-title"><thead><tr><th>التاريخ</th><th>الحظيرة</th><th>الصنف</th><th>عدد الرؤوس</th><th>الكمية التقديرية</th><th>أساس الوزن</th><th>أكّدها</th></tr></thead><tbody id="manure-log"></tbody></table></div>
+            <p id="manure-monthly-summary" class="feed-section-note" aria-live="polite"></p>
+          </div>
+          <details id="manure-legacy-records" class="records-list-card manure-legacy-records" hidden>
+            <summary>سجلات الجمع الفعلي</summary>
+            <div class="surface-head"><p id="manure-legacy-stock"></p><button id="manure-use" type="button" class="pen-qr-button" disabled>صرف من الرصيد</button></div>
+            <div class="herd-table-scroll"><table class="herd-table" aria-label="سجلات الجمع الفعلي"><thead><tr><th>التاريخ</th><th>الحظائر</th><th>الصنف</th><th>الحالة</th><th>الوزن الفعلي</th><th>الوجهة</th></tr></thead><tbody id="manure-actual-log"></tbody></table></div>
+            <div id="manure-movements-card" hidden>
+              <div class="surface-head"><h2 id="manure-movements-title">آخر حركات صرف الروث</h2></div>
+              <div class="herd-table-scroll"><table class="herd-table" aria-labelledby="manure-movements-title"><thead><tr><th>تاريخ الجمع</th><th>الحالة</th><th>الكمية المصروفة</th><th>الوجهة</th><th>وقت التسجيل</th></tr></thead><tbody id="manure-movements"></tbody></table></div>
+            </div>
+          </details>
+        </section>
+        <section id="conversion-workspace" class="feed-workspace" aria-labelledby="conversion-title" hidden>
+          <header class="page-banner" data-banner-art="production"><div><span class="workspace-kicker">الإنتاج والتقارير</span><h1 id="conversion-title">التحويل والإنتاج</h1><p>سجّل المواد المستخدمة والناتج الفعلي وتابع رصيد المنتجات في كل موقع.</p></div></header>
+          <nav class="livestock-tabs feed-tabs production-tabs" aria-label="أقسام الإنتاج"><a href="#production">الحليب</a><a href="#production-manure">الروث</a><a href="#production-conversions" class="active" aria-current="page">التحويل والإنتاج</a><a href="#production-pricing" data-product-pricing-link>تسعير المنتجات</a><a href="#production-animal-pricing" data-animal-pricing-link>تسعير المواشي</a></nav>
+          <div class="records-filter-card">
+            <div class="surface-head"><h2>عمليات التحويل</h2><div class="pens-head-actions"><button id="conversion-new" type="button" class="pen-qr-button pen-add-button" disabled><svg aria-hidden="true"><use href="#i-plus"/></svg> تسجيل تحويل</button></div></div>
+            <div class="records-filters"><label>الموقع<select id="conversion-site"></select></label></div>
+          </div>
+          <p id="conversion-status" class="feed-alert" role="status" hidden></p>
+          <div class="records-list-card">
+            <div class="surface-head"><h2 id="conversion-stock-title">مخزون المنتجات</h2></div>
+            <div class="herd-table-scroll"><table class="herd-table" aria-labelledby="conversion-stock-title"><thead><tr><th>المنتج</th><th>الصنف المصدر</th><th>الوحدة / التعبئة</th><th>الرصيد المتاح</th><th>موقوف للمراجعة</th><th>منتهي الصلاحية</th><th>السعر</th><th>الإجراءات</th></tr></thead><tbody id="conversion-stock"></tbody></table></div>
+          </div>
+          <div class="records-filter-card">
+            <div class="surface-head"><h2 id="conversion-movements-title">تقرير حركة المنتجات</h2></div>
+            <div class="records-filters"><label>نوع الحركة<select id="conversion-movement-kind"><option value="">كل الحركات</option><option value="spoilage">التالف</option><option value="use">الاستهلاك الداخلي</option><option value="correction">تصحيح الكميات</option><option value="repack">إعادة التعبئة</option></select></label></div>
+            <div class="herd-table-scroll"><table class="herd-table" aria-labelledby="conversion-movements-title"><thead><tr><th>التاريخ والتوقيت</th><th>المنتج / الدفعة</th><th>نوع الحركة</th><th>الكمية</th><th>السبب</th><th>سجّلها</th><th>الحالة / الاعتماد</th><th>الإجراءات</th></tr></thead><tbody id="conversion-movements"></tbody></table></div>
+            <p class="feed-section-note">آخر 200 حركة من كل نوع في الموقع المحدد. التالف والاستهلاك الداخلي لا يُسجلان كمبيعات، وطلب التصحيح لا يغيّر الرصيد قبل الاعتماد.</p>
+          </div>
+          <div class="records-list-card">
+            <div class="surface-head"><h2 id="conversion-log-title">آخر عمليات التحويل</h2></div>
+            <div class="herd-table-scroll"><table class="herd-table" aria-labelledby="conversion-log-title"><thead><tr><th>رقم العملية</th><th>التاريخ</th><th>الصنف</th><th>المواد المستخدمة</th><th>المنتجات الناتجة</th><th>سجّلها</th><th>الإجراءات</th></tr></thead><tbody id="conversion-log"></tbody></table></div>
+          </div>
+        </section>
+        <section id="pricing-workspace" class="feed-workspace" aria-labelledby="pricing-title" hidden>
+          <header class="page-banner" data-banner-art="production">
+            <div><span class="workspace-kicker">الإنتاج والتقارير</span><h1 id="pricing-title">تسعير المنتجات</h1><p>حدّد سعر بيع كل منتج وحجم عبوة من مكان واحد.</p></div>
+            <div class="page-banner-metrics"><div><span>المنتجات المعرّفة</span><strong id="pricing-total">—</strong></div><div><span>بسعر بيع</span><strong id="pricing-ready">—</strong></div><div><span>تحتاج تسعيرًا</span><strong id="pricing-missing">—</strong></div></div>
+          </header>
+          <nav class="livestock-tabs feed-tabs production-tabs" aria-label="أقسام الإنتاج"><a href="#production">الحليب</a><a href="#production-manure">الروث</a><a href="#production-conversions">التحويل والإنتاج</a><a href="#production-pricing" data-product-pricing-link class="active" aria-current="page">تسعير المنتجات</a><a href="#production-animal-pricing" data-animal-pricing-link>تسعير المواشي</a></nav>
+          <div class="records-filter-card">
+            <div class="surface-head"><div><span class="section-kicker">أسعار البيع</span><h2 id="pricing-table-title">منتجات المزرعة</h2></div><button id="pricing-refresh" type="button" class="pen-qr-button">تحديث القائمة</button></div>
+            <div class="records-filters"><label>البحث في المنتجات<input id="pricing-search" type="search" placeholder="اسم المنتج"></label><label>الصنف المصدر<select id="pricing-species"><option value="">كل الأصناف</option><option value="sheep">الضأن</option><option value="goat">الماعز</option><option value="cattle">البقر</option><option value="camel">الجمال</option><option value="mixed">جمع مشترك</option></select></label></div>
+          </div>
+          <p id="pricing-status" class="feed-alert" role="status" hidden></p>
+          <div class="records-list-card">
+            <div class="herd-table-scroll"><table class="herd-table" aria-labelledby="pricing-table-title"><thead><tr><th>المنتج</th><th>الصنف المصدر</th><th>الوحدة / التعبئة</th><th>سعر البيع</th><th>الإجراءات</th></tr></thead><tbody id="pricing-rows"></tbody></table></div>
+            <p class="feed-section-note">السعر بعملة المزرعة، للعبوة الواحدة أو وحدة القياس الموضّحة. يُستخدم في المبيعات الجديدة؛ الحجوزات والفواتير السابقة تحتفظ بالسعر المتفق عليه. يظهر المنتج في منفذ البيع عند توفر رصيد صالح وسعر أكبر من صفر.</p>
+          </div>
+        </section>
+        <section id="animal-pricing-workspace" class="feed-workspace" aria-labelledby="animal-pricing-title" hidden>
+          <header class="page-banner" data-banner-art="production">
+            <div><span class="workspace-kicker">الإنتاج والتقارير</span><h1 id="animal-pricing-title">تسعير المواشي</h1><p>حدّد المواشي للبيع وسعر كل رأس، ثم احفظ التغييرات مرة واحدة.</p></div>
+            <div class="page-banner-metrics"><div><span>المواشي في الموقع</span><strong id="animal-sale-total">—</strong></div><div><span>محددة للبيع</span><strong id="animal-sale-listed">—</strong></div><div><span>غير محددة للبيع</span><strong id="animal-sale-unlisted">—</strong></div></div>
+          </header>
+          <nav class="livestock-tabs feed-tabs production-tabs" aria-label="أقسام الإنتاج"><a href="#production">الحليب</a><a href="#production-manure">الروث</a><a href="#production-conversions">التحويل والإنتاج</a><a href="#production-pricing" data-product-pricing-link>تسعير المنتجات</a><a href="#production-animal-pricing" data-animal-pricing-link class="active" aria-current="page">تسعير المواشي</a></nav>
+          <div class="records-filter-card">
+            <div class="surface-head"><h2 id="animal-sale-title">اختيار المواشي للبيع</h2><div class="pens-head-actions"><span id="animal-sale-unsaved" class="purchases-description" role="status"></span><button id="animal-sale-refresh" type="button" class="pen-qr-button">تحديث القائمة</button><button id="animal-sale-save" type="button" class="pen-qr-button pen-add-button" disabled>حفظ التغييرات</button></div></div>
+            <fieldset id="animal-sale-controls" class="animal-sale-controls">
+              <div class="records-filters"><label>الموقع<select id="animal-sale-site"></select></label><label>البحث في المواشي<input id="animal-sale-search" type="search" placeholder="الكود أو الصنف أو السلالة"></label></div>
+              <div class="herd-table-scroll animal-sale-table-scroll"><table class="herd-table" aria-labelledby="animal-sale-title"><thead><tr><th>للبيع</th><th>الكود</th><th>الصنف</th><th>الجنس</th><th>السلالة</th><th>العمر</th><th>الوزن</th><th id="animal-sale-price-title">سعر الرأس</th></tr></thead><tbody id="animal-sale-rows"></tbody></table></div>
+            </fieldset>
+            <p class="feed-section-note">حدّد «للبيع» وأدخل السعر. يظهر في منفذ البيع المحدد بسعر فقط؛ القيود الصحية والحجوزات تمنع إتاحته حتى تزول. إلغاء التحديد يخفيه من المتاح دون إخراجه من القطيع.</p>
+          </div>
+          <p id="animal-sale-status" class="feed-alert" role="status" hidden></p>
+        </section>
+        <dialog id="conversion-dialog" class="feed-dialog conversion-dialog" aria-labelledby="conversion-dialog-title">
+          <form id="conversion-form">
+            <div class="surface-head"><h2 id="conversion-dialog-title">تسجيل تحويل</h2><button id="conversion-close" type="button" class="small-action">إغلاق</button></div>
+            <div class="feed-form-fields">
+              <label>نوع العملية<select name="kind" required><option value="milk">الحليب ومشتقاته</option><option value="slaughter">ذبح وإنتاج اللحم</option><option value="manure">تحويل الروث إلى سماد</option></select></label>
+              <label>تاريخ التنفيذ<input name="date" type="date" required></label>
+              <label>الموقع<select name="siteId" required></select></label>
+              <label>الصنف المصدر<select name="species" required><option value="">اختر الصنف</option><option value="sheep">الضأن</option><option value="goat">الماعز</option><option value="cattle">البقر</option><option value="camel">الجمال</option><option value="mixed" hidden disabled>جمع مشترك</option></select></label>
+              <fieldset class="milk-roster care-children"><legend>المواد المستخدمة</legend><p id="conversion-input-status" class="purchases-description" role="status"></p><div id="conversion-inputs"></div></fieldset>
+              <fieldset class="milk-roster care-children"><legend>مواد مشتراة إضافية (اختياري)</legend><div id="conversion-materials"></div><button id="conversion-add-material" type="button" class="pen-qr-button compact-action">إضافة مادة من المخزون</button></fieldset>
+              <fieldset class="milk-roster care-children"><legend>المنتجات الناتجة</legend><div id="conversion-outputs"></div><button id="conversion-add-output" type="button" class="pen-qr-button compact-action">إضافة منتج ناتج</button></fieldset>
+              <label>كمية الفاقد (اختياري)<input name="lossQuantity" type="number" min="0.001" max="1000000" step="0.001"></label>
+              <label>وحدة الفاقد<select name="lossUnit"><option value="">اختر الوحدة</option><option value="kg">كجم</option><option value="g">جرام</option><option value="l">لتر</option><option value="ml">مل</option></select></label>
+              <label class="care-children">سبب الفاقد<textarea name="lossReason" maxlength="200" rows="2"></textarea></label>
+              <label class="care-children">ملاحظات (اختياري)<textarea name="notes" maxlength="500" rows="2"></textarea></label>
+            </div>
+            <p id="conversion-error" class="feed-alert care-error" role="alert" hidden></p>
+            <footer class="feed-form-actions"><button id="conversion-save" type="submit" class="save-pen">تأكيد التحويل وتحديث المخزون</button></footer>
+          </form>
+        </dialog>
+        <section id="care-workspace" class="feed-workspace" aria-labelledby="care-title" hidden>
+          <header class="page-banner" data-banner-art="care">
+            <div><span class="workspace-kicker">سجل الحيوان</span><h1 id="care-title">الصحة والتكاثر</h1><p>تابع الحالة الصحية وسجل التلقيح والفحوص والولادات.</p></div>
+          </header>
+          <div id="care-vet-banner" class="care-vet-banner" role="status" hidden>
+            <div class="care-vet-banner-copy">
+              <strong id="care-vet-banner-title">زيارة بيطرية مؤقتة</strong>
+              <p id="care-vet-banner-detail"></p>
+            </div>
+            <button id="care-vet-scan-btn" type="button" class="pen-qr-button care-vet-scan-btn"><svg aria-hidden="true"><use href="#i-field-scan"/></svg><span>مسح رمز QR للحيوان</span></button>
+          </div>
+          <nav class="livestock-tabs feed-tabs care-tabs" aria-label="الصحة والتكاثر">
+            <a id="care-vaccinations-tab" href="#vaccinations"><svg aria-hidden="true"><use href="#i-shield"/></svg> التطعيمات</a>
+            <a id="care-reproduction-tab" href="#reproduction"><svg aria-hidden="true"><use href="#i-use-pregnant"/></svg> التكاثر</a>
+            <a id="care-health-tab" href="#health"><svg aria-hidden="true"><use href="#i-health"/></svg> الصحة</a>
+            <a id="care-deaths-tab" href="#deaths" hidden><svg aria-hidden="true"><use href="#i-death"/></svg> سجل النفوق</a>
+          </nav>
+          <div id="care-records-panel" hidden>
+            <section id="care-kpis" class="care-kpi-grid" aria-label="ملخص المؤشرات" hidden></section>
+            <div class="records-filter-card care-filter-card">
+              <div class="surface-head care-filter-head">
+                <div class="care-title-group">
+                  <h2 id="care-tab-title">السجل الصحي</h2>
+                  <span id="care-result-count" class="care-result-count" hidden></span>
+                </div>
+                <div class="pens-head-actions">
+                  <button id="birth-calendar-button" type="button" class="pen-qr-button care-head-btn" hidden><svg aria-hidden="true"><use href="#i-clock"/></svg><span>تقويم الولادات</span></button>
+                  <button id="mating-programs-button" type="button" class="pen-qr-button care-head-btn" hidden><svg aria-hidden="true"><use href="#i-use-mating"/></svg><span>برامج التزاوج</span></button>
+                </div>
+              </div>
+              <div class="records-filters care-filters">
+                <label>بحث في السجل<input id="care-search" type="search" placeholder="كود الحيوان أو الحظيرة أو الموقع"></label>
+                <label>تصفية المجموعة<select id="care-group"></select></label>
+              </div>
+            </div>
+            <p id="care-status" class="feed-alert" role="status" hidden></p>
+            <dialog id="care-dossier" class="care-dossier care-dossier-dialog" aria-live="polite">
+              <div id="care-summary" class="care-controls care-dossier-head"></div>
+              <div id="care-actions" class="care-controls care-dossier-actions"></div>
+              <div id="care-log" class="care-timeline"></div>
+            </dialog>
+            <div class="records-list-card care-table-card">
+              <div class="herd-table-scroll care-table-scroll">
+                <table id="care-table" class="herd-table" aria-labelledby="care-tab-title">
+                  <thead><tr id="care-table-head"></tr></thead>
+                  <tbody id="care-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <section id="care-stage-reviews" class="surface care-stage-reviews" hidden></section>
+          </div>
+          <section id="death-records-panel" aria-labelledby="death-records-title" hidden>
+            <div class="records-filter-card care-filter-card">
+              <div class="surface-head care-filter-head">
+                <div class="care-title-group">
+                  <h2 id="death-records-title" tabindex="-1">سجل النفوق</h2>
+                  <span id="death-records-count" class="care-result-count" hidden></span>
+                </div>
+                <p class="care-death-subtitle">توثيق حالات النفوق المسجّلة مع سجل التصحيحات والمراجعة.</p>
+              </div>
+            </div>
+            <p id="death-records-status" class="care-event records-list-card" role="status" hidden></p>
+            <div id="death-records-list"></div>
+          </section>
+        </section>
+        <dialog id="animal-placement-dialog" class="feed-dialog" aria-labelledby="animal-placement-title">
+          <form id="animal-placement-form">
+            <div class="surface-head"><div><span class="section-kicker">سجل القطيع</span><h2 id="animal-placement-title">تغيير الاستخدام أو الحظيرة</h2><p id="animal-placement-identity" class="purchases-description"></p></div><button id="animal-placement-close" class="small-action" type="button">إغلاق</button></div>
+            <div class="feed-form-fields">
+              <label>الاستخدام الحالي<select name="primaryUseCode" required></select></label>
+              <label>الحظيرة الحالية<select name="penId"></select></label>
+            </div>
+            <div id="animal-placement-weaning" class="purchase-extra-action" hidden></div>
+            <p id="animal-placement-message" class="feed-alert care-error" role="alert" hidden></p>
+            <footer class="feed-form-actions">
+              <button class="save-pen" type="submit">حفظ التغيير</button>
+              <button id="animal-placement-profile" class="settings-cancel" type="button" hidden>تعديل بقية البيانات</button>
+            </footer>
+          </form>
+        </dialog>
+        <dialog id="care-dialog" class="feed-dialog" aria-labelledby="care-dialog-title">
+          <form id="care-form">
+            <div class="surface-head"><h2 id="care-dialog-title"></h2><button id="care-close" class="small-action" type="button">إغلاق</button></div>
+            <div id="care-fields" class="feed-form-fields"></div>
+            <p id="care-error" class="feed-alert care-error" role="alert" hidden></p>
+            <footer class="feed-form-actions"><button id="care-save" class="save-pen" type="submit">حفظ السجل</button></footer>
+          </form>
+        </dialog>
+        <section id="purchases-workspace" class="feed-workspace" aria-labelledby="purchases-title" hidden>
+          <header class="page-banner" data-banner-art="purchases">
+            <div>
+              <span class="workspace-kicker">توريد المزرعة</span>
+              <h1 id="purchases-title">الموردون والمشتريات</h1>
+              <p>بيانات الموردين، دليل المواد، ومتابعة الطلبات والاستلام في مكان واحد.</p>
+            </div>
+          </header>
+          <nav class="livestock-tabs feed-tabs purchases-tabs" aria-label="أقسام الموردين والمشتريات">
+            <a href="#purchases" data-purchases-tab="purchases" class="active" aria-current="page"><svg aria-hidden="true"><use href="#i-users"/></svg> الموردون</a>
+            <a href="#purchases-materials" data-purchases-tab="purchases-materials"><svg aria-hidden="true"><use href="#i-feed"/></svg> دليل المواد</a>
+            <a href="#purchases-orders" data-purchases-tab="purchases-orders"><svg aria-hidden="true"><use href="#i-clipboard"/></svg> الشراء والاستلام</a>
+          </nav>
+          <p id="purchases-feed-alert" class="feed-alert" role="status" hidden></p>
+          <section class="records-filter-card" data-purchases-panel="purchases" aria-labelledby="purchases-suppliers-title">
+            <div class="surface-head">
+              <div><span class="section-kicker">جهات التوريد</span><h2 id="purchases-suppliers-title">سجل الموردين</h2></div>
+              <button id="purchase-new-supplier" class="pen-qr-button pen-add-button" type="button">+ إضافة مورد</button>
+            </div>
+            <div id="purchase-supplier-list" class="purchases-content"></div>
+          </section>
+          <section class="purchase-material-panel" data-purchases-panel="purchases-materials" aria-labelledby="purchases-materials-title" hidden>
+            <div class="records-filter-card">
+              <div class="surface-head">
+                <div><span class="section-kicker">تعريف الأصناف</span><h2 id="purchases-materials-title">دليل المواد</h2></div>
+                <div class="pens-head-actions">
+                  <span id="purchase-material-count" class="date-pill" aria-live="polite"></span>
+                  <button id="purchase-new-material" class="pen-qr-button pen-add-button" type="button">+ تعريف مادة</button>
+                </div>
+              </div>
+              <div class="records-filters records-filters--three">
+                <label>بحث في المواد<input id="purchase-material-search" type="search" placeholder="اسم المادة أو العبوة"></label>
+                <label>التصنيف<select id="purchase-material-category"><option value="">كل التصنيفات</option></select></label>
+                <label>عبوة الشراء<select id="purchase-material-package"><option value="">كل العبوات</option></select></label>
+              </div>
+            </div>
+            <div class="records-list-card">
+              <div class="herd-table-scroll">
+                <table class="herd-table">
+                  <thead><tr><th>اسم المادة</th><th>التصنيف</th><th>عبوة الشراء</th><th>المحتوى لكل عبوة</th><th>السعر المرجعي</th><th>حد تنبيه المخزون</th><th>الصلاحية</th><th>الإجراءات</th></tr></thead>
+                  <tbody id="purchase-material-list"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+          <section class="records-filter-card" data-purchases-panel="purchases-orders" aria-labelledby="purchases-orders-title" hidden>
+            <div class="surface-head">
+              <div><span class="section-kicker">متابعة التوريد</span><h2 id="purchases-orders-title">أوامر الشراء والاستلام</h2></div>
+              <div class="pens-head-actions">
+                <button id="feed-new-batch" class="pen-qr-button compact-action" type="button">إضافة رصيد افتتاحي</button>
+                <button id="purchase-new-order" class="pen-qr-button pen-add-button" type="button">+ إنشاء طلب شراء</button>
+              </div>
+            </div>
+            <div class="herd-table-scroll">
+              <table class="herd-table" aria-labelledby="purchases-orders-title">
+                <thead><tr><th>رقم الطلب</th><th>اسم المورد</th><th>التاريخ</th><th title="القيمة المرجعية للكميات المطلوبة">قيمة الطلب</th><th>حالة الطلب</th><th>الإجراءات</th></tr></thead>
+                <tbody id="purchase-order-list"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+        <dialog id="purchase-dialog" class="feed-dialog feed-ration-dialog" aria-labelledby="purchase-dialog-title">
+          <form id="purchase-form">
+            <div class="surface-head"><h2 id="purchase-dialog-title"></h2><button id="purchase-close" class="small-action" type="button">إغلاق</button></div>
+            <div id="purchase-fields"></div>
+            <footer class="feed-form-actions">
+              <button id="purchase-save" class="save-pen" type="submit">حفظ</button>
+              <button id="purchase-cancel" class="settings-cancel" type="button">إلغاء</button>
+              <p id="purchase-error" class="feed-batch-error" role="alert" hidden></p>
+            </footer>
+          </form>
+        </dialog>
+        <dialog id="feed-batch-dialog" class="feed-dialog"><form id="feed-batch-form"><div class="surface-head"><div><span class="section-kicker">سجل الأعلاف</span><h2 id="feed-batch-title">تسجيل استلام أو رصيد افتتاحي</h2></div><button class="small-action" type="button" data-feed-close>إغلاق</button></div><div class="feed-form-fields"><label>الموقع <b>*</b><select name="siteId" required></select></label><label>العلف <b>*</b><select name="itemId" required></select></label><label>نوع الإدخال <b>*</b><select name="source"><option value="opening">رصيد افتتاحي</option><option value="received">استلام</option></select></label><label>الكمية المقبولة · كجم <b>*</b><input name="quantityKg" type="number" min="0.001" step="0.001" required></label><label>تكلفة الكيلو · درهم <b>*</b><input name="unitCostAedPerKg" type="text" inputmode="decimal" dir="ltr" pattern="[0-9٠-٩۰-۹]+([.,٫،][0-9٠-٩۰-۹]{1,2})?" maxlength="10" placeholder="1.50" title="أدخل تكلفة برقم عشري حتى منزلتين، مثل 1.5" required></label><label>رقم الدفعة <small>اختياري</small><input name="lotCode" maxlength="80"></label><label>تاريخ الانتهاء <small>اختياري</small><input name="expiresOn" type="date"></label></div><footer class="feed-form-actions"><p id="feed-batch-error" class="feed-batch-error" role="alert" hidden></p><button id="feed-batch-save" class="save-pen" type="submit">حفظ السجل</button><button class="settings-cancel" type="button" data-feed-close>إلغاء</button></footer></form></dialog>
+        <dialog id="feed-ration-dialog" class="feed-dialog feed-ration-dialog"><form id="feed-ration-form"><div class="surface-head"><div><span class="section-kicker">برنامج تغذية</span><h2 id="feed-ration-dialog-title">حصة غذائية جديدة</h2></div><button class="small-action" type="button" data-feed-close>إغلاق</button></div><div class="feed-form-fields"><div id="feed-ration-pen-picker" class="feed-ration-pen-picker">
+  <span id="feed-ration-pen-label">الحظائر <b>*</b></span>
+  <button id="feed-ration-pen-trigger" class="pen-use-trigger" type="button" aria-expanded="false" aria-controls="feed-ration-pen-options" aria-labelledby="feed-ration-pen-label feed-ration-pen-selection" aria-describedby="feed-ration-pen-error"><span id="feed-ration-pen-selection">اختر الحظائر</span></button>
+  <div id="feed-ration-pen-options" class="pen-use-menu" role="group" aria-labelledby="feed-ration-pen-label" hidden></div>
+  <p id="feed-ration-pen-error" role="alert" hidden></p>
+</div><label>اسم الحصة <b>*</b><input name="name" minlength="2" maxlength="120" required placeholder="مثال: حصة الصباح"></label><label>طريقة التقديم <b>*</b><select name="method"><option value="separate">مكونات منفصلة</option><option value="tmr">عليقة مختلطة TMR</option></select></label><label>الجنس <b>*</b><select name="sexScope"><option value="all">الكل</option><option value="female">الإناث</option><option value="male">الذكور</option></select></label><label>الاستخدام <b>*</b><select name="useCode"><option value="all">كل الاستخدامات</option><option value="pregnant">الحوامل</option><option value="sires">الفحول</option><option value="newborn">المواليد</option><option value="mating">التزاوج</option><option value="medical_isolation">العزل الطبي</option><option value="arrival_isolation">عزل الاستقبال</option><option value="fattening">التسمين</option><option value="lactation">الإرضاع</option><option value="growth">النمو</option><option value="rest">الراحة</option><option value="mating_preparation">الإعداد للتزاوج</option></select></label><label>تبدأ من <b>*</b><input name="startOn" type="date" required></label><label>حتى <small>اختياري</small><input name="endOn" type="date"></label></div><div class="feed-form-subhead"><strong>مواعيد التقديم اليومية</strong><small>موعد واحد إلى ثلاثة، والكمية نفسها في كل موعد.</small></div><div class="feed-time-grid"><label>الموعد الأول <b>*</b><input name="time1" type="time" required value="07:00"></label><label>الموعد الثاني<input name="time2" type="time"></label><label>الموعد الثالث<input name="time3" type="time"></label></div><div class="feed-form-subhead"><strong>مكونات الحصة بالجرام لكل رأس في الموعد الواحد</strong><button id="feed-add-component" class="pen-qr-button compact-action" type="button">+ مكون</button></div><div id="feed-components" class="feed-components"></div><section id="feed-transition-box" class="feed-transition-box" aria-live="polite" hidden><div id="feed-transition-warning" class="feed-transition-warning" hidden><div class="feed-transition-warning-head"><span class="feed-transition-warn-badge">تنبيه تغيير العلف المفاجئ</span><strong id="feed-transition-warning-title">انتبه! تم رصد تغيير كبير في تركيبة أو كمية العلف</strong></div><p id="feed-transition-warning-copy" class="feed-transition-warning-copy">التغيير المفاجئ في العلف يربك ميكروبات الكرش وقد يسبب حموضة الكرش أو التخمة أو الإسهال أو التسمم المعوي. يُنصح بالانتقال التدريجي خلال 7 إلى 14 يومًا.</p><p id="feed-transition-diff" class="feed-transition-diff"></p></div><div class="feed-transition-controls"><label class="feed-transition-toggle"><input id="feed-transition-enabled" type="checkbox"><span>تفعيل خطة التدرّج الغذائي التلقائية وحفظها مع الحصة</span></label><div id="feed-transition-options" class="feed-transition-options" hidden><div class="feed-transition-days" role="radiogroup" aria-label="مدة خطة التدرّج الغذائي"><button type="button" class="feed-days-chip" data-transition-days="7" aria-pressed="false">7 أيام</button><button type="button" class="feed-days-chip is-active" data-transition-days="10" aria-pressed="true">10 أيام (موصى به)</button><button type="button" class="feed-days-chip" data-transition-days="14" aria-pressed="false">14 يومًا</button></div><div id="feed-transition-preview" class="feed-transition-preview"></div></div></div></section><label class="feed-instructions">تعليمات التحضير <small>اختياري</small><textarea name="instructions" maxlength="1000" rows="3" placeholder="توجيهات العامل أو الانتقال التدريجي"></textarea></label><footer class="feed-form-actions"><button class="save-pen" type="submit">حفظ الحصة</button><button class="settings-cancel" type="button" data-feed-close>إلغاء</button></footer></form></dialog>
+        <dialog id="feed-transition-dialog" class="feed-dialog feed-transition-dialog" aria-labelledby="feed-transition-dialog-title">
+          <div class="surface-head">
+            <div><span class="section-kicker">وقاية القطيع من التخمة وحموضة الكرش</span><h2 id="feed-transition-dialog-title">جدول التدرّج الغذائي</h2></div>
+            <button class="small-action" type="button" data-feed-close>إغلاق</button>
+          </div>
+          <div id="feed-transition-dialog-body" class="feed-transition-dialog-body"></div>
+          <footer class="feed-form-actions"><button class="save-pen" type="button" data-feed-close>إغلاق</button></footer>
+        </dialog>
+        <section id="finance-workspace" class="feed-workspace" aria-labelledby="finance-title" hidden>
+          <header id="finance-banner" class="page-banner" data-banner-art="finance"><div><h1 id="finance-title">المصروفات والتقارير</h1></div></header>
+          <section id="finance-executive-strip" class="surface finance-executive-strip" aria-label="الملخص المالي السريع" hidden></section>
+          <nav id="finance-tabs" class="livestock-tabs feed-tabs" aria-label="المصروفات والتقارير">
+            <a id="finance-expenses-tab" href="#finance" class="active" aria-current="page">المصروفات</a>
+            <a id="finance-reports-tab" href="#finance-reports">تقارير</a>
+          </nav>
+          <section id="finance-expenses-panel" class="finance-panel" aria-labelledby="finance-expenses-title">
+            <div class="records-filter-card">
+              <div class="surface-head"><h2 id="finance-expenses-title">سجل المصروفات</h2><div class="finance-head-actions"><button id="finance-recurring-expenses" type="button" class="pen-qr-button" hidden disabled>المصروفات المتكررة</button><button id="finance-add-expense" type="button" class="pen-qr-button" disabled>إضافة مصروف</button></div></div>
+              <form id="finance-filters" class="records-filters records-filters--three">
+                <label>الموقع<select name="site" required></select></label><label>من<input type="date" name="from" required></label><label>إلى<input type="date" name="to" required></label>
+                <button class="save-pen records-filter-submit" type="submit">عرض السجل</button>
+              </form>
+              <p id="finance-message" role="status" class="settings-note"></p>
+            </div>
+            <div class="surface" id="finance-expense-results" hidden>
+              <div class="herd-table-scroll"><table class="herd-table" aria-labelledby="finance-expenses-title"><thead><tr><th scope="col">التاريخ</th><th scope="col">الفئة</th><th scope="col">النوع</th><th scope="col">الوصف</th><th scope="col">المبلغ</th></tr></thead><tbody id="finance-expenses"></tbody></table></div>
+              <p id="finance-no-expenses" class="settings-note" hidden>لا توجد مصروفات مسجّلة في الفترة.</p>
+            </div>
+          </section>
+          <section id="finance-reports-panel" class="finance-panel" aria-labelledby="finance-reports-title" hidden>
+            <h2 id="finance-reports-title" tabindex="-1">التقارير</h2>
+            <div id="farm-report-catalog" class="farm-report-catalog"></div>
+          </section>
+          <section id="finance-report-detail" class="finance-panel" aria-labelledby="finance-report-title" hidden>
+            <header class="farm-report-detail-head">
+              <h2 id="finance-report-title" tabindex="-1"></h2>
+              <a class="pen-qr-button farm-report-back" href="#finance-reports">
+                <svg aria-hidden="true"><use href="#i-arrow"/></svg>العودة إلى التقارير
+              </a>
+            </header>
+            <div class="records-filter-card">
+              <form id="finance-report-filters" class="records-filters records-filters--three">
+                <label>الموقع<select name="site" required></select></label><label>من<input type="date" name="from" required></label><label>إلى<input type="date" name="to" required></label>
+                <div class="finance-report-actions">
+                  <button class="save-pen" type="submit" value="view">عرض التقرير</button>
+                  <div id="finance-report-downloads" class="farm-report-downloads"></div>
+                </div>
+              </form>
+              <p id="finance-report-message" role="status" class="settings-note"></p>
+            </div>
+            <div id="finance-report-results" class="farm-report-results" hidden></div>
+          </section>
+        </section>
+        <p id="overview-note" class="preview-note">تظهر القراءات الجديدة هنا عند تسجيل العمليات في أقسام المزرعة.</p>
+      </div>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="أقسام المزرعة على الجوال" hidden>
+    <div class="mobile-nav-shade" aria-hidden="true" hidden></div>
+    <div class="mobile-nav-bar">
+      <a id="mobile-overview-nav" class="mobile-item mobile-tab" href="#overview" aria-current="page"><svg aria-hidden="true"><use href="#i-nav-home"/></svg><span>نظرة<br>عامة</span></a>
+      <div class="mobile-nav-group">
+        <button class="mobile-tab" type="button" aria-controls="mobile-daily-menu" aria-expanded="false"><svg aria-hidden="true"><use href="#i-nav-tasks"/></svg><span>القطيع والعمل اليومي</span></button>
+        <div id="mobile-daily-menu" class="mobile-flyout" aria-label="القطيع والعمل اليومي" role="group" hidden>
+          <button id="mobile-pen-nav" class="mobile-item" type="button" aria-label="القطيع والحظائر" title="القطيع والحظائر"><svg aria-hidden="true"><use href="#i-nav-herd"/></svg></button>
+          <a id="mobile-tasks-nav" class="mobile-item" href="#tasks" aria-label="متابعة المهام" title="متابعة المهام" hidden><svg aria-hidden="true"><use href="#i-nav-tasks"/></svg></a>
+          <a id="mobile-care-nav" class="mobile-item" href="#health" aria-label="الصحة والتكاثر" title="الصحة والتكاثر" hidden><svg aria-hidden="true"><use href="#i-nav-care"/></svg></a>
+        </div>
+      </div>
+      <div class="mobile-nav-group">
+        <button class="mobile-tab" type="button" aria-controls="mobile-stock-menu" aria-expanded="false"><svg aria-hidden="true"><use href="#i-nav-feed"/></svg><span>المخزون<br>والإنتاج</span></button>
+        <div id="mobile-stock-menu" class="mobile-flyout" aria-label="المخزون والإنتاج" role="group" hidden>
+          <a id="mobile-feed-nav" class="mobile-item" href="#feed" aria-label="الأعلاف والمخزون" title="الأعلاف والمخزون"><svg aria-hidden="true"><use href="#i-nav-feed"/></svg></a>
+          <a id="mobile-purchases-nav" class="mobile-item" href="#purchases" aria-label="الموردون والمشتريات" title="الموردون والمشتريات" hidden><svg aria-hidden="true"><use href="#i-nav-purchases"/></svg></a>
+          <a id="mobile-milk-nav" class="mobile-item" href="#production" aria-label="الإنتاج" title="الإنتاج" hidden><svg aria-hidden="true"><use href="#i-nav-production"/></svg></a>
+        </div>
+      </div>
+      <div class="mobile-nav-group">
+        <button class="mobile-tab" type="button" aria-controls="mobile-finance-menu" aria-expanded="false"><svg aria-hidden="true"><use href="#i-nav-finance"/></svg><span>البيع<br>والمالية</span></button>
+        <div id="mobile-finance-menu" class="mobile-flyout" aria-label="البيع والمالية" role="group" hidden>
+          <button id="mobile-sales-nav" class="mobile-item" type="button" aria-label="منفذ البيع" title="منفذ البيع" aria-haspopup="dialog" data-open-sales hidden><svg aria-hidden="true"><use href="#i-nav-sales"/></svg></button>
+          <a id="mobile-finance-nav" class="mobile-item" href="#finance" aria-label="المصروفات والتقارير" title="المصروفات والتقارير" hidden><svg aria-hidden="true"><use href="#i-nav-finance"/></svg></a>
+          <a id="mobile-growth-nav" class="mobile-item" href="#growth-report" aria-label="النمو وتكلفة التغذية" title="النمو وتكلفة التغذية" hidden><svg aria-hidden="true"><use href="#i-chart"/></svg></a>
+        </div>
+      </div>
+      <div class="mobile-nav-group">
+        <button class="mobile-tab" type="button" aria-controls="mobile-farm-menu" aria-expanded="false"><svg aria-hidden="true"><use href="#i-settings"/></svg><span>المزرعة<br>والدعم</span></button>
+        <div id="mobile-farm-menu" class="mobile-flyout" aria-label="المزرعة والدعم" role="group" hidden>
+          <button id="mobile-team-nav" class="mobile-item" type="button" aria-label="إعدادات المزرعة" title="إعدادات المزرعة" hidden><svg aria-hidden="true"><use href="#i-settings"/></svg></button>
+          <button id="mobile-farm-support" class="mobile-item" type="button" aria-label="الدعم الفني" title="الدعم الفني" aria-haspopup="dialog" hidden><svg aria-hidden="true"><use href="#i-nav-support"/></svg></button>
+        </div>
+      </div>
+      <button id="mobile-logout" class="mobile-tab mobile-logout" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H4v16h6m1-8h10m-4-4 4 4-4 4"/></svg><span>تسجيل<br>خروج</span></button>
+      <span class="mobile-nav-bubble" aria-hidden="true"><svg><use href="#i-stock-close"/></svg></span>
+    </div>
+  </nav>
+  <dialog id="pen-label-dialog" class="pen-label-dialog pen-sign-dialog" data-orientation="portrait" aria-label="لوحة مدخل الحظيرة A4">
+    <div class="pen-sign-toolbar">
+      <div class="pen-sign-toolbar-title">
+        <strong>لوحة مدخل الحظيرة</strong>
+        <span>جاهزة للطباعة والتعليق · قياس A4</span>
+      </div>
+      <div class="pen-sign-orientation-switch" role="group" aria-label="اتجاه ورقة A4">
+        <button id="pen-sign-portrait" type="button" data-orientation="portrait" aria-pressed="true">A4 عمودي</button>
+        <button id="pen-sign-landscape" type="button" data-orientation="landscape" aria-pressed="false">A4 أفقي</button>
+      </div>
+      <div class="pen-label-actions pen-sign-toolbar-buttons">
+        <button id="close-pen-label" type="button">إغلاق</button>
+        <button id="print-pen-label" type="button">طباعة A4 عمودي</button>
+      </div>
+    </div>
+    <div class="pen-sign-stage">
+      <article class="pen-sign-sheet" data-orientation="portrait">
+        <div class="pen-sign-frame">
+          <header class="pen-sign-header">
+            <div class="pen-sign-brand-copy">
+              <span class="pen-sign-kicker">لوحة مدخل الحظيرة</span>
+              <strong id="label-farm-name"></strong>
+              <span id="label-site" class="pen-sign-site"></span>
+            </div>
+            <div class="pen-sign-logo-plate">
+              <img src="/logo.png" alt="الحظيرة">
+            </div>
+          </header>
+
+          <section class="pen-sign-hero" aria-label="تعريف الحظيرة">
+            <div class="pen-sign-hero-main">
+              <span class="pen-sign-eyebrow">الحظيرة</span>
+              <strong id="label-pen-name"></strong>
+            </div>
+            <div class="pen-sign-code-plate">
+              <span>رمز الحظيرة</span>
+              <strong id="label-pen-code" class="pen-sign-code"></strong>
+            </div>
+          </section>
+
+          <div class="pen-sign-body">
+            <section class="pen-sign-qr" aria-label="رمز المسح السريع">
+              <div class="pen-sign-qr-frame">
+                <span class="pen-sign-qr-corner is-tl" aria-hidden="true"></span>
+                <span class="pen-sign-qr-corner is-tr" aria-hidden="true"></span>
+                <span class="pen-sign-qr-corner is-bl" aria-hidden="true"></span>
+                <span class="pen-sign-qr-corner is-br" aria-hidden="true"></span>
+                <img id="label-qr" alt="رمز QR للحظيرة">
+              </div>
+              <div class="pen-sign-qr-copy">
+                <strong>امسح الرمز لفتح إجراءات الحظيرة</strong>
+                <span>التعليف · النظافة · الجرد · سجل القطيع</span>
+              </div>
+            </section>
+
+            <section class="pen-sign-details" aria-label="بيانات الحظيرة">
+              <div class="pen-sign-facts">
+                <div class="pen-sign-fact">
+                  <span class="pen-sign-fact-heading">الاستخدام</span>
+                  <span class="pen-sign-use-icon"><svg id="label-use-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-use-lactation"/></svg></span>
+                  <strong id="label-use"></strong>
+                </div>
+                <div class="pen-sign-fact">
+                  <span class="pen-sign-fact-heading">الصنف</span>
+                  <span id="label-species-art" class="pen-species-art" aria-hidden="true"><img src="/pen-species.png" alt=""></span>
+                  <strong id="label-species"></strong>
+                </div>
+                <div class="pen-sign-fact">
+                  <span class="pen-sign-fact-heading">الجنس</span>
+                  <span id="label-sex-symbol" class="pen-sex-symbol" aria-hidden="true"></span>
+                  <strong id="label-sex"></strong>
+                </div>
+              </div>
+
+              <dl class="pen-sign-specs">
+                <div>
+                  <dt>المساحة</dt>
+                  <dd id="label-area">—</dd>
+                </div>
+                <div>
+                  <dt>السعة الموصى بها</dt>
+                  <dd id="label-capacity">—</dd>
+                </div>
+                <div>
+                  <dt>التجهيزات</dt>
+                  <dd id="label-equipment">—</dd>
+                </div>
+              </dl>
+            </section>
+          </div>
+
+          <footer class="pen-sign-footer">
+            <span>يُعلّق على مدخل الحظيرة للمتابعة الميدانية السريعة</span>
+            <span id="label-sheet-spec" dir="ltr">A4 · 210 × 297 mm</span>
+          </footer>
+        </div>
+      </article>
+    </div>
+  </dialog>
+  <dialog id="animal-label-dialog" class="pen-label-dialog ear-tag-dialog" aria-labelledby="animal-label-dialog-title">
+    <div class="ear-tag-dialog-head">
+      <div>
+        <span class="section-kicker">ملصق باركود القرط</span>
+        <h2 id="animal-label-dialog-title">معاينة الملصق · <bdi id="animal-label-dialog-code" dir="ltr"></bdi></h2>
+      </div>
+      <button id="close-animal-label" class="small-action" type="button">إغلاق</button>
+    </div>
+    <p id="animal-label-print-notice" class="qr-print-notice" role="status" hidden></p>
+    <div id="ear-tag-preview-stage" class="ear-tag-stage">
+      <div class="ear-tag-assembly">
+        <div class="ear-tag-body">
+          <svg class="ear-tag-silhouette" viewBox="0 0 252 300" aria-hidden="true">
+            <path class="ear-tag-shape" d="M 126 4 C 150 4 164 18 168 42 C 174 68 202 92 234 114 C 246 124 250 138 250 156 L 250 282 C 250 292 242 298 232 298 L 20 298 C 10 298 2 292 2 282 L 2 156 C 2 138 6 124 18 114 C 50 92 78 68 84 42 C 88 18 102 4 126 4 Z"/>
+            <circle class="ear-tag-collar-outer" cx="126" cy="36" r="24"/>
+            <circle class="ear-tag-collar-inner" cx="126" cy="36" r="16"/>
+            <circle class="ear-tag-hole" cx="126" cy="36" r="10.5"/>
+            <line class="ear-tag-crease" x1="60" y1="96" x2="192" y2="96"/>
+          </svg>
+          <div id="ear-tag-sticker-slot" class="ear-tag-sticker-slot"></div>
+        </div>
+        <div class="ear-tag-pin" aria-hidden="true">
+          <svg viewBox="0 0 96 96">
+            <circle class="ear-tag-shape" cx="48" cy="48" r="44"/>
+            <circle class="ear-tag-collar-outer" cx="48" cy="48" r="16"/>
+            <circle class="ear-tag-pin-tip" cx="48" cy="48" r="7"/>
+          </svg>
+        </div>
+      </div>
+      <div class="ear-tag-meta">
+        <span class="ear-tag-spec">مقاس الملصق: <bdi dir="ltr">30 × 30 mm</bdi> · حجم الباركود <bdi dir="ltr">24.5 × 24.5 mm</bdi></span>
+        <div class="ear-tag-color-picker">
+          <span>لون القرط للمعاينة:</span>
+          <div id="ear-tag-color-swatches" class="ear-tag-swatches" role="group" aria-label="لون القرط للمعاينة"></div>
+        </div>
+        <p class="ear-tag-print-hint">تُطبع الورقة كملصق أبيض صافي فقط (الباركود + رقم الرأس) بدون لون القرط.</p>
+      </div>
+    </div>
+    <div class="ear-tag-dialog-actions">
+      <button id="open-batch-from-single" class="ear-tag-btn-ghost" type="button">طباعة مجموعة (A4)</button>
+      <div class="ear-tag-primary-group">
+        <button id="download-animal-label-pdf" class="ear-tag-btn-secondary" type="button" disabled>تحميل PDF</button>
+        <button id="print-animal-label" class="ear-tag-btn-primary" type="button" disabled>طباعة الملصق</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="herd-qr-batch-dialog" class="pen-label-dialog batch-qr-dialog" aria-labelledby="batch-qr-title">
+    <div class="batch-qr-head">
+      <div>
+        <span class="section-kicker">طباعة مجموعة ملصقات QR</span>
+        <h2 id="batch-qr-title">ورقة طباعة A4 (40 ملصق في الصفحة)</h2>
+      </div>
+      <button id="close-herd-qr-batch" class="small-action" type="button">إغلاق</button>
+    </div>
+    <p id="batch-qr-print-notice" class="qr-print-notice" role="status" hidden></p>
+    <div class="batch-qr-body">
+      <aside class="batch-qr-sidebar">
+        <div class="batch-qr-filters">
+          <label>الحظيرة
+            <select id="batch-qr-pen"><option value="all">كل الحظائر</option></select>
+          </label>
+          <label>الصنف
+            <select id="batch-qr-species">
+              <option value="all">كل الأصناف</option>
+              <option value="sheep">الضأن</option>
+              <option value="goat">الماعز</option>
+              <option value="cattle">الأبقار</option>
+              <option value="camel">الإبل</option>
+            </select>
+          </label>
+          <label>بحث بالكود
+            <input id="batch-qr-search" type="search" placeholder="مثال: A-0103">
+          </label>
+        </div>
+        <div class="batch-qr-options">
+          <label>نسخ لكل رأس
+            <select id="batch-qr-copies">
+              <option value="1">نسخة واحدة</option>
+              <option value="2">نسختان (وجهان / احتياطي)</option>
+            </select>
+          </label>
+          <label class="batch-qr-check">
+            <input id="batch-qr-cut-guides" type="checkbox" checked>
+            <span>إظهار خطوط قص خفيفة</span>
+          </label>
+        </div>
+        <div class="batch-qr-select-bar">
+          <button id="batch-qr-select-filtered" type="button">تحديد المعروض</button>
+          <button id="batch-qr-clear-all" type="button">إلغاء التحديد</button>
+        </div>
+        <div id="batch-qr-animal-list" class="batch-qr-animal-list" aria-label="قائمة الحيوانات للطباعة"></div>
+      </aside>
+      <section class="batch-qr-preview-pane">
+        <div class="batch-qr-preview-bar">
+          <strong id="batch-qr-summary"></strong>
+          <div id="batch-qr-preview-pager" class="batch-qr-pager" hidden>
+            <button id="batch-qr-prev-page" type="button">السابق</button>
+            <span id="batch-qr-page-label"></span>
+            <button id="batch-qr-next-page" type="button">التالي</button>
+          </div>
+        </div>
+        <div id="batch-qr-preview-stage" class="batch-qr-preview-stage"></div>
+      </section>
+    </div>
+    <div class="batch-qr-footer">
+      <span class="batch-qr-scale-note">للحصول على مقاس <bdi dir="ltr">30 × 30 mm</bdi> بدقة، اختر <strong>الحجم الفعلي (100%)</strong> عند الطباعة على ورق فينيل/بوليستر A4 مقاوم للماء.</span>
+      <div class="ear-tag-primary-group">
+        <button id="batch-qr-download-pdf" class="ear-tag-btn-secondary" type="button" disabled>تحميل PDF (A4)</button>
+        <button id="batch-qr-print" class="ear-tag-btn-primary" type="button" disabled>طباعة A4</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="settings-map-dialog" class="settings-map-dialog" aria-labelledby="settings-map-title"><div class="settings-map-head"><div><span class="section-kicker">بيانات المزرعة</span><h2 id="settings-map-title">موقع المزرعة على الخريطة</h2><p>حرّك الخريطة أو اضغط على النقطة المطلوبة حتى يصبح الدبوس فوق الموقع.</p></div><button id="settings-map-close" class="settings-cancel" type="button">إغلاق</button></div><div id="settings-map-canvas" class="settings-map-canvas" aria-label="خريطة تحديد موقع المزرعة"><div id="settings-map-tiles" class="settings-map-tiles" tabindex="0" role="application" aria-label="حرّك النقطة بمفاتيح الأسهم أو بالسحب، ثم اضغط اعتماد الموقع"></div><span class="settings-map-pin" aria-hidden="true">●</span><div class="settings-map-zoom"><button id="settings-map-zoom-in" type="button" aria-label="تكبير الخريطة">+</button><button id="settings-map-zoom-out" type="button" aria-label="تصغير الخريطة">−</button></div><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="settings-map-attribution">© OpenStreetMap contributors</a></div><div class="settings-map-footer"><span id="settings-map-coordinates" dir="ltr"></span><div><button id="settings-map-cancel" class="settings-cancel" type="button">إلغاء</button><button id="settings-map-confirm" class="save-pen" type="button">اعتماد الموقع</button></div></div></dialog>
+  <div id="preview-toast" class="preview-toast" role="status" hidden></div>
+  <dialog id="field-pen-scan" class="feed-dialog field-scan-dialog" aria-labelledby="field-pen-title">
+    <div class="surface-head">
+      <h2 id="field-pen-title">مسح رمز الحيوان أو الحظيرة</h2>
+      <button id="close-field-pen-scan" class="small-action" type="button" autofocus>إغلاق</button>
+    </div>
+    <div class="field-scan-view" hidden>
+      <video id="field-pen-video" playsinline muted></video>
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 3H10a7 7 0 0 0-7 7v20m67-27h20a7 7 0 0 1 7 7v20M3 70v20a7 7 0 0 0 7 7h20m67-27v20a7 7 0 0 1-7 7H70"/></svg>
+    </div>
+    <p id="field-pen-message" class="field-scan-message" role="status"></p>
+  </dialog>
+  <dialog id="pen-delete-dialog" class="feed-dialog pen-delete-dialog" aria-labelledby="pen-delete-title" aria-describedby="pen-delete-description">
+    <form id="pen-delete-form">
+      <header class="surface-head"><h2 id="pen-delete-title">حذف الحظيرة؟</h2></header>
+      <div class="pen-delete-content">
+        <p id="pen-delete-name"></p>
+        <p id="pen-delete-description">ستُزال الحظيرة من القائمة وتُلغى مهامها المفتوحة. تبقى سجلاتها السابقة محفوظة.</p>
+        <p id="pen-delete-error" class="feed-alert care-error" role="alert" hidden></p>
+      </div>
+      <footer class="feed-form-actions">
+        <button id="pen-delete-cancel" class="small-action" type="button" autofocus>إلغاء</button>
+        <button id="pen-delete-confirm" class="small-action pen-delete-confirm" type="submit">حذف الحظيرة</button>
+      </footer>
+    </form>
+  </dialog>
+  <dialog id="quick-vet-dialog" class="quick-alert-dialog" aria-labelledby="quick-vet-title">
+    <div class="quick-alert-head quick-alert-head--vet">
+      <div>
+        <span class="quick-alert-kicker">تنبيه صحي · استجابة فورية</span>
+        <h2 id="quick-vet-title">طلب طبيب زائر وتحديد مدة الدخول</h2>
+      </div>
+      <button id="quick-vet-close" class="small-action" type="button">إغلاق</button>
+    </div>
+    <form id="quick-vet-form" class="quick-alert-body">
+      <div class="quick-alert-section">
+        <span class="quick-alert-label">الحالات المرضية المشمولة في الطلب</span>
+        <div id="quick-vet-cases" class="quick-cases-list"></div>
+      </div>
+
+      <div class="quick-alert-section">
+        <div class="quick-alert-label-row">
+          <label for="quick-vet-select" class="quick-alert-label">الطبيب البيطري</label>
+          <button id="quick-vet-new-toggle" class="quick-inline-toggle" type="button">+ إضافة طبيب جديد</button>
+        </div>
+        <select id="quick-vet-select" class="quick-select"></select>
+        <div id="quick-vet-new-fields" class="quick-inline-card" hidden>
+          <label>اسم الطبيب أو العيادة *<input id="quick-vet-new-name" type="text" maxlength="140" placeholder="مثال: د. أحمد السالم — عيادة الريف البيطرية"></label>
+          <div class="quick-inline-two">
+            <label>رقم الجوال / واتساب<input id="quick-vet-new-phone" type="tel" dir="ltr" maxlength="32" placeholder="+971 50 000 0000"></label>
+            <label>البريد الإلكتروني<input id="quick-vet-new-email" type="email" dir="ltr" maxlength="160" placeholder="vet@clinic.com"></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-alert-section quick-access-box">
+        <label id="quick-vet-access-wrap" class="quick-access-toggle">
+          <input id="quick-vet-grant-access" type="checkbox" checked>
+          <span>
+            <strong>منح الطبيب صلاحية دخول مؤقت للنظام</strong>
+            <small>يسمح للطبيب بالاطلاع على السجل الصحي وتسجيل العلاج للرؤوس المحددة فقط.</small>
+          </span>
+        </label>
+        <div id="quick-vet-duration-section" class="quick-duration-block">
+          <span class="quick-alert-label">مدة السماح للطبيب بالدخول للنظام</span>
+          <div class="quick-chips-row" role="group" aria-label="اختر مدة الدخول المؤقت">
+            <button type="button" class="quick-chip" data-vet-days="1">24 ساعة</button>
+            <button type="button" class="quick-chip is-active" data-vet-days="3">3 أيام</button>
+            <button type="button" class="quick-chip" data-vet-days="7">7 أيام</button>
+            <button type="button" class="quick-chip" data-vet-days="14">14 يوم</button>
+            <button type="button" class="quick-chip" data-vet-days="custom">تاريخ مخصص</button>
+          </div>
+          <div id="quick-vet-custom-date-wrap" class="quick-custom-date" hidden>
+            <label>صالح حتى نهاية يوم<input id="quick-vet-custom-date" type="date"></label>
+          </div>
+        </div>
+        <p id="quick-vet-expiry-preview" class="quick-privacy-note"></p>
+      </div>
+
+      <p id="quick-vet-error" class="feed-alert care-error" role="alert" hidden></p>
+      <footer class="quick-alert-footer">
+        <button id="quick-vet-cancel" class="small-action" type="button">إلغاء</button>
+        <button id="quick-vet-submit" class="save-pen quick-submit-vet" type="submit">تأكيد وإرسال الطلب للطبيب</button>
+      </footer>
+    </form>
+
+    <div id="quick-vet-result" class="quick-alert-body quick-result-pane" hidden>
+      <div class="quick-result-banner">
+        <span class="quick-result-check" aria-hidden="true">✓</span>
+        <div>
+          <strong>تم إرسال طلب الطبيب الزائر بنجاح</strong>
+          <p>يمكن للطبيب مراجعة الحالة فوراً عبر البريد الإلكتروني أو رابط الدخول المؤقت أدناه.</p>
+        </div>
+      </div>
+      <dl id="quick-vet-result-summary" class="quick-result-dl"></dl>
+      <div id="quick-vet-result-link-wrap" class="quick-invite-link-box" hidden>
+        <label for="quick-vet-result-link">رابط الدخول المؤقت للطبيب</label>
+        <div class="quick-invite-link-row">
+          <input id="quick-vet-result-link" type="text" readonly dir="ltr">
+          <button id="quick-vet-copy-link" class="small-action" type="button">نسخ الرابط</button>
+        </div>
+      </div>
+      <footer class="quick-alert-footer quick-result-actions">
+        <a id="quick-vet-whatsapp" class="quick-wa-btn" href="#" target="_blank" rel="noopener noreferrer">إرسال عبر واتساب</a>
+        <button id="quick-vet-copy-text" class="small-action" type="button">نسخ نص الطلب</button>
+        <button id="quick-vet-done" class="save-pen" type="button">تم</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog id="quick-feed-order-dialog" class="quick-alert-dialog" aria-labelledby="quick-feed-title">
+    <div class="quick-alert-head quick-alert-head--feed">
+      <div>
+        <span class="quick-alert-kicker">تنبيه أعلاف · طلب فوري</span>
+        <h2 id="quick-feed-title">طلب شراء علف سريع</h2>
+      </div>
+      <button id="quick-feed-close" class="small-action" type="button">إغلاق</button>
+    </div>
+    <form id="quick-feed-order-form" class="quick-alert-body">
+      <div id="quick-feed-context" class="quick-feed-context" hidden></div>
+
+      <div class="quick-inline-two">
+        <label>صنف العلف *
+          <select id="quick-feed-material" class="quick-select" required></select>
+        </label>
+        <label>موقع التسليم *
+          <select id="quick-feed-site" class="quick-select" required></select>
+        </label>
+      </div>
+
+      <div id="quick-feed-pkg-kg-wrap" class="quick-inline-card" hidden>
+        <label>وزن العبوة / الكيس الواحد (كجم)<input id="quick-feed-pkg-kg" type="number" min="1" max="1000" step="1" value="50"></label>
+      </div>
+
+      <div class="quick-alert-section">
+        <label for="quick-feed-qty" class="quick-alert-label">الكمية المطلوبة (عدد العبوات / الأكياس) *</label>
+        <input id="quick-feed-qty" type="number" min="1" max="100000" step="1" required>
+        <div id="quick-feed-qty-presets" class="quick-chips-row" role="group" aria-label="كميات مقترحة"></div>
+        <p id="quick-feed-qty-hint" class="quick-privacy-note"></p>
+      </div>
+
+      <div class="quick-alert-section">
+        <div class="quick-alert-label-row">
+          <label for="quick-feed-supplier" class="quick-alert-label">مورد العلف *</label>
+          <button id="quick-feed-new-sup-toggle" class="quick-inline-toggle" type="button">+ إضافة مورد جديد</button>
+        </div>
+        <select id="quick-feed-supplier" class="quick-select"></select>
+        <div id="quick-feed-new-sup-fields" class="quick-inline-card" hidden>
+          <label>اسم المورد أو الشركة *<input id="quick-feed-new-sup-company" type="text" maxlength="140" placeholder="مثال: شركة الواحة للأعلاف"></label>
+          <div class="quick-inline-two">
+            <label>رقم الجوال / واتساب<input id="quick-feed-new-sup-mobile" type="tel" dir="ltr" maxlength="32" placeholder="+971 50 000 0000"></label>
+            <label>البريد الإلكتروني<input id="quick-feed-new-sup-email" type="email" dir="ltr" maxlength="160" placeholder="orders@supplier.com"></label>
+          </div>
+        </div>
+      </div>
+
+      <p id="quick-feed-error" class="feed-alert care-error" role="alert" hidden></p>
+      <footer class="quick-alert-footer">
+        <button id="quick-feed-cancel" class="small-action" type="button">إلغاء</button>
+        <button id="quick-feed-submit" class="save-pen quick-submit-feed" type="submit">تأكيد وإصدار طلب الشراء</button>
+      </footer>
+    </form>
+
+    <div id="quick-feed-result" class="quick-alert-body quick-result-pane" hidden>
+      <div class="quick-result-banner">
+        <span class="quick-result-check" aria-hidden="true">✓</span>
+        <div>
+          <strong>تم إصدار طلب شراء العلف بنجاح</strong>
+          <p>رقم الطلب الرسمي: <bdi id="quick-feed-result-order-no" dir="ltr"></bdi></p>
+        </div>
+      </div>
+      <dl id="quick-feed-result-summary" class="quick-result-dl"></dl>
+      <footer class="quick-alert-footer quick-result-actions">
+        <a id="quick-feed-result-wa" class="quick-wa-btn" href="#" target="_blank" rel="noopener noreferrer">إرسال عبر واتساب</a>
+        <a id="quick-feed-result-doc" class="small-action" href="#" target="_blank" rel="noopener noreferrer">مستند الطلب</a>
+        <button id="quick-feed-open-purchases" class="small-action" type="button">فتح المشتريات</button>
+        <button id="quick-feed-done" class="save-pen" type="button">تم</button>
+      </footer>
+    </div>
+  </dialog>
+</body>
+</html>

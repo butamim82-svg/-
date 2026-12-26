@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>قبول دعوة الإدارة — الحظيرة</title><link rel="stylesheet" href="/owner-preview.css"><link rel="stylesheet" href="/feed-preview.css"><link rel="stylesheet" href="/platform-admin.css"><script type="module" nonce="__CSP_NONCE__" src="/platform-admin-invite.js"></script></head>
+<body class="platform-admin" data-theme="light"><main class="surface admin-enroll">
+<div class="surface-head"><div class="admin-login-brand"><img src="/logo.png" alt="الحظيرة"></div><h1>انضم إلى فريق الإدارة</h1></div>
+<p id="enrollment-message" role="status" class="admin-section-note">جارٍ التحقق من الدعوة…</p>
+<form id="enrollment-form" class="feed-form-fields" hidden>
+<p id="enrollment-person"></p>
+<label>كلمة المرور الجديدة<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
+<ul id="password-rules"><li data-rule="length">8 أحرف على الأقل</li><li data-rule="letter">حرف واحد على الأقل</li><li data-rule="number">رقم واحد على الأقل</li><li data-rule="symbol">رمز خاص واحد على الأقل</li></ul>
+<label>تأكيد كلمة المرور<input name="confirm" type="password" autocomplete="new-password" required></label>
+<section id="enrollment-mfa-setup"><h2>إعداد تطبيق المصادقة</h2><p>امسح الرمز بتطبيق المصادقة على هاتفك، ثم أدخل الرمز الذي يظهر فيه.</p><img id="enrollment-qr" class="admin-enroll-qr" alt="رمز إعداد تطبيق المصادقة"><details><summary>إدخال المفتاح يدويًا</summary><code id="enrollment-secret" dir="ltr"></code></details></section>
+<label>رمز تطبيق المصادقة<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required dir="ltr"></label>
+<details id="enrollment-recovery" hidden><summary>استخدام رمز استرداد بدل تطبيق المصادقة</summary><label>رمز الاسترداد<input name="recoveryCode" type="text" maxlength="19" autocomplete="off" dir="ltr" disabled></label></details>
+<button type="submit" class="save-pen">تفعيل حساب الإدارة</button>
+</form>
+<section id="enrollment-complete" class="feed-form-fields" hidden><h2>حسابك جاهز</h2><p>احفظ رموز الاسترداد في مكان آمن. يظهر كل رمز مرة واحدة، ويستخدم مرة واحدة عند فقد تطبيق المصادقة. لا تشاركها مع أحد.</p><ul id="recovery-codes" class="admin-recovery-codes"></ul><a href="/platform-admin.html" class="small-action">متابعة إلى لوحة الإدارة</a></section>
+</main></body></html>

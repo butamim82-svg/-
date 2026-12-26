@@ -1,0 +1,38 @@
+[Unit]
+Description=Alhadeera invitation-only pilot
+After=network-online.target postgresql.service
+Wants=network-online.target
+StartLimitIntervalSec=120
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=alhadeera-pilot
+Group=alhadeera-pilot
+WorkingDirectory=/opt/alhadeera-pilot/current/app
+EnvironmentFile=/etc/alhadeera-pilot/runtime.env
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+Environment=HOME=/var/lib/alhadeera-pilot/runtime
+ExecStart=/usr/bin/env node scripts/pilot-start.mjs
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=120
+KillSignal=SIGTERM
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/alhadeera-pilot/runtime
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

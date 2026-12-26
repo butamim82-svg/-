@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الحظيرة | معاينة معايير النظام</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/platform-standards-preview.css">
+  <script src="/platform-standards-preview.js" nonce="__CSP_NONCE__" defer></script>
+</head>
+<body>
+  <div class="platform-shell">
+    <aside class="sidebar" aria-label="إدارة المنصة">
+      <a class="brand" href="/owner-preview.html#pens"><img src="/logo.png" alt="الحظيرة"></a>
+      <p class="sidebar-caption">إدارة المنصة</p>
+      <nav aria-label="أقسام إدارة المنصة">
+        <span>لوحة المتابعة</span><span>المزارع والاشتراكات</span><span>الباقات والعروض</span>
+        <a class="active" href="/platform-standards-preview.html" aria-current="page">◫ <b>معايير النظام</b></a>
+        <span>الدول والعملات</span><span>الفريق والصلاحيات</span><span>المحتوى والقوالب</span>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> معاينة تصميم محلية</div>
+    </aside>
+    <div class="platform-main">
+      <header class="topbar"><div><small>إدارة المنصة <span>/</span> معايير النظام</small><strong>معايير السعة والإشغال</strong></div><a href="/owner-preview.html#pens">العودة لمعاينة المزرعة <span aria-hidden="true">↗</span></a></header>
+      <main>
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-top"><span class="hero-eyebrow"><span></span> مجموعة الحظائر</span><span class="hero-caption">مسودة تصميم · لا تغيّر بيانات المنصة</span></div>
+          <h1 id="hero-title">مساحة محسوبة.<br><em>قرار أوضح.</em></h1>
+          <p>حدّد المساحة المرجعية لكل رأس. تتبع المزارع التي تستخدم الافتراضي تحديثات المنصة، ويحتفظ المالك بتخصيص مزرعته إن غيّر القيمة.</p>
+          <div class="hero-metrics" aria-label="القيم الافتراضية الحالية"><div><small>الضأن</small><strong id="hero-sheep">١</strong><span>م²/رأس</span></div><div><small>الماعز</small><strong id="hero-goat">١</strong><span>م²/رأس</span></div><div><small>البقر</small><strong id="hero-cattle">٥</strong><span>م²/رأس</span></div><div><small>الإبل</small><strong id="hero-camel">٧</strong><span>م²/رأس</span></div></div>
+        </section>
+
+        <div class="page-grid">
+          <section class="surface standards-section" aria-labelledby="standards-title">
+            <div class="section-head"><div><span class="kicker">01 / القيم المرجعية</span><h2 id="standards-title">معيار المساحة لكل صنف</h2><p>هذه القيم هي نقطة البداية لكل مزرعة، ويمكن للمالك تخصيصها من إعداداتها.</p></div><span class="section-icon" aria-hidden="true">▦</span></div>
+            <div class="standards-grid">
+              <label class="standard-card" data-species="sheep"><span class="standard-card-head"><span class="animal-mark">ض</span><span><strong>الضأن</strong><small>المرجع المرفق: ١ م²</small></span></span><span class="field-label">المساحة لكل رأس</span><span class="input-wrap"><input name="sheep" type="number" min="0.01" max="1000" step="0.01" inputmode="decimal" value="1" aria-label="مساحة الضأن لكل رأس"><span>م² / رأس</span></span><span class="card-foot">قيمة المنصة الحالية <b data-current="sheep">١</b></span></label>
+              <label class="standard-card" data-species="goat"><span class="standard-card-head"><span class="animal-mark">م</span><span><strong>الماعز</strong><small>المرجع المرفق: ١ م²</small></span></span><span class="field-label">المساحة لكل رأس</span><span class="input-wrap"><input name="goat" type="number" min="0.01" max="1000" step="0.01" inputmode="decimal" value="1" aria-label="مساحة الماعز لكل رأس"><span>م² / رأس</span></span><span class="card-foot">قيمة المنصة الحالية <b data-current="goat">١</b></span></label>
+              <label class="standard-card" data-species="cattle"><span class="standard-card-head"><span class="animal-mark">ب</span><span><strong>البقر</strong><small>المرجع المرفق: ٣–٥ م²</small></span></span><span class="field-label">المساحة لكل رأس</span><span class="input-wrap"><input name="cattle" type="number" min="0.01" max="1000" step="0.01" inputmode="decimal" value="5" aria-label="مساحة البقر لكل رأس"><span>م² / رأس</span></span><span class="card-foot">قيمة المنصة الحالية <b data-current="cattle">٥</b></span></label>
+              <label class="standard-card" data-species="camel"><span class="standard-card-head"><span class="animal-mark">إ</span><span><strong>الإبل</strong><small>المرجع المرفق: ٥–٧ م²</small></span></span><span class="field-label">المساحة لكل رأس</span><span class="input-wrap"><input name="camel" type="number" min="0.01" max="1000" step="0.01" inputmode="decimal" value="7" aria-label="مساحة الإبل لكل رأس"><span>م² / رأس</span></span><span class="card-foot">قيمة المنصة الحالية <b data-current="camel">٧</b></span></label>
+            </div>
+            <p class="standards-note">المعايير استرشادية؛ تراجع إدارة المنصة قيمها بحسب الصنف ونظام الإيواء. تغيير القيمة لا يعيد كتابة سجلات الحظائر السابقة.</p>
+          </section>
+
+          <aside class="surface change-section" aria-labelledby="change-title"><div class="section-head"><div><span class="kicker">02 / قبل التطبيق</span><h2 id="change-title">نطاق التغيير</h2></div></div><div class="rule-row"><span class="rule-icon">↗</span><div><strong>تتبع افتراضي المنصة</strong><p>تستخدم القيمة الجديدة من تاريخ سريانها، وتُحدّث السعة ونسبة الإشغال المحسوبة.</p></div></div><div class="rule-row"><span class="rule-icon muted">◇</span><div><strong>خصّصها مالك المزرعة</strong><p>تبقى قيمته كما حفظها، ولا تستبدلها المنصة تلقائيًا.</p></div></div><div class="rule-row"><span class="rule-icon warm">◷</span><div><strong>السجلات السابقة</strong><p>تحفظ كما نُفذت، ويظهر أثر المعيار في الحسابات المقبلة فقط.</p></div></div><label class="effective-field">تاريخ السريان المقترح<input id="effective-date" type="date"></label><div class="preview-only">شاشة تصميم تفاعلية؛ الحفظ الفعلي سيُربط بحسابات إدارة المنصة وسجل التدقيق.</div></aside>
+
+          <section class="surface impact-section" id="impact-preview" aria-labelledby="impact-title"><div class="section-head"><div><span class="kicker">03 / مثال فوري</span><h2 id="impact-title">عاين أثر المعيار قبل تطبيقه</h2><p>تجربة حسابية فقط، وليست بيانات مزرعة فعلية.</p></div></div><div class="impact-controls"><label>الصنف<select id="example-species"><option value="sheep">الضأن</option><option value="goat">الماعز</option><option value="cattle">البقر</option><option value="camel">الإبل</option></select></label><label>مساحة الحظيرة (م²)<input id="example-area" type="number" min="0.01" max="1000000" step="0.01" value="50"></label><label>الرؤوس الموجودة<input id="example-heads" type="number" min="0" max="1000000" step="1" value="20"></label></div><div class="impact-result"><div><small>قبل التعديل</small><strong id="before-capacity">٥٠ رأس</strong><span id="before-occupancy">إشغال ٤٠٪</span></div><div class="impact-arrow" aria-hidden="true">←</div><div><small>وفق القيمة المقترحة</small><strong id="after-capacity">٥٠ رأس</strong><span id="after-occupancy">إشغال ٤٠٪</span></div></div><p id="impact-message" class="impact-message" role="status"></p></section>
+        </div>
+        <div class="action-bar"><div><strong id="draft-status">لا توجد تغييرات في المسودة</strong><small>لن تُحفظ أي قيمة من هذه المعاينة.</small></div><div><button id="reset-draft" class="button-secondary" type="button">إعادة القيم الحالية</button><button id="show-impact" class="button-primary" type="button">معاينة الأثر <span aria-hidden="true">←</span></button></div></div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

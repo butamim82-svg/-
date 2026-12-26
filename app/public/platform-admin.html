@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>إدارة منصة الحظيرة</title>
+  <link rel="preload" href="/landing/assets/tajawal-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/landing/assets/tajawal-bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/owner-preview.css">
+  <link rel="stylesheet" href="/feed-preview.css">
+  <link rel="stylesheet" href="/platform-admin.css">
+  <link rel="stylesheet" href="/subscription-renewal-notice.css">
+  <script nonce="__CSP_NONCE__" src="/platform-admin.js" type="module"></script>
+</head>
+<body class="platform-admin" data-theme="light">
+<a class="admin-skip" href="#admin-dashboard">انتقل إلى المحتوى</a>
+<aside class="admin-sidebar" id="admin-navigation" aria-label="قائمة إدارة المنصة" hidden>
+  <a class="admin-brand" href="#admin-dashboard"><img data-admin-logo src="/logo.png" alt="الحظيرة" width="2172" height="724"><span>إدارة المنصة</span></a>
+  <p class="admin-nav-label">مساحة الإدارة</p>
+  <nav aria-label="مجموعات الإدارة">
+    <a href="#admin-dashboard" data-icon="overview" aria-current="page">نظرة عامة</a>
+    <a href="#admin-farms-section" data-icon="farm">المزارع والاشتراكات</a>
+    <a href="#admin-requests-section" data-icon="team">الفريق والدعم</a>
+    <a href="#admin-health-section" data-icon="server">النظام والخدمات</a>
+    <a href="#admin-control-section" data-icon="settings">الإعدادات والمحتوى</a>
+    <a href="#admin-audit-search" data-icon="shield">السجلات والرقابة</a>
+  </nav>
+  <div class="admin-sidebar-foot"><span data-icon="shield"></span><div><strong>إدارة محمية</strong><small>الصلاحيات والموافقات حسب الدور</small></div></div>
+</aside>
+<main class="admin-wrap">
+  <header class="admin-topbar">
+    <div class="admin-topbar-title"><span class="admin-header-mark" data-icon="overview"></span><div><span>إدارة منصة الحظيرة</span><strong>المتابعة التشغيلية</strong></div></div>
+    <div class="admin-header-actions"><label id="admin-preview-role-control" hidden>دور المعاينة<select id="admin-preview-role"><option value="owner">المالك</option><option value="manager">مدير التشغيل</option><option value="support_development">الدعم الفني</option><option value="country_manager">مدير دولة · السعودية</option></select></label><span class="admin-preview-tag" hidden>معاينة · بيانات تجريبية</span><a id="admin-approval-count" class="small-action admin-approval-count" href="#admin-requests-section" hidden></a><button class="small-action" id="admin-security-btn" type="button" hidden><span data-icon="shield"></span>أمان الحساب</button><button class="small-action" id="admin-logout" type="button" hidden>تسجيل الخروج</button></div>
+  </header>
+  <p id="admin-message" role="status"></p>
+  <section id="admin-page-chrome" class="admin-page-chrome" hidden>
+    <div><p id="admin-page-group" class="admin-eyebrow"></p><h1 id="admin-page-title"></h1></div>
+    <nav id="admin-page-links" class="admin-page-links" aria-label="صفحات المجموعة"></nav>
+  </section>
+  <section id="admin-sign-in" class="surface admin-login" hidden>
+    <div class="admin-login-brand"><img src="/logo.png" alt="الحظيرة" width="2172" height="724"></div>
+    <p class="section-kicker">إدارة المنصة</p>
+    <h1>تسجيل دخول الإدارة</h1>
+    <p class="admin-section-note">أدخل بيانات حساب الإدارة ورمز المصادقة للمتابعة.</p>
+    <form id="admin-login">
+      <label>البريد الإلكتروني<input name="email" type="email" autocomplete="username" required dir="ltr" placeholder="name@example.com"></label>
+      <label>كلمة المرور<input name="password" type="password" autocomplete="current-password" required placeholder="••••••••"></label>
+      <label>رمز تطبيق المصادقة<input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required dir="ltr" placeholder="000000"></label>
+      <details id="admin-recovery-login"><summary>استخدام رمز استرداد بدل تطبيق المصادقة</summary><label>رمز الاسترداد<input name="recoveryCode" type="text" autocomplete="off" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="19" dir="ltr" disabled></label></details>
+      <button class="save-pen" type="submit">دخول الإدارة</button>
+      <button id="admin-forgot-password" class="small-action" type="button">نسيت كلمة المرور؟</button>
+      <button id="admin-open-setup" class="small-action" type="button" hidden>تهيئة أو إعادة ربط حساب مالك المنصة (MFA)</button>
+    </form>
+    <p class="admin-login-foot">وصول مقيّد لفريق إدارة الحظيرة · محمي بالمصادقة الثنائية</p>
+  </section>
+  <section id="admin-owner-setup" class="surface admin-login" hidden>
+    <div class="admin-login-brand"><img src="/logo.png" alt="الحظيرة" width="2172" height="724"></div>
+    <p class="section-kicker">إدارة المنصة · المصادقة الثنائية</p>
+    <h1>ربط حساب مالك المنصة</h1>
+    <p class="admin-section-note">أدخل اسمك وبريدك الإلكتروني وكلمة مرور قوية لإنشاء أو تحديث حساب مالك المنصة وإصدار باركود المصادقة الثنائية (MFA).</p>
+    <form id="admin-owner-setup-form">
+      <label>الاسم الكامل<input name="displayName" type="text" required minlength="2" maxlength="120" placeholder="مثال: راشد المنصوري"></label>
+      <label>البريد الإلكتروني<input name="email" type="email" autocomplete="username" required dir="ltr" placeholder="name@example.com"></label>
+      <label>كلمة المرور الجديدة<input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="8 أحرف على الأقل تشمل حرفًا ورقمًا ورمزًا"></label>
+      <button class="save-pen" type="submit">تأكيد وإصدار باركود MFA</button>
+      <button id="admin-setup-back" class="small-action" type="button">العودة لتسجيل الدخول</button>
+    </form>
+    <div id="admin-owner-setup-done" class="admin-setup-done" hidden>
+      <h2>تم إعداد الحساب وباركود المصادقة (MFA)</h2>
+      <p id="admin-setup-account-summary" class="admin-section-note"></p>
+      <div class="admin-setup-qr-box">
+        <img id="admin-setup-qr" class="admin-enroll-qr" alt="باركود إعداد تطبيق المصادقة الثنائية">
+        <p class="admin-section-note">امسح الباركود بتطبيق المصادقة (Google Authenticator أو Microsoft Authenticator أو Authy)، أو أدخل المفتاح يدويًا:</p>
+        <div class="admin-secret-row">
+          <code id="admin-setup-secret" dir="ltr"></code>
+          <button id="admin-copy-secret" class="small-action" type="button">نسخ المفتاح</button>
+        </div>
+      </div>
+      <div class="admin-recovery-box">
+        <h3>رموز الاسترداد (احفظها في مكان آمن)</h3>
+        <p class="admin-section-note">يُستخدم كل رمز مرة واحدة عند تسجيل الدخول في حال عدم توفر تطبيق المصادقة.</p>
+        <ul id="admin-setup-recovery-codes" class="admin-recovery-codes"></ul>
+        <button id="admin-copy-recovery" class="small-action" type="button">نسخ جميع رموز الاسترداد</button>
+      </div>
+      <button id="admin-enter-dashboard" class="save-pen" type="button">متابعة إلى لوحة إدارة المنصة</button>
+    </div>
+  </section>
+  <section id="admin-dashboard" hidden>
+    <div class="workspace-banner admin-banner"><div><p class="workspace-kicker">مساحة التحكم</p><h1>نظرة عامة على المنصة</h1><p>تابع المزارع والاشتراكات والدعم وحالة النظام من مكان واحد.</p><p id="admin-role"></p></div></div>
+    <a id="admin-health-attention" class="admin-approval-attention" href="#admin-health-section" hidden></a>
+    <a id="admin-approval-attention" class="admin-approval-attention" href="#admin-requests-section" hidden></a>
+    <div id="admin-business-system" class="admin-metrics admin-business-grid" hidden></div>
+    <div id="admin-system" class="surface admin-system-strip"></div>
+    <section id="admin-health-section" class="surface admin-health" hidden>
+      <div class="surface-head"><div><p class="admin-eyebrow">القراءات التشغيلية</p><h2>صحة النظام والتخزين</h2></div></div>
+      <div class="health-reading-head"><span id="health-source" class="admin-badge admin-tone-green">بانتظار القراءة</span><span id="health-measured"></span></div>
+      <p id="health-status" class="health-status" role="status" aria-atomic="true">جارٍ قياس حالة النظام…</p>
+      <div id="health-tabs" class="admin-commercial-tabs" role="tablist" aria-label="صحة النظام والتخزين">
+        <button id="health-tab-overview" type="button" role="tab" aria-selected="true" aria-controls="health-overview" data-health-tab="overview">الحالة العامة</button>
+        <button id="health-tab-storage" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="health-storage" data-health-tab="storage">التخزين والمزارع</button>
+        <button id="health-tab-runtime" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="health-runtime" data-health-tab="runtime">المهام والخدمات</button>
+        <button id="health-tab-backup" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="health-backup" data-health-tab="backup">النسخ الاحتياطي</button>
+      </div>
+      <div id="health-overview" class="health-panel" role="tabpanel" aria-labelledby="health-tab-overview"><div id="health-resources" class="health-resource-grid"></div><div id="health-requests" class="health-stat-grid"></div><h3>يحتاج متابعتك</h3><div id="health-alerts"></div></div>
+      <div id="health-storage" class="health-panel" role="tabpanel" aria-labelledby="health-tab-storage" hidden><div id="health-volume" class="health-volume-grid"></div><div id="health-growth"></div>
+        <section id="health-farms-panel"><div class="health-subhead"><div><h3>استخدام المزارع</h3><p id="health-farms-measured"></p></div><span class="admin-badge admin-tone-blue">متابعة داخلية</span></div>
+        <p class="health-note">قياس منطقي تقريبي لحجم محتوى كل مزرعة من سجلاتها ومرفقاتها المحفوظة، بما فيها السجلات التاريخية؛ لا يمثل حصة فعلية من القرص. مساحة الفهارس والبنية المشتركة ضمن إجمالي قاعدة البيانات. السعة المتبقية على القرص مشتركة.</p>
+        <form id="health-farms-filter" class="health-farm-filter"><label>بحث المزرعة<input type="search" name="search" maxlength="120" placeholder="اسم المزرعة أو الكود"></label><label>الترتيب<select name="sort"><option value="usage_desc">الأعلى استخدامًا</option><option value="usage_asc">الأقل استخدامًا</option><option value="code">كود المزرعة</option></select></label><button type="reset" class="small-action">مسح</button></form>
+        <div id="health-farms-table"></div><div class="admin-pagination"><span id="health-farms-page"></span><div><button id="health-farms-previous" type="button" class="small-action">السابق</button><button id="health-farms-next" type="button" class="small-action">التالي</button></div></div></section>
+      </div>
+      <div id="health-runtime" class="health-panel" role="tabpanel" aria-labelledby="health-tab-runtime" hidden><h3>الأعمال الخلفية</h3><div id="health-jobs"></div><h3>الخدمات المرتبطة</h3><div id="health-services" class="health-service-grid"></div><div id="health-background" class="health-stat-grid"></div><p class="health-note">حالة إعداد الخدمة مستقلة عن نجاح الاتصال والتسليم. تظهر النتائج التي يقيسها النظام بالفعل؛ حصص API وانتظار الأجهزة غير المتصلة تتطلب قياسًا من مصادرها.</p></div>
+      <div id="health-backup" class="health-panel" role="tabpanel" aria-labelledby="health-tab-backup" hidden><div id="health-backup-status"></div><p class="health-note">يعرض هذا القسم ملفات النسخ ونتائج الاستعادة المسجلة لهذه النسخة. تتبع دورية النسخ وخدمته إعداد مزود الاستضافة، ولا ينشئ فتح الصفحة جدول نسخ جديدًا.</p></div>
+    </section>
+    <section id="admin-mail-section" class="surface" hidden>
+      <div class="surface-head"><div><p class="admin-eyebrow">الخدمات المرتبطة · البريد الإلكتروني</p><h2>كل رسالة بهوية واضحة</h2></div></div>
+      <div class="admin-mail-intro"><div><span id="admin-mail-source" class="admin-badge admin-tone-blue"></span><p>عرّف مزود البريد مرة واحدة، ثم اربطه بأنواع الرسائل. كل تغيير أو فحص أو اختبار يمر باعتماد المالك.</p></div><a class="small-action" href="#admin-requests-section">طلبات اعتماد المالك</a></div>
+      <p id="admin-mail-legacy" class="admin-section-note" hidden></p>
+      <div id="admin-mail-tabs" class="admin-commercial-tabs" role="tablist" aria-label="البريد وحسابات الإرسال">
+        <button type="button" id="mail-tab-senders" data-mail-tab="senders" role="tab" aria-controls="admin-mail-senders" aria-selected="true">حسابات الإرسال</button>
+        <button type="button" id="mail-tab-profiles" data-mail-tab="profiles" role="tab" aria-controls="admin-mail-profiles" aria-selected="false" tabindex="-1">ربط المزود</button>
+        <button type="button" id="mail-tab-messages" data-mail-tab="messages" role="tab" aria-controls="admin-mail-messages" aria-selected="false" tabindex="-1">سجل الإرسال</button>
+        <button type="button" id="mail-tab-results" data-mail-tab="results" role="tab" aria-controls="admin-mail-results" aria-selected="false" tabindex="-1">الفحص والاختبار</button>
+      </div>
+      <div id="admin-mail-senders" class="admin-mail-panel" role="tabpanel" aria-labelledby="mail-tab-senders"><div id="admin-mail-sender-table"></div><p class="health-note">From من نطاق المنصة الموثق. يمكن استخدام بريد المزرعة المسجل للرد في الأنواع الخاصة بها. تعريف المرسل لا ينشئ صندوق بريد أو يطلق حملة.</p></div>
+      <div id="admin-mail-profiles" class="admin-mail-panel" role="tabpanel" aria-labelledby="mail-tab-profiles" hidden><div class="admin-panel-tools"><p>بيانات SMTP محفوظة مشفرة؛ لا تُعرض كلمة المرور بعد حفظها.</p><button id="admin-mail-add-profile" type="button" class="small-action">إضافة حساب مزود</button></div><div id="admin-mail-profile-table"></div></div>
+      <div id="admin-mail-messages" class="admin-mail-panel" role="tabpanel" aria-labelledby="mail-tab-messages" hidden><div class="admin-panel-tools"><label>حالة الإرسال<select id="admin-mail-message-state"><option value="">كل الحالات</option><option value="accepted">قبله المزود</option><option value="retry_wait">إعادة محاولة مجدولة</option><option value="failed">فشل</option><option value="uncertain">غير محسوم</option><option value="blocked">تغيرت الإعدادات</option><option value="expired">انتهت الصلاحية</option></select></label><p>قبول المزود لا يثبت الوصول إلى الوارد أو القراءة. إعادة المحاولة التلقائية للفشل المؤقت الواضح فقط.</p></div><div id="admin-mail-message-table"></div><div class="admin-pagination"><span id="admin-mail-message-page"></span><div><button id="admin-mail-previous" type="button" class="small-action">السابق</button><button id="admin-mail-next" type="button" class="small-action">التالي</button></div></div></div>
+      <div id="admin-mail-results" class="admin-mail-panel" role="tabpanel" aria-labelledby="mail-tab-results" hidden><div id="admin-mail-operation-table"></div><p class="health-note">الفحص والاختبار ينفذان بعد الاعتماد. تُحفظ النتيجة الفعلية مستقلة عن قرار المالك، دون كشف تشخيص قد يحتوي أسرارًا.</p></div>
+    </section>
+    <section id="admin-farms-section" class="surface" hidden>
+      <div class="surface-head"><div><p class="admin-eyebrow">المزارع والاشتراكات</p><h2>كل مزرعة، وتفاصيل اشتراكها</h2></div><button id="admin-registrations" class="small-action" type="button" hidden>طلبات التسجيل</button><span id="admin-farm-count" class="admin-counter"></span></div>
+      <form id="admin-farm-filters" class="admin-filters">
+        <label class="admin-search">البحث<input name="search" type="search" maxlength="160" placeholder="اسم المزرعة، الكود أو جوال المالك"></label>
+        <label>الدولة<select name="country"><option value="">كل الدول</option></select></label>
+        <label>المدينة<select name="city"><option value="">كل المدن</option></select></label>
+        <label>الباقة<select name="plan"><option value="">كل الباقات</option></select></label>
+        <label>حالة الاشتراك<select name="status"><option value="">كل الحالات</option><option value="active">نشط</option><option value="trial">تجربة مجانية</option><option value="read_only">فترة القراءة</option><option value="stopped">متوقف</option></select></label>
+        <label>قرب الانتهاء<select name="expiring"><option value="">كل الفترات</option><option value="7">خلال 7 أيام</option><option value="30">خلال 30 يومًا</option></select></label>
+        <button class="small-action" type="reset">مسح الفلاتر</button>
+      </form>
+      <div id="admin-farm-table"><div class="herd-table-wrap"><table class="herd-table admin-farms-table"><thead><tr><th>المزرعة</th><th>المالك والتواصل</th><th>الدولة / المدينة</th><th>الباقة</th><th>الاستخدام / الحد</th><th>الحالة</th><th>نهاية الفترة</th><th>التجديد التلقائي</th><th>الإجراء</th></tr></thead><tbody id="admin-farms"></tbody></table></div></div>
+      <div class="admin-pagination"><span id="admin-farm-page" role="status"></span><div><button id="admin-farm-previous" class="small-action" type="button">السابق</button><button id="admin-farm-next" class="small-action" type="button">التالي</button></div></div>
+    </section>
+    <section id="admin-commercial-section" class="surface" hidden>
+      <div class="surface-head"><div><p class="admin-eyebrow">عروض الاشتراك</p><h2>الباقات والأسعار</h2></div><span class="admin-currency">AED · يُدفع سنويًا</span></div>
+      <div class="admin-commercial-tabs" role="tablist" aria-label="إدارة الباقات والأسعار">
+        <button id="commercial-tab-plans" role="tab" aria-selected="true" aria-controls="commercial-plans" type="button" data-commercial-tab="plans">الباقات</button>
+        <button id="commercial-tab-addons" role="tab" aria-selected="false" aria-controls="commercial-addons" tabindex="-1" type="button" data-commercial-tab="addons">الإضافات</button>
+        <button id="commercial-tab-discounts" role="tab" aria-selected="false" aria-controls="commercial-discounts" tabindex="-1" type="button" data-commercial-tab="discounts">أكواد الخصم</button>
+        <button id="commercial-tab-offers" role="tab" aria-selected="false" aria-controls="commercial-offers" tabindex="-1" type="button" data-commercial-tab="offers">العروض الخاصة</button>
+        <button id="commercial-tab-history" role="tab" aria-selected="false" aria-controls="commercial-history" tabindex="-1" type="button" data-commercial-tab="history">سجل الإصدارات</button>
+      </div>
+      <div id="commercial-plans" role="tabpanel" aria-labelledby="commercial-tab-plans"><p class="admin-section-note">كل تعديل ينشئ نسخة جديدة للاشتراكات الجديدة والتجديد. تبقى الباقات والأسعار الحالية للمشتركين محفوظة.</p><div id="admin-plan-cards" class="admin-plan-grid"></div></div>
+      <div id="commercial-addons" role="tabpanel" aria-labelledby="commercial-tab-addons" hidden><div class="admin-panel-tools"><p>أسعار الإضافات وحجم المجموعة من إعدادات المنصة.</p><button id="admin-addons-edit" class="small-action" type="button">تعديل الإضافات</button></div><div id="admin-addon-table"></div></div>
+      <div id="commercial-discounts" role="tabpanel" aria-labelledby="commercial-tab-discounts" hidden><div class="admin-panel-tools"><p>خصم حتى 10%، مرة واحدة لكل مزرعة، دون جمع الخصومات.</p><button id="admin-discount-add" class="small-action" type="button">إضافة كود خصم</button></div><div id="admin-discount-table"></div></div>
+      <div id="commercial-offers" role="tabpanel" aria-labelledby="commercial-tab-offers" hidden><div class="admin-panel-tools"><p>لأكثر من 1,000 رأس، بتكلفة تقنية موثقة ومراجعة بشرية.</p><button id="admin-special-add" class="small-action" type="button">تجهيز عرض خاص</button></div><div id="admin-special-table"></div></div>
+      <div id="commercial-history" role="tabpanel" aria-labelledby="commercial-tab-history" hidden><p class="admin-section-note">إصدارات محفوظة بهوية المنفذ وسبب التغيير. لا تعيد كتابة اشتراك قائم.</p><div id="admin-catalog-history"></div></div>
+    </section>
+    <section id="admin-audit-section" class="surface" hidden><div class="surface-head"><h2>أحدث عمليات الإدارة</h2><a class="small-action" href="/api/platform-admin/audit/export" download>تنزيل السجل</a></div>
+      <div class="herd-table-wrap"><table class="herd-table"><thead><tr><th>التاريخ</th><th>الحساب</th><th>الإجراء</th><th>النتيجة</th></tr></thead><tbody id="admin-audit"></tbody></table></div></section>
+    <section id="admin-team-section" class="surface" hidden>
+      <div class="surface-head"><div><p class="admin-eyebrow">حسابات مستقلة، وصلاحيات محددة</p><h2>فريق إدارة المنصة</h2></div><button id="admin-team-invite" class="small-action" type="button">دعوة عضو</button></div>
+      <div id="admin-team-summary" class="admin-team-summary"></div>
+      <div class="admin-commercial-tabs" role="tablist" aria-label="فريق الإدارة"><button type="button" id="admin-members-tab" role="tab" aria-selected="true" aria-controls="admin-members-panel">الأعضاء</button><button type="button" id="admin-invitations-tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="admin-invitations-panel">الدعوات</button></div>
+      <div id="admin-members-panel" role="tabpanel" aria-labelledby="admin-members-tab"><form id="admin-team-filters" class="admin-filters admin-team-filters"><label class="admin-search">البحث<input name="search" type="search" maxlength="120" placeholder="الاسم أو البريد أو رمز الموظف"></label><label>الدور<select name="role"><option value="">كل الأدوار</option><option value="owner">مالك المنصة</option><option value="manager">مدير التشغيل</option><option value="support_development">الدعم الفني والتطوير</option><option value="country_manager">مدير دولة</option></select></label><label>الحالة<select name="state"><option value="">كل الحالات</option><option value="active">فعّال</option><option value="disabled">موقوف يدويًا</option><option value="inactive">موقوف لعدم الدخول</option></select></label><button type="reset" class="small-action">مسح الفلاتر</button></form><div id="admin-team-table"></div></div>
+      <div id="admin-invitations-panel" role="tabpanel" aria-labelledby="admin-invitations-tab" hidden><p class="admin-section-note">الدعوة المعتمدة لا تمنح دخولًا قبل قبولها وإعداد كلمة المرور والمصادقة. صلاحية الرابط 72 ساعة.</p><div id="admin-invitations-table"></div></div>
+    </section>
+    <section id="admin-requests-section" class="surface" hidden>
+      <div class="surface-head"><div><p class="admin-eyebrow">إعداد، مراجعة، ثم تنفيذ موثّق</p><h2>طلبات اعتماد المالك</h2></div><span id="admin-request-count" class="admin-counter" role="status"></span></div>
+      <form id="admin-request-filters" class="admin-filters admin-team-filters"><label class="admin-search">البحث<input name="search" type="search" maxlength="120" placeholder="رقم الطلب أو الموظف أو البريد"></label><label>الحالة<select name="state"><option value="">كل الحالات</option><option value="draft">مسودة</option><option value="pending">بانتظار المالك</option><option value="returned">معاد للتعديل</option><option value="approved">معتمد</option><option value="rejected">مرفوض</option><option value="cancelled">ملغى</option></select></label><label>العملية<select name="kind"><option value="">كل العمليات</option><option value="invite">دعوة عضو</option><option value="profile">تعديل بيانات أو دور</option><option value="status">تغيير حالة حساب</option><option value="revoke_invite">إلغاء دعوة</option><option value="resend_invite">إعادة إرسال دعوة</option></select></label><button type="reset" class="small-action">مسح الفلاتر</button></form>
+      <div id="admin-requests-table"></div><div class="admin-pagination"><span id="admin-request-page" role="status"></span><div><button id="admin-request-previous" class="small-action" type="button">السابق</button><button id="admin-request-next" class="small-action" type="button">التالي</button></div></div>
+    </section>
+    <section id="admin-standards" class="surface" hidden><div class="surface-head"><h2>معيار مساحة الحظيرة</h2><button id="admin-standards-edit" type="button" class="small-action">تعديل</button></div><div id="admin-standards-values" class="admin-metrics"></div></section>
+    <section id="admin-expenses" class="surface" hidden><div class="surface-head"><h2>تصنيفات المصروفات</h2><button id="admin-expenses-add" type="button" class="small-action">إضافة تصنيف</button></div>
+      <div class="herd-table-wrap"><table class="herd-table"><thead><tr><th>التصنيف</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody id="admin-expenses-rows"></tbody></table></div></section>
+    <section id="admin-log-settings" class="surface" hidden><div class="surface-head"><h2>أنواع السجلات وإعدادات التسجيل</h2></div><div id="admin-log-catalog"></div></section>
+    <section id="admin-support-section" class="surface" hidden>
+      <div class="surface-head"><div><p class="admin-eyebrow">الدعم الفني والتطوير</p><h2>كل طلب، ومساره واضح</h2></div><span id="admin-support-count" class="admin-counter"></span></div>
+      <div id="admin-support-summary" class="admin-support-summary"></div>
+      <div id="admin-support-tabs" class="admin-commercial-tabs" role="tablist" aria-label="الدعم الفني"><button id="support-tab-farm" type="button" role="tab" aria-selected="true" aria-controls="admin-support-panel" data-support-tab="farm">طلبات دعم المزارع</button><button id="support-tab-incident" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="admin-support-panel" data-support-tab="incident">أعطال المنصة</button></div>
+      <div id="admin-support-panel" role="tabpanel" aria-labelledby="support-tab-farm">
+        <form id="admin-support-filters" class="admin-filters admin-support-filters"><label class="admin-search">البحث<input name="search" type="search" maxlength="120" placeholder="تفاصيل الطلب أو اسم المزرعة"></label><label>العنوان<select name="requestType"><option value="">كل الأنواع</option></select></label><label>الحالة<select name="state"><option value="">كل الحالات</option><option value="open">جديد</option><option value="in_progress">قيد المعالجة</option><option value="closed">مغلق</option></select></label><label>المسؤول<select name="assigned"><option value="">كل الطلبات</option><option value="mine">مسندة إليّ</option><option value="unassigned">غير مسندة</option></select></label><button class="small-action" type="reset">مسح الفلاتر</button></form>
+        <div class="admin-panel-tools"><p>تفويض محدد المدة، وإجراءات موثقة. مهام التطوير مرتبطة بأداة الفريق الخارجية.</p><button id="admin-support-add" class="small-action" type="button" hidden>تسجيل عطل</button></div><div id="admin-support-table"></div>
+        <div class="admin-pagination"><span id="admin-support-page" role="status"></span><div><button id="admin-support-previous" class="small-action" type="button">السابق</button><button id="admin-support-next" class="small-action" type="button">التالي</button></div></div>
+      </div>
+    </section>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,1606 @@
+{
+  "kind": "alhadeera-closed-pilot",
+  "version": 1,
+  "releaseId": "2026-11-23T17-01-03-120Z-72fb85fa5c",
+  "createdAt": "2026-11-23T17:01:03.120Z",
+  "invitationOnly": true,
+  "includesDatabase": false,
+  "includesSecrets": false,
+  "files": [
+    {
+      "path": "app/migrations-postgresql/000_functions.sql",
+      "sha256": "15299c1965e761095c48db696b9d877c9ed6b266ae3baf81fc421184c94bb120",
+      "bytes": 2706
+    },
+    {
+      "path": "app/migrations-postgresql/001_baseline.sql",
+      "sha256": "d1e30b366e118952dec85d78089ff9b4053b63381d6c82611b693577dbb21925",
+      "bytes": 133171
+    },
+    {
+      "path": "app/migrations-postgresql/061_platform_commercial.sql",
+      "sha256": "0b5c6cf98c5ba2529b29af7daf67fb5f1b95bbc25a9e87122d8c295c5bbd23e4",
+      "bytes": 5544
+    },
+    {
+      "path": "app/migrations-postgresql/062_subscription_renewal_notices.sql",
+      "sha256": "31697e6b8fe52b3b51ad7b70cfad01d94d7ed432c86732fcb2d4f94918424b65",
+      "bytes": 597
+    },
+    {
+      "path": "app/migrations-postgresql/063_platform_team.sql",
+      "sha256": "c9d65fc84cb778ae6a1edc6b0011ab2e48128ffe97e6d726567d1a7ada51cbd5",
+      "bytes": 4847
+    },
+    {
+      "path": "app/migrations-postgresql/064_platform_support.sql",
+      "sha256": "2fc038f1000e699273611f13b05a5675e172845d7230a6540ae63958c52d5e18",
+      "bytes": 4523
+    },
+    {
+      "path": "app/migrations-postgresql/065_support_request_types.sql",
+      "sha256": "277ea92aa2215af585845acda7843761e1fbb0f1f1d14476685fbc3d9504ea37",
+      "bytes": 596
+    },
+    {
+      "path": "app/migrations-postgresql/066_platform_mail.sql",
+      "sha256": "ec020bd6b36efd35944f3dac307f0412226521de02f32b3b4fbfedd866892c0a",
+      "bytes": 3040
+    },
+    {
+      "path": "app/migrations-postgresql/067_platform_control.sql",
+      "sha256": "a7920d921f0626d776e3761fbdd3246d0a1d4dfcaa669bbc95204a93e8d35e95",
+      "bytes": 3836
+    },
+    {
+      "path": "app/migrations-postgresql/068_recurring_farm_expenses.sql",
+      "sha256": "3129529753f8e3b591371080a2eecbf36e4b06a9c99eea53e681b0cdf693e188",
+      "bytes": 917
+    },
+    {
+      "path": "app/migrations-postgresql/069_content_runtime.sql",
+      "sha256": "d38799f6ca7816a5820194f06b0776471595a389a2971f4a5f315514f8333e92",
+      "bytes": 1268
+    },
+    {
+      "path": "app/migrations-postgresql/070_farm_retention.sql",
+      "sha256": "888042a83112f95d88b08c9b619f40a4934297445902d70b23eee4c9668976bd",
+      "bytes": 3398
+    },
+    {
+      "path": "app/migrations-postgresql/071_subscription_return.sql",
+      "sha256": "1e5085f28fdbf26725aaf9e3a377be74845c5a02ce0ad69ab18982e85f639804",
+      "bytes": 1368
+    },
+    {
+      "path": "app/migrations-postgresql/072_country_manager.sql",
+      "sha256": "5ebdcf04f555915233d96c03e6635b3355c03840ebdf2b56ae1136a9697fb227",
+      "bytes": 1602
+    },
+    {
+      "path": "app/migrations-postgresql/073_stage_standards.sql",
+      "sha256": "0b1a42ca87c28df7aa676c97a5306ef4c20d1fcc06c4c6bb618f81e2b2d70f47",
+      "bytes": 1085
+    },
+    {
+      "path": "app/migrations-postgresql/074_weather_sites.sql",
+      "sha256": "c60db0d6eee3e8d6cd38b89e21eb73438d160211b01e9d90e5e7d68308b19d43",
+      "bytes": 297
+    },
+    {
+      "path": "app/migrations-postgresql/075_retention_execution.sql",
+      "sha256": "c6b8d46614611980c34d694be7fc8fc5ea05901e5c9cc21cecaba34c7e67e126",
+      "bytes": 1815
+    },
+    {
+      "path": "app/migrations-postgresql/076_pilot_registration.sql",
+      "sha256": "f170f2956f5ced6a20ded75632ff5d4d65231d91d027e399a81a9aae672936c6",
+      "bytes": 834
+    },
+    {
+      "path": "app/migrations-postgresql/077_google_sign_in.sql",
+      "sha256": "3bceca292eb3ca0b74860d73a31ec515cc7112935e6f19ba1fc7016690e84a7a",
+      "bytes": 699
+    },
+    {
+      "path": "app/migrations-postgresql/078_feed_crude_protein.sql",
+      "sha256": "709b84dadbbbba5b3cf334cf0c8dcb9543bdb351c4e87d72732e07d28d480683",
+      "bytes": 124
+    },
+    {
+      "path": "app/migrations-postgresql/079_production_product_types.sql",
+      "sha256": "dce67416829eb79da29f1c1c498bb622b6e99fca16419665c4c29c722a6af4d0",
+      "bytes": 1562
+    },
+    {
+      "path": "app/migrations-postgresql/080_sale_return_restock_quantity.sql",
+      "bytes": 143,
+      "sha256": "115b9c507de13a9dcda4d57c087b5ae7d2fd2eb980bef6ff8cecbb08d533bad1"
+    },
+    {
+      "path": "app/migrations-postgresql/081_farm_sacrifice_age.sql",
+      "sha256": "18a8a6ef8d7b92947590b2af4233ebe63327a93490f47e3c94eabf491b58b34b",
+      "bytes": 323
+    },
+    {
+      "path": "app/migrations-postgresql/082_individual_milk_yield.sql",
+      "sha256": "e01e7e592b1243445b4b4bfbbcdc466d96bd49cb7a657fe9e7fdf7e81b3055c0",
+      "bytes": 224
+    },
+    {
+      "path": "app/migrations-postgresql/083_product_repacking.sql",
+      "bytes": 482,
+      "sha256": "23a1ed79a8040a7c4b6b45ac323a48e862f7de5c1cb0f6b0edc6144df832b39b"
+    },
+    {
+      "path": "app/migrations-postgresql/084_animal_cost_allocations.sql",
+      "bytes": 1854,
+      "sha256": "448d04d96b1c7141dbe20b6d4b7fbf207ee537c7943503eb1615f547383c4a93"
+    },
+    {
+      "path": "app/package-lock.json",
+      "sha256": "e213302a3b054f3ccacc97fb21ba260e8df866084e915618dc1339fab8228931",
+      "bytes": 21879
+    },
+    {
+      "path": "app/package.json",
+      "sha256": "fa8c4cfb838db13ac608e1aea5858962f5e33a86cba8f8bba0b0551333385843",
+      "bytes": 717
+    },
+    {
+      "path": "app/public/animal-care.js",
+      "sha256": "83d6c61d910de2d6b3dc8f8b0d948100f6984fc12243780995661439553bedc1",
+      "bytes": 70736
+    },
+    {
+      "path": "app/public/animal-cost-allocation.css",
+      "bytes": 4180,
+      "sha256": "d6f2c66157515cb55bf53b248de00af32d0de84471d40745e6ede2f0253f02b8"
+    },
+    {
+      "path": "app/public/animal-cost-allocation.js",
+      "bytes": 14338,
+      "sha256": "884b7abf48bd4e30cb3ad2e4ad25da5c0459fa878722e0db096bd89a37b1b706"
+    },
+    {
+      "path": "app/public/animal-cost-report.css",
+      "bytes": 2268,
+      "sha256": "643c0ceeb43f0d7bb753b8d7d8060964733c470c5140cda683a1168141b83d4e"
+    },
+    {
+      "path": "app/public/animal-cost-report.js",
+      "bytes": 5408,
+      "sha256": "264e3634b78ffc19a514d65a30e12bd58df25d953bcbbc83a17b125b43d3e6a8"
+    },
+    {
+      "path": "app/public/animal-sale-selection.js",
+      "sha256": "93cb222aa90ebf85f30025704a0268d3a2b3e412942491577d1d46253cddbc40",
+      "bytes": 6062
+    },
+    {
+      "path": "app/public/app.js",
+      "sha256": "10a595783651e3b3245cad3a5156c325917714905a74d5ab565ddbe005a63222",
+      "bytes": 56283
+    },
+    {
+      "path": "app/public/audit-log-model.js",
+      "sha256": "38e67c5b9ffa7aba605f9841720c123b7c6567629e5be6003cb1c2cd4509c236",
+      "bytes": 5785
+    },
+    {
+      "path": "app/public/body-condition-balanced.png",
+      "sha256": "a84b8af277eb0e100480c2a36a6cfe0a4f2cbda6659d41e053b76c99f7143a55",
+      "bytes": 985388
+    },
+    {
+      "path": "app/public/body-condition-excess-fat.png",
+      "sha256": "d41e735ad48430bc13a27ea14809bbea53605d3d0510709baf1c3ab146ad3c8b",
+      "bytes": 1025538
+    },
+    {
+      "path": "app/public/body-condition-picker.js",
+      "sha256": "d6dbbb549f9c1c3bfa3befdd451c5930f1e7fac9828fcbbf3f2497fc68d9f9a8",
+      "bytes": 2145
+    },
+    {
+      "path": "app/public/body-condition-thin.png",
+      "sha256": "eba61446f8c5150d9a8a7c83af2386b927cba81641235910b9a2d5569caded91",
+      "bytes": 561224
+    },
+    {
+      "path": "app/public/care-operations.js",
+      "bytes": 18078,
+      "sha256": "33993874d366b6dfb8a3c2d2585d0a6a624725aab91a19e80614c38c65c0fc56"
+    },
+    {
+      "path": "app/public/care-standards.js",
+      "sha256": "e8a44b4b64eaf56c5e8d3b7ed1163aed587fe687238cf87c8c333372b4a267c9",
+      "bytes": 6250
+    },
+    {
+      "path": "app/public/cleaning-standards.js",
+      "sha256": "c270cc806a214deceac7a6fd05e0ca4991c369f7155093f35d0a487951a0b99f",
+      "bytes": 6879
+    },
+    {
+      "path": "app/public/coming-soon.css",
+      "sha256": "1b8261143b71ecd9e076234573a5569d7b8a5c19c10ef882cb883ba29b23b4bb",
+      "bytes": 2707
+    },
+    {
+      "path": "app/public/coming-soon.html",
+      "sha256": "01e45a0e48acd57745b528532a879e305c433645552ab07e6f33df98d5654ae7",
+      "bytes": 1396
+    },
+    {
+      "path": "app/public/content-catalog.js",
+      "sha256": "a860b40d949edd675b5c286e651e23a943ff76c19ed77453c1ce0a90c7058c4d",
+      "bytes": 6925
+    },
+    {
+      "path": "app/public/farm-code.js",
+      "sha256": "223e7e40c4f867924e711887145ccd5d80f26b27df4414635e15548bc20565b3",
+      "bytes": 406
+    },
+    {
+      "path": "app/public/farm-finance.js",
+      "bytes": 25492,
+      "sha256": "dda96d044fe79df6db8b7eb9f79822d346ebcf137605452fba018d15226c0f0b"
+    },
+    {
+      "path": "app/public/farm-form-layout.css",
+      "bytes": 16470,
+      "sha256": "5e1a6c5d3e1f06c016c3dcbee3579d5a7ff3fd500089ab1cf8233cfa423abb5a"
+    },
+    {
+      "path": "app/public/farm-form-layout.js",
+      "sha256": "c94c8e7bd3bc3e625b33c620b4150bf153e057a1758aeee8d53fc1a685b68992",
+      "bytes": 3269
+    },
+    {
+      "path": "app/public/farm-report-charts.js",
+      "sha256": "329f63049736051f7a871a617fa9703cb1dbc1d415ea2347811b53b06dc8df05",
+      "bytes": 6515
+    },
+    {
+      "path": "app/public/farm-support.js",
+      "sha256": "b4c23b152ced1b4e49c9b4482a621fc17384ade46a93b400e57f979c647c7d46",
+      "bytes": 8035
+    },
+    {
+      "path": "app/public/farm-tasks.js",
+      "sha256": "fbabeca6894c460988ac8665fb40abab0c9bf7c7b8e904edf7ec61937a85cee8",
+      "bytes": 24217
+    },
+    {
+      "path": "app/public/feed-preview.css",
+      "bytes": 29857,
+      "sha256": "c27757a1648a75e897dd4ec9c056277080181ae2152271d9cf9dc5604022db35"
+    },
+    {
+      "path": "app/public/feed-preview.js",
+      "sha256": "d90eec1ca8eba7ec52bc1cf22899443958ab5863e492ba13f5b9812a065a4bf2",
+      "bytes": 23746
+    },
+    {
+      "path": "app/public/feed-stock-operations.js",
+      "sha256": "c893f7336e5063c013701c01ed969801de6ffc3780be82ba5198dd37960e902c",
+      "bytes": 20944
+    },
+    {
+      "path": "app/public/feedback.js",
+      "sha256": "02138e704cea0d7b70e5ad11e25ee8a4c4c5df235664431eb99d05ce71bff654",
+      "bytes": 4684
+    },
+    {
+      "path": "app/public/field-tasks.html",
+      "sha256": "fa02cb4df8f55c6f22be93d908ddfa7e844c98240ce06aefa586d7466e9b2333",
+      "bytes": 2502
+    },
+    {
+      "path": "app/public/field-tasks.js",
+      "sha256": "33d128d9502e591904a11ebc348e758ad8d411e7e3e0e27da1baffa2ee92002c",
+      "bytes": 15978
+    },
+    {
+      "path": "app/public/field-worker.js",
+      "sha256": "99fba8152e829da668065c05060eed8c9b863070b696459fea3e0f0e4d9ecce0",
+      "bytes": 937
+    },
+    {
+      "path": "app/public/growth-report.js",
+      "bytes": 11415,
+      "sha256": "0b8e8a12f0be883687094cd8079235b16bb2f0be6cea3aa1087811431ac6be7f"
+    },
+    {
+      "path": "app/public/growth-standards.js",
+      "sha256": "0edf666b7507c13578c5720f06d6b592e3c611e5b9ee15d1a7f54e8577a05488",
+      "bytes": 6740
+    },
+    {
+      "path": "app/public/herd-dictation.js",
+      "sha256": "e0c09e4ea789e60e892772d0a01f147b4fbec296aca75fb10de6eaa2aeef8583",
+      "bytes": 3765
+    },
+    {
+      "path": "app/public/herd-operations.js",
+      "bytes": 35313,
+      "sha256": "3db414c998d710ac9b889caa161458d733a673352bddc49f4fe8acd1aafba52b"
+    },
+    {
+      "path": "app/public/index.html",
+      "sha256": "29c1a3156bec8f29a38bed1d9a3857c635f1a43c4a6062bf07d26abaedcd4359",
+      "bytes": 17765
+    },
+    {
+      "path": "app/public/join-team.html",
+      "sha256": "8461f8f297636cfa8ea973914b85e93dabd65418e848f9f5dfe55c88572dc6e2",
+      "bytes": 3025
+    },
+    {
+      "path": "app/public/join-team.js",
+      "sha256": "6427afe4399c8167a84e76cafdb087f22192d47a4a058b2e8d35fc8295d62a9a",
+      "bytes": 4197
+    },
+    {
+      "path": "app/public/mail-model.js",
+      "sha256": "8f2bbd75ad169b8a6f0f19ac50805106f92990ee02567405631ef9252d23c48a",
+      "bytes": 1387
+    },
+    {
+      "path": "app/public/manure-production.js",
+      "sha256": "bd0ee67bd6e28ba0834fcfc597f88241fa64c61fc498ff6258fb0abfcd3e49f8",
+      "bytes": 7141
+    },
+    {
+      "path": "app/public/manure-standards.js",
+      "sha256": "90bd7e5c87787d5e29575a3ea207b6d953293dcfd5e7d0395523b0e5ec464dba",
+      "bytes": 3846
+    },
+    {
+      "path": "app/public/milk-production.js",
+      "sha256": "8973477f73390682005ffd54c79da837708c6e09a6b9fa8fea5ead928b0ed03a",
+      "bytes": 14279
+    },
+    {
+      "path": "app/public/operation-dialog.js",
+      "sha256": "62da356ec36a083fc5c03607718d2b31d059c8abd719a9a82e1948eae66ccea7",
+      "bytes": 3566
+    },
+    {
+      "path": "app/public/owner-care-banner.png",
+      "sha256": "7e31f8a42b49721a2cb3089cfeeca77bf84132edfb8212fc2bc2b5d4c27282a0",
+      "bytes": 796634
+    },
+    {
+      "path": "app/public/owner-feed-banner.png",
+      "sha256": "1dda012e34fea9ce5ec21893c14b8eab522eed3b6e38db59cc2ac8b13653f85b",
+      "bytes": 733808
+    },
+    {
+      "path": "app/public/owner-finance-banner.png",
+      "sha256": "d2c847a2da25daffb00ae99d362e3fdc07291fe3faae019539eafbb493b38f5c",
+      "bytes": 881841
+    },
+    {
+      "path": "app/public/owner-herd-banner.png",
+      "sha256": "739cb322fbe04e206133f851b22bdf3d5b7dfaec5bd0a4999e4ab4e5e69bb0d7",
+      "bytes": 777886
+    },
+    {
+      "path": "app/public/owner-overview-banner.png",
+      "sha256": "d241e5812b0d5a4252e1685a646757646d1a7c94e96afe8769b1bc209c39d1cf",
+      "bytes": 1435969
+    },
+    {
+      "path": "app/public/owner-preview.css",
+      "bytes": 111970,
+      "sha256": "4113e66a7342cec2cfde2ea1c17a49d0f1dec413bf903839540ed4b23d20fd9b"
+    },
+    {
+      "path": "app/public/owner-preview.html",
+      "bytes": 154485,
+      "sha256": "3495351fea914e6a4c47f505f414f3a116d73cce1a058332fcf7ecdb3e896ccf"
+    },
+    {
+      "path": "app/public/owner-preview.js",
+      "bytes": 169811,
+      "sha256": "532b350ece98b42ee83454654694462f7369499b89c81edfd85cb2c183e9fcdb"
+    },
+    {
+      "path": "app/public/owner-production-banner.png",
+      "sha256": "ccc93a150c71edc7a2a871a8bee61f4336452d57a06b8521d429acc66dbd6b1b",
+      "bytes": 878772
+    },
+    {
+      "path": "app/public/owner-purchases-banner.png",
+      "sha256": "73ecfef6e9b4ee66b44ade6ccd56b5c19a297c560bceaef69b2a83bc88aba665",
+      "bytes": 832422
+    },
+    {
+      "path": "app/public/owner-sales-banner.png",
+      "sha256": "d8656402a22039c32cd6fab8a4035f8b2feea74e39b43a7a4ae21447507b49f5",
+      "bytes": 835772
+    },
+    {
+      "path": "app/public/owner-tasks-banner.png",
+      "sha256": "abd5a6cc7d12da530b9a34fc1ac981f53fbedcf77178cd9df638686559d0b941",
+      "bytes": 772859
+    },
+    {
+      "path": "app/public/pilot-registration-ui.js",
+      "sha256": "2a2552294da2b86d7f8a1391adcedd866bae5245b5861470990f9a5c16e506b8",
+      "bytes": 3951
+    },
+    {
+      "path": "app/public/platform-admin-invite.html",
+      "sha256": "b86838298bfcad35407ca59a20e51c3ace0223ac89883456c84d623180c47752",
+      "bytes": 2925
+    },
+    {
+      "path": "app/public/platform-admin-invite.js",
+      "sha256": "825ce87910201a3f51ff762d99e1e9a7fca2a3b44668f980102824d8c09249a0",
+      "bytes": 4963
+    },
+    {
+      "path": "app/public/platform-admin-ui.js",
+      "sha256": "2b4ed3be4dc91979158675374a2207bdb5935fc685383648d2b9ada960eddebb",
+      "bytes": 11950
+    },
+    {
+      "path": "app/public/platform-admin.css",
+      "sha256": "f9c7d405305c63dfee1a654a5db0643c3c88679d14235aa0efab0f55ca7c172e",
+      "bytes": 48181
+    },
+    {
+      "path": "app/public/platform-admin.html",
+      "sha256": "3dbbf284c01bfd935458593c01f4aa55059f3157af812629116f12775fdfd3c9",
+      "bytes": 28159
+    },
+    {
+      "path": "app/public/platform-admin.js",
+      "sha256": "01197617daa18df324e68234f6633d2bcedc70d6601651ffb30a322a50c8caaf",
+      "bytes": 12478
+    },
+    {
+      "path": "app/public/platform-commercial-ui.js",
+      "sha256": "acc720f8a0bc4379ca912cbcf72752b222633ae761f98db50521d966c1c2ff9b",
+      "bytes": 41346
+    },
+    {
+      "path": "app/public/platform-content.css",
+      "sha256": "20b7e0e569519eb57417e8e822267ccecd702b6523cd2e1d616a405ff613b9c8",
+      "bytes": 897
+    },
+    {
+      "path": "app/public/platform-content.html",
+      "sha256": "4b766bc15db07af994a46e94663b07eef830c481132f6c1aede7d260eff47390",
+      "bytes": 691
+    },
+    {
+      "path": "app/public/platform-content.js",
+      "sha256": "826fe256866aeb4717f1d2cd38a0ee7f4d3784082ee6ad57671ba82704f7c6e8",
+      "bytes": 1652
+    },
+    {
+      "path": "app/public/platform-control-model.js",
+      "sha256": "a49bcecf3c350c0c3e67b133b45c5a2a629558af0686ca2c92061ec11a2ca90b",
+      "bytes": 11128
+    },
+    {
+      "path": "app/public/platform-control-ui.js",
+      "sha256": "35d5234d38be40e94b9e992d77e344a00ff65db4515c42e68d0d55745f7fea64",
+      "bytes": 41347
+    },
+    {
+      "path": "app/public/platform-country-ui.js",
+      "sha256": "6442c071379ef6d78295b27071dfc2dcd51f1c829d34bce9ac7f591a70ac2c2e",
+      "bytes": 4700
+    },
+    {
+      "path": "app/public/platform-health-ui.js",
+      "sha256": "a359a6fff0e2d7398bad30c66d5d784201adeffa6001fe9bb736870ece0163ea",
+      "bytes": 17442
+    },
+    {
+      "path": "app/public/platform-log-ui.js",
+      "sha256": "6ed7b483eecf171349f62463d39cc78194a2de60c72c08391a35b7825c116924",
+      "bytes": 4439
+    },
+    {
+      "path": "app/public/platform-mail-ui.js",
+      "sha256": "bb3d01e04f5dba1a997f735e4911262b3038bf0227c4c9ddd3db4ab4b3f11513",
+      "bytes": 16978
+    },
+    {
+      "path": "app/public/platform-navigation-model.js",
+      "sha256": "59bc3705e2f998a8ac0598f4b2124618e0ae30d6f40d84b85e33d4e7be9f4d59",
+      "bytes": 2608
+    },
+    {
+      "path": "app/public/platform-standards-preview.css",
+      "sha256": "ea627387c720c3c42a899f8cd8900b34c51201514893aef54dfd1207e6c60575",
+      "bytes": 10726
+    },
+    {
+      "path": "app/public/platform-standards-preview.html",
+      "sha256": "f5f6f15c5f837dfe7226c48f2573fcf1f3eb1bdfbbc14f28517c6393e9d9cf2c",
+      "bytes": 9441
+    },
+    {
+      "path": "app/public/platform-standards-preview.js",
+      "sha256": "5d63817435d6327c716908ba81a71084ce822c1f4b435ba5b32ba5f7e8ae7dc1",
+      "bytes": 5188
+    },
+    {
+      "path": "app/public/platform-support-ui.js",
+      "sha256": "593b39882636c1a26fe956736b5588c4ddceb7f21a7f6c4baf0ca110af09b656",
+      "bytes": 20671
+    },
+    {
+      "path": "app/public/platform-team-ui.js",
+      "sha256": "ec2a8e99efe47ba3ff994687ad07ff31536fa71653a3c8603dcd9fd855250712",
+      "bytes": 23230
+    },
+    {
+      "path": "app/public/pos-bone-in.webp",
+      "sha256": "f423012051e581150b83c060563080c7141b75c8a7adc7a4d06754ed1b5daa3e",
+      "bytes": 13138
+    },
+    {
+      "path": "app/public/pos-carcass.webp",
+      "sha256": "c11b4998509b20089aca0d662009a8be94eda9075f43071dc8602e55d230079b",
+      "bytes": 6328
+    },
+    {
+      "path": "app/public/pos-cheese.webp",
+      "sha256": "6cb361a3a9649271988b3ebfde479b0921cf0b395420c94f66b7e04d8124da37",
+      "bytes": 7036
+    },
+    {
+      "path": "app/public/pos-compost.webp",
+      "sha256": "706f96b850a167deade63ea58089970f4150bdd85f9b2540c41bc399a184a554",
+      "bytes": 8708
+    },
+    {
+      "path": "app/public/pos-fat.webp",
+      "sha256": "9ae0c447d8b5d6ba3368405d1d8c5aa13710d6151313d2805812f79f6fed2b59",
+      "bytes": 10644
+    },
+    {
+      "path": "app/public/pos-ghee.webp",
+      "sha256": "f4f5fba4b50656820a5caadcb9eb5e76171811df8ec56e855d8ee1322d722d8b",
+      "bytes": 10578
+    },
+    {
+      "path": "app/public/pos-liver.webp",
+      "sha256": "f8b5cda29b354c40716207e3991852df5f7657287fb7eece6cabae01faf354ca",
+      "bytes": 10588
+    },
+    {
+      "path": "app/public/pos-meat.webp",
+      "sha256": "290cf3b478bb6acf72e4d9b7e31f245e1f0713c035b19d98e16cd2b6be1c1c24",
+      "bytes": 8912
+    },
+    {
+      "path": "app/public/pos-milk.webp",
+      "sha256": "0c55b8bb940acfe4e76565aef90be32304bb335ab1ef5e2cbb167d4004f449e3",
+      "bytes": 5102
+    },
+    {
+      "path": "app/public/pos-mince.webp",
+      "sha256": "9a79bd8da0fbcdf5ec51eedd187bc6dc8f6c5e50ece193aacc3f35054e5482dc",
+      "bytes": 9560
+    },
+    {
+      "path": "app/public/pos-model.js",
+      "sha256": "3d6dfbaf53131e5925e5b0b065bb8f98c8b961f3441cd1600c085cd28cba2c0c",
+      "bytes": 1993
+    },
+    {
+      "path": "app/public/pos-preview.html",
+      "sha256": "c5f582f7aed0fb0744a0ccaf21b69396b0c7955af72b16f4c79860eec97b765a",
+      "bytes": 601
+    },
+    {
+      "path": "app/public/pos-preview.js",
+      "sha256": "1f63c6c03bc85cade4bab5a209f005b9361e51e60184044f793879ce7655e14a",
+      "bytes": 7299
+    },
+    {
+      "path": "app/public/pos-reservation-examples.js",
+      "sha256": "f33deb32f3ee483e70d0dcdfa52d06cc54c76fcd231a7bd06e57287ed1fa4731",
+      "bytes": 1687
+    },
+    {
+      "path": "app/public/pos-tajawal-bold.ttf",
+      "sha256": "0342ab6b74b6bd1b4b5bf7beda45a9734a2b3147a31e8a3a45b6a3417a52d9d7",
+      "bytes": 59988
+    },
+    {
+      "path": "app/public/pos-tajawal-medium.ttf",
+      "sha256": "1ff8bd943a261c9dd7906bdb1993cab87b6d925a7fb5f848cdb51ed301531090",
+      "bytes": 62280
+    },
+    {
+      "path": "app/public/pos-tajawal-regular.ttf",
+      "sha256": "6882892da3e03527d5db2bbab3b48bde6ef2e878a43f522d1a4eebda90010a19",
+      "bytes": 60364
+    },
+    {
+      "path": "app/public/pos-workspace.css",
+      "sha256": "9c1c3118c11c20e9a6dc90bc0474a05eaa9ab6190f45f7cd1c089a8f7ed6cd45",
+      "bytes": 30120
+    },
+    {
+      "path": "app/public/pos-workspace.js",
+      "bytes": 49734,
+      "sha256": "8abf3b21c94d6518bf44bea9b073c2d605801dd5f5e314ad884c5c47639f7b1b"
+    },
+    {
+      "path": "app/public/pos-yogurt.webp",
+      "sha256": "d673ebe3ad715f4b7b366644a07e21cd4fbf4d1ba37b161511cf790649b97440",
+      "bytes": 7244
+    },
+    {
+      "path": "app/public/procurement.js",
+      "sha256": "ea7c8be364b1c997a0b0f53097391dd927ad898a9daa87858f6e3279016d0c62",
+      "bytes": 30393
+    },
+    {
+      "path": "app/public/production-conversions.js",
+      "sha256": "2b7c2e944372bbec4ca87d81fb17911d5ce0ba0550ebd4479a7278d0ca8f94bb",
+      "bytes": 21841
+    },
+    {
+      "path": "app/public/production-pricing.js",
+      "sha256": "d649bda45ff192a1af9afca50339ac9929f5be21e3bae277b4bc28d5a3df4498",
+      "bytes": 4916
+    },
+    {
+      "path": "app/public/production-product-types.js",
+      "sha256": "46a4edf19664c990a12e06ad772bd87f6529a07cd8c8c73ac34520c28f8b6f37",
+      "bytes": 1599
+    },
+    {
+      "path": "app/public/production-sales.js",
+      "bytes": 22091,
+      "sha256": "05cedb1e25b4873ebc3d87695f30cbb90fea560b007c56b8c3e8472f4f82f2d7"
+    },
+    {
+      "path": "app/public/production-stock-operations.js",
+      "bytes": 17285,
+      "sha256": "92d534cdd8a9788d8308b373eb61bc05f5465cc8e1d20ec021b76892fc5abdf2"
+    },
+    {
+      "path": "app/public/qr-detector.js",
+      "sha256": "d64e1c1faf01b2258b11c82a3dc66d3e9bc836190432c4e71909f4853a602918",
+      "bytes": 1959
+    },
+    {
+      "path": "app/public/record-image.js",
+      "sha256": "a6710d241945c5c2cab3f875c3c857f5195e56b7d66bd3ae1bf9bf39ead9bdad",
+      "bytes": 1528
+    },
+    {
+      "path": "app/public/recurrence-options.js",
+      "sha256": "ea745e1964491fdd5fc305660a7c5c463d08f053b3048d019c44830a93b21cef",
+      "bytes": 1918
+    },
+    {
+      "path": "app/public/retention-country-ui.js",
+      "sha256": "481a09e8b81af034b7e883f239890d04c278b1f8946a2e550c67b2649a1e247e",
+      "bytes": 2917
+    },
+    {
+      "path": "app/public/retention-policy.js",
+      "sha256": "2246b4132611ab0c70e179c2859372cb76935f8f11bd84a158880205d4f9a315",
+      "bytes": 2595
+    },
+    {
+      "path": "app/public/retention-ui.js",
+      "sha256": "45881250dd0392cf5e88ea28316b363560421b9c9eee4948f2bdf527f87676d6",
+      "bytes": 9822
+    },
+    {
+      "path": "app/public/routine-standards.js",
+      "sha256": "2e4c9266647d8272212bb025e1c6b8debca3f20072ba066e9616e2705159b753",
+      "bytes": 12275
+    },
+    {
+      "path": "app/public/sacrifice-age.js",
+      "sha256": "cf67664a1f2a675fe75b02917f5740b75ad3823fcd658b55994bec433b6f045e",
+      "bytes": 2969
+    },
+    {
+      "path": "app/public/sale-receipt.js",
+      "sha256": "1182223f0f228f417784bd98453ccead8990e285c8aa4d4873ce71bc9f62e0a2",
+      "bytes": 9599
+    },
+    {
+      "path": "app/public/special-offer-model.js",
+      "sha256": "7a75c0fc843e5a15c3ae70d67f9f5126ce26e49b5b1b55c8999448966b4047a0",
+      "bytes": 3294
+    },
+    {
+      "path": "app/public/stage-standards.js",
+      "sha256": "7fb432d1c8c418fde1aa1eb2dbb96a29f2985ca61024e91cb8e34f66d552d5b3",
+      "bytes": 5109
+    },
+    {
+      "path": "app/public/standards-tabs.js",
+      "sha256": "d4f1fdfe9a262a37f3096388917d1b57cd36b49c6d5ff61201c406d037a7efc0",
+      "bytes": 2527
+    },
+    {
+      "path": "app/public/styles.css",
+      "sha256": "82ea4e3b48a3d5d807301f99a328c66061ac5c359fb54e0eebfc5f8ad93d6ee1",
+      "bytes": 34643
+    },
+    {
+      "path": "app/public/subscription-access.css",
+      "sha256": "ed816ff6aae0d40dee142cdc0b5c83e995a2c06f13a1e4ffac2cb165facc73be",
+      "bytes": 2093
+    },
+    {
+      "path": "app/public/subscription-access.html",
+      "sha256": "706c1808fe68198375fcfe94b7c553386fffc3c4e73df27662c16ff3dac6e976",
+      "bytes": 2798
+    },
+    {
+      "path": "app/public/subscription-access.js",
+      "sha256": "57a83a5734a7731381b410eb6a83076cf64cdcc67d813cbff9fe3b71089224e6",
+      "bytes": 3298
+    },
+    {
+      "path": "app/public/subscription-cashier.png",
+      "sha256": "b3a5d9aefae809cabc38a849f6152edbe3c3c5394ae13b743daf3b1ad6be8146",
+      "bytes": 1295313
+    },
+    {
+      "path": "app/public/subscription-cashier.webp",
+      "sha256": "25d2a4b3cdb645a36e6f538b7d85d2b770c68a08f53a58b0c91dc63187c961a4",
+      "bytes": 19458
+    },
+    {
+      "path": "app/public/subscription-lifecycle.js",
+      "sha256": "13cb926b1f4e6ca2c5f8bcf2ddb47dc52fbc2ee6ca6a633d4a31d96d675ac140",
+      "bytes": 425
+    },
+    {
+      "path": "app/public/subscription-model.js",
+      "sha256": "d06f98a7ca0792786895962ab26d36e4d61ed0bc8f5c6e409aedb28950c2b7e2",
+      "bytes": 1203
+    },
+    {
+      "path": "app/public/subscription-renewal-notice.css",
+      "sha256": "777b21059b49aa4bc540ed2499f87270bd5052bca79fb3c5c81555fdea4e20ee",
+      "bytes": 2318
+    },
+    {
+      "path": "app/public/subscription-renewal-notice.js",
+      "sha256": "dfcd664ce0852765fb351096ad422d3248ca6a26a0800999502e11b2a030bec7",
+      "bytes": 3247
+    },
+    {
+      "path": "app/public/subscription-site.png",
+      "sha256": "8266d4efde2839ccdf5215b449c36acd8e7d32e3bc0b90db0a064394de2f53d0",
+      "bytes": 961290
+    },
+    {
+      "path": "app/public/subscription-site.webp",
+      "sha256": "c942171a74929b363b826a4ef748445b0ae304cd0b6031742baa262bb53947c5",
+      "bytes": 15260
+    },
+    {
+      "path": "app/public/subscription-users.png",
+      "sha256": "8999ba468aa7bc4030edbdcec30c56b562f3e7e3e10d27bc26317b8e83c4d309",
+      "bytes": 1284625
+    },
+    {
+      "path": "app/public/subscription-users.webp",
+      "sha256": "c02a201ae44cf989666154896b88f0b8c95e413feafbb67c8af7a237135ee5cc",
+      "bytes": 22752
+    },
+    {
+      "path": "app/public/subscription-workspace.css",
+      "sha256": "28533f3368e3b66f588d325944744789695c2611d6419ebdd9d7342744780a07",
+      "bytes": 15130
+    },
+    {
+      "path": "app/public/subscription-workspace.js",
+      "sha256": "4d656436aa0cd3045fd1715d7fce18b23395ee76342f653c6eb795b368c472c7",
+      "bytes": 19042
+    },
+    {
+      "path": "app/public/support-request-types.js",
+      "sha256": "18799087c60b3f1d95d08fc2f6af5e6b4ce3f0ed527057ae571b53b41669e196",
+      "bytes": 726
+    },
+    {
+      "path": "app/public/vendor/jsqr-1.4.0.js",
+      "sha256": "bc40c8a15196236b2314db0856f72ca0b49980cd5413b8c852a7349f5fee0859",
+      "bytes": 256885
+    },
+    {
+      "path": "app/public/vendor/jsqr-LICENSE.txt",
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+      "bytes": 11358
+    },
+    {
+      "path": "app/public/verification-code.js",
+      "sha256": "835d759c5e71b5ceb5975d9bb602f72ddc7e1cf575df4dd2b47c6a21cded622c",
+      "bytes": 460
+    },
+    {
+      "path": "app/scripts/pilot-backup.mjs",
+      "sha256": "36a0a1f1637ccb4d0caa933bfc7155b7efc108dddb1c8e4299cc08017ef4a4f7",
+      "bytes": 12661
+    },
+    {
+      "path": "app/scripts/pilot-deployment.mjs",
+      "sha256": "0abcae072f0de5b96f1e83b1bb8c499bb984b7187e2693c4d117878a55519cd7",
+      "bytes": 8423
+    },
+    {
+      "path": "app/scripts/pilot-host.mjs",
+      "sha256": "cfd8809996784bf6f32554fec7ecfb05554525d8c951a96974b3694dc9fe1db8",
+      "bytes": 3551
+    },
+    {
+      "path": "app/scripts/pilot-install.mjs",
+      "sha256": "baa2573b5d10821e050060e7c44f82004dee5b7293bb2b3f78704a73fe8be98e",
+      "bytes": 3692
+    },
+    {
+      "path": "app/scripts/pilot-operator.mjs",
+      "sha256": "006bdc76360712a6f0fa395d6880c3c31f5d4502e42c7d8467960d6f52166d2b",
+      "bytes": 880
+    },
+    {
+      "path": "app/scripts/pilot-smoke.mjs",
+      "sha256": "c599e3587c3246d51573744adce899155be905fa0b93c59344e6b1455ada8055",
+      "bytes": 1862
+    },
+    {
+      "path": "app/scripts/pilot-start.mjs",
+      "sha256": "60b5ae94c43cb787b1a139de57158d269872aece0c5b8999dd1a7cf1eb45c4a4",
+      "bytes": 544
+    },
+    {
+      "path": "app/scripts/pilot-system-backup.mjs",
+      "sha256": "0e636dfe9484cb7debf0f3fa1520c2fe32c216817f9e79c38649cebeb0a9b974",
+      "bytes": 2671
+    },
+    {
+      "path": "app/src/animal-care.mjs",
+      "sha256": "8494725911d3acde23e8b54b05af39bde26659cd0a9c4ff5d401450e4185758a",
+      "bytes": 68769
+    },
+    {
+      "path": "app/src/animal-cost-allocations.mjs",
+      "bytes": 10869,
+      "sha256": "22ac4e4b23021371801a87c4cd90d990d07e8bb603e7cbe09e7bc274109316ad"
+    },
+    {
+      "path": "app/src/animal-cost-report.mjs",
+      "bytes": 16758,
+      "sha256": "0c16b078d962370104e33014ee18519296c6cdf1c4cc3bc7d4d4f0463003bd70"
+    },
+    {
+      "path": "app/src/animal-deaths.mjs",
+      "sha256": "8a650c985d593628ea89fdc2494a269beb0fd1abeeb3b1fef9ed9608f16bf91a",
+      "bytes": 9474
+    },
+    {
+      "path": "app/src/animal-placement.mjs",
+      "bytes": 5913,
+      "sha256": "1c76fd042a7fd4ec68419511885b2bb9f5c96446dc20ef92f802dde3d386dad9"
+    },
+    {
+      "path": "app/src/async-collections.mjs",
+      "bytes": 725,
+      "sha256": "d5d90baeef9e9a0f9aa2ec5889030bd02013d59c91b4a168aa756ff3c682d1de"
+    },
+    {
+      "path": "app/src/auth.mjs",
+      "sha256": "3476c2416178d876a33a60549b316f2f5477d43b43aff773ffc40277d1bf950d",
+      "bytes": 12646
+    },
+    {
+      "path": "app/src/body-condition.mjs",
+      "sha256": "74afb074c67dcef2dcaf09a24fc8feb865772f9475dc07ef942463b1a2be51d4",
+      "bytes": 1702
+    },
+    {
+      "path": "app/src/care-operations.mjs",
+      "sha256": "94c80392372f6ba3356bd52205cb8cd931daa1337d5a44020bf1e9fe003c9b02",
+      "bytes": 12597
+    },
+    {
+      "path": "app/src/care-standards.mjs",
+      "sha256": "7f3925153967e99c70cb9ed86c9cd2b57766dbe5a4729186b6b525cbc3fccf55",
+      "bytes": 7635
+    },
+    {
+      "path": "app/src/cleaning-standards.mjs",
+      "sha256": "3134ac9ebacf2c5bb11902cd1e0800299fca355b99f7988361f76593b58ffe85",
+      "bytes": 5363
+    },
+    {
+      "path": "app/src/config.mjs",
+      "sha256": "06d0d45cfe8be6fe5343b41168ea668770f2ebc24b072224cce313d250d6387a",
+      "bytes": 6165
+    },
+    {
+      "path": "app/src/content-reference.mjs",
+      "sha256": "89621dba10ea5863a44d3c336059e047baed82f38ef820e32027ad18cc12bf91",
+      "bytes": 11042
+    },
+    {
+      "path": "app/src/content-runtime.mjs",
+      "sha256": "7fcf45d03296a4ffa1ccd54857b944b16a301fcb799a87e8fdecbdc1a59c7ecd",
+      "bytes": 2522
+    },
+    {
+      "path": "app/src/database.mjs",
+      "sha256": "42ac04c372fcabbb10903463be869828f489939d60ec3e001f84750c697d244e",
+      "bytes": 6000
+    },
+    {
+      "path": "app/src/farm-export.mjs",
+      "sha256": "9649d42b680ab6984efa8dc38e825c320ea95d6fabebefe62fa7d9e8b2176760",
+      "bytes": 8394
+    },
+    {
+      "path": "app/src/farm-finance.mjs",
+      "sha256": "9935b5d6317199094e98761288b7aaead2fbc303f58c66f3da61ededaffc63a8",
+      "bytes": 27519
+    },
+    {
+      "path": "app/src/farm-operational-reports.mjs",
+      "sha256": "09daf3db34c938b1f24ddfeff458c4e1c3ecc3e705b791c52410f6db242b60a2",
+      "bytes": 16061
+    },
+    {
+      "path": "app/src/farm-operations.mjs",
+      "sha256": "5d449f2e5e1a47ac47c777acba150496854b1ce5853ffc6bddbd79d56b7c824d",
+      "bytes": 2735
+    },
+    {
+      "path": "app/src/farm-overview.mjs",
+      "sha256": "f224ac7dd590d6f9cf69d365efcbe6c1b0df5ab50df5ecb1f096d5317c562c1f",
+      "bytes": 5949
+    },
+    {
+      "path": "app/src/farm-retention.mjs",
+      "sha256": "bfc2f3629e1b077af3762b09a9aa45fd59736aad94725fe20519fd2a45529276",
+      "bytes": 19357
+    },
+    {
+      "path": "app/src/farm-sale-returns.mjs",
+      "bytes": 16820,
+      "sha256": "21605b440afa9db7a8fe617650537babdab64b1ace96a2266e34875808f61a25"
+    },
+    {
+      "path": "app/src/farm-tasks.mjs",
+      "sha256": "04a13f643f9140f0a1f1a2b49c0320ad82d8da15a328e791e9ee490b444ce78c",
+      "bytes": 29341
+    },
+    {
+      "path": "app/src/farm-weather.mjs",
+      "sha256": "32c5021e4b085faf836eff3c2490cd4b8227c25f952800dd2713a18ecf44feb5",
+      "bytes": 7737
+    },
+    {
+      "path": "app/src/farms.mjs",
+      "sha256": "2b347e92d9bef5f218e5de3989cab9fd4c762a0a16060fb227781b2e3b5e6dad",
+      "bytes": 21870
+    },
+    {
+      "path": "app/src/feed-stock-operations.mjs",
+      "sha256": "27084c457b3685c9c772da457340320e75e96b6b2aee81e27d6b4b16493e7a17",
+      "bytes": 24617
+    },
+    {
+      "path": "app/src/feed.mjs",
+      "sha256": "a0bb7973bdd82738724e67964576aab8bcfeb8091b3c0a0748738bb40758d7a9",
+      "bytes": 16295
+    },
+    {
+      "path": "app/src/google-sign-in.mjs",
+      "sha256": "89604f60bbb15a2ea2004f217f6e929b6f661ec0a602209f4e4def838d1349f0",
+      "bytes": 8243
+    },
+    {
+      "path": "app/src/growth-report.mjs",
+      "bytes": 16709,
+      "sha256": "d519053000e4d9d0824183d7abd65fa2a0430b2869b75ffbd4cba1bfcdb31111"
+    },
+    {
+      "path": "app/src/herd-operations.mjs",
+      "bytes": 29692,
+      "sha256": "3ed0013c98869024646188796c4d3d1fd11986cc609b2e7926a9914a92e171dc"
+    },
+    {
+      "path": "app/src/manure-production.mjs",
+      "sha256": "df8a20da81ce759215a36108a78e24b1065c62587897eaeb3cfebcc29ef185b1",
+      "bytes": 12520
+    },
+    {
+      "path": "app/src/migrate.mjs",
+      "sha256": "84e0f9685b970a24b62fd24e49a36c1a1e85811173b382a58c19a4bfc24126b6",
+      "bytes": 435
+    },
+    {
+      "path": "app/src/milk-production.mjs",
+      "sha256": "8621a815003328f855706fa0bb936908a99c4dee221ed394ad564b54fecfdde1",
+      "bytes": 11056
+    },
+    {
+      "path": "app/src/opening-herd-excel.mjs",
+      "sha256": "a533ff4679fa71aa42a4b2221eda105f957236661be2a766964bcba94ff8040d",
+      "bytes": 8347
+    },
+    {
+      "path": "app/src/opening-herd.mjs",
+      "bytes": 13768,
+      "sha256": "86acc16b9b8fc70c1804f7d7de550a1a74afe65cb6383b4a65926f81c1cf6c99"
+    },
+    {
+      "path": "app/src/operational-monitor.mjs",
+      "sha256": "006d9f0b78843c5083094bbbb7be4d3e4e569738ba122c3483dc9eebb2e3d795",
+      "bytes": 8543
+    },
+    {
+      "path": "app/src/pen-intake.mjs",
+      "sha256": "087b4b8ec6e4e4597ce7871b60eae60d261817c3e207ae372d3e68d8d23c9255",
+      "bytes": 4065
+    },
+    {
+      "path": "app/src/pens.mjs",
+      "sha256": "acd00bc6627126005116b567b614ef5b9750acb20ef97a6f05364df31c8cf854",
+      "bytes": 10714
+    },
+    {
+      "path": "app/src/pilot-access.mjs",
+      "sha256": "989d3d46737c0f5db8e3cca7c199e74a86c44c9c309e7e2a11eae8a0cefa705b",
+      "bytes": 1579
+    },
+    {
+      "path": "app/src/pilot-entitlements.mjs",
+      "sha256": "cfbe7f4236434e72cfd0827c71826eadf70add760e13fd5d0f2fc9dcd6a44146",
+      "bytes": 3911
+    },
+    {
+      "path": "app/src/pilot-invite.mjs",
+      "sha256": "b597a62a675d91b4618a5ecc01cea2bf06ae7fac8ffd343e9a488be2247e8169",
+      "bytes": 1817
+    },
+    {
+      "path": "app/src/pilot-registration.mjs",
+      "sha256": "7fdd86ad482836fa8427dde87c188d2b727f43fa5adb0a25329a8ab18e251fd6",
+      "bytes": 6190
+    },
+    {
+      "path": "app/src/platform-admin-provision.mjs",
+      "sha256": "fc1122c59ea4cb0353f82b57b8b6fc2e773f2823e976c3a02e8294d654cddf8f",
+      "bytes": 1036
+    },
+    {
+      "path": "app/src/platform-admin.mjs",
+      "sha256": "95367e88a74faa5470c4e562f6755cc205eed25a19f2f00a9d0ad8b088848e0c",
+      "bytes": 19642
+    },
+    {
+      "path": "app/src/platform-billing-review.mjs",
+      "sha256": "44ac36588f881f2e434b5af9b301d1df6d679b8026e0c91fe7af96d45703022b",
+      "bytes": 6016
+    },
+    {
+      "path": "app/src/platform-commercial-catalog.mjs",
+      "sha256": "5fe1c02e65e7fd08bee594053f72875cb5bbcc7f609dbd47376b352a019d7250",
+      "bytes": 10603
+    },
+    {
+      "path": "app/src/platform-control.mjs",
+      "bytes": 20707,
+      "sha256": "bb2f37cd2dfa0fc240966a4892f1d0caef48bb094ff9d586986df26045262b84"
+    },
+    {
+      "path": "app/src/platform-farm-subscriptions.mjs",
+      "sha256": "487ff1f99b9f308ba05c6c9819db1cd10445ab0b0764763ec4efd36a5ac56a23",
+      "bytes": 17686
+    },
+    {
+      "path": "app/src/platform-health.mjs",
+      "sha256": "4f25651a7d96b73e8524e66aba8ff44f8fb64f0737c535ed52d1ce34bc40c097",
+      "bytes": 15747
+    },
+    {
+      "path": "app/src/platform-log-catalog.mjs",
+      "sha256": "18818f8790a2e78fd5ebd29a7ecbe0a7242f296f84c00eb2ea9e4970b45a9bca",
+      "bytes": 4725
+    },
+    {
+      "path": "app/src/platform-mail-runtime.mjs",
+      "sha256": "8a70bbb8d9cf52df576d4b86161653bbb035b99770ac1e82fa70f57e50a1f18a",
+      "bytes": 13878
+    },
+    {
+      "path": "app/src/platform-mail-settings.mjs",
+      "sha256": "b1ba62821f8b27e2cb9c17f9e7abef21fa88f2dba5bedda4da22aeffd61ea4ec",
+      "bytes": 10672
+    },
+    {
+      "path": "app/src/platform-recovery.mjs",
+      "sha256": "6869f2338e758641c87c7cd006cbf3b0e7652b638f2727edfa24fa4a323b26c3",
+      "bytes": 1133
+    },
+    {
+      "path": "app/src/platform-scope.mjs",
+      "sha256": "51253fe2e8f4e0533d23b628868b7f5a29f72cd128b3a72833b6f2abbeb7b12c",
+      "bytes": 5351
+    },
+    {
+      "path": "app/src/platform-services.mjs",
+      "sha256": "86f30aaaadeaa6a848cb419c02dc62d7217c175f4900388cd50dfba32a02c881",
+      "bytes": 11844
+    },
+    {
+      "path": "app/src/platform-special-offers.mjs",
+      "bytes": 4458,
+      "sha256": "0bd64f8e2d425069421dd31df57e4930a5d753a472d46ddcd8e2cd190f34aef9"
+    },
+    {
+      "path": "app/src/platform-support-access.mjs",
+      "bytes": 14054,
+      "sha256": "ddd96be876b9d77dca7ee37577c339554ff97b2721dd24bdfdb4f970825a86c1"
+    },
+    {
+      "path": "app/src/platform-support.mjs",
+      "sha256": "391fbab77efb88f4ae9528e84aad57d5f08d1956180338b7ffe5b281350797cd",
+      "bytes": 16042
+    },
+    {
+      "path": "app/src/platform-team-access.mjs",
+      "sha256": "6192b13b4c1da580356f89b609bda6251bb329f9ba6ec1c061c7a79a5bfe3cb2",
+      "bytes": 8010
+    },
+    {
+      "path": "app/src/platform-team.mjs",
+      "sha256": "b2af510eaab1a1623fd2800e9827866d6e771e3f785eb8f1f42800cd392efbb6",
+      "bytes": 21751
+    },
+    {
+      "path": "app/src/postgres-sql.mjs",
+      "sha256": "f58f361feb4e7c7beb64c20a936d8cc188832bca67ac4fdc4fc78e607e71fa13",
+      "bytes": 4845
+    },
+    {
+      "path": "app/src/procurement.mjs",
+      "sha256": "dc3fda2a0386ac4253a5cb3f88cfa6a2bdb1e6ae8a4f1221e5f6358fd9914df3",
+      "bytes": 26450
+    },
+    {
+      "path": "app/src/production-conversions.mjs",
+      "bytes": 37124,
+      "sha256": "eab906fc3f487e8afb5e272cf113f62475143ab1628ad84eaa562be645d7c909"
+    },
+    {
+      "path": "app/src/production-sales.mjs",
+      "sha256": "29aaec1e972601bf93827e36bf8a7febbe2cbfda209bac210d65eaa2312b4c0f",
+      "bytes": 22462
+    },
+    {
+      "path": "app/src/production-stock-operations.mjs",
+      "bytes": 19667,
+      "sha256": "66e4f2bd8900d3db658ee14b1c130fe6c164c2f69bd0911f65502395ec39dd9f"
+    },
+    {
+      "path": "app/src/purchase-document.mjs",
+      "sha256": "0cc3f1a4ae54f938f7e195644391042ee82d39a70b73702be48c17b1e54748b5",
+      "bytes": 9621
+    },
+    {
+      "path": "app/src/record-images.mjs",
+      "sha256": "ab40066c6af6e997dbf13bdfb645d695bcfc8140b25aeffcc14fd84902c54da1",
+      "bytes": 2719
+    },
+    {
+      "path": "app/src/recurrence.mjs",
+      "sha256": "e1e6a58e1f83f7f1aacb91499966bc5bc5c77ca679382b0b436f92886913e97b",
+      "bytes": 1917
+    },
+    {
+      "path": "app/src/report-periods.mjs",
+      "sha256": "8bcfefff2b9e1bf404efcbec4eb9a713a8eef579d6740014abe51275bbbf092b",
+      "bytes": 687
+    },
+    {
+      "path": "app/src/reservation-stock.mjs",
+      "sha256": "c64f61f9ddc685115bb2b0cf1a51995d1be3c5b392f51b086238529b14e84ab1",
+      "bytes": 929
+    },
+    {
+      "path": "app/src/retention-clock.mjs",
+      "sha256": "dc3274b906ca4c6fc5be161e8f027ab214c2b5bbeb22f9c47ef144c8a888a326",
+      "bytes": 2209
+    },
+    {
+      "path": "app/src/retention-execution.mjs",
+      "sha256": "039237edcd435ee3a3e486a7739dfb2512858f5396b545a42e9f6ce37445cba7",
+      "bytes": 10815
+    },
+    {
+      "path": "app/src/retention-record-graph.mjs",
+      "sha256": "1e12b003884808fda8330ee89d79a54cec1371100a3b7295b987f13309d194ad",
+      "bytes": 4721
+    },
+    {
+      "path": "app/src/retention-runtime-policy.mjs",
+      "sha256": "f9ec0ccdea18e1c1dcce5e5390faaba98a2cfb3d2540e1e59067c232bad4cbb7",
+      "bytes": 867
+    },
+    {
+      "path": "app/src/retention-scheduler.mjs",
+      "sha256": "c879402250a5ca46309a69ac6f80227c720c13231576a54ceecdfb9ea61bd8ad",
+      "bytes": 4845
+    },
+    {
+      "path": "app/src/retention-sources.mjs",
+      "sha256": "073042fc7dfce8a76e2dd7e12a75ceea5c416c00402b1988a682fa7af337742c",
+      "bytes": 8386
+    },
+    {
+      "path": "app/src/routine-standards.mjs",
+      "sha256": "81c4998246717b4380ab04a67b07cd0c8d110a78fd8a91c016570fd282b043ed",
+      "bytes": 6391
+    },
+    {
+      "path": "app/src/routine-tasks.mjs",
+      "sha256": "05643c09e590219a1e89d4f68d49396a7a068c50a24915b3f0b6a044fdd47182",
+      "bytes": 13285
+    },
+    {
+      "path": "app/src/runtime-database.mjs",
+      "sha256": "c814ac1037cd0bc202e662e068a281040c6da1757b72845f3773dcb00b4ba505",
+      "bytes": 1315
+    },
+    {
+      "path": "app/src/sacrifice-age.mjs",
+      "sha256": "0aee4e5a3b59076ff4e1b54117290c3ab360271d98d8f52647ec141cb9d8f61f",
+      "bytes": 4452
+    },
+    {
+      "path": "app/src/sale-reservations.mjs",
+      "sha256": "63434bca063fc2123e0b9ec9c5815b3b1f1594c78f758f41e9af0d3c48322864",
+      "bytes": 16600
+    },
+    {
+      "path": "app/src/scheduled-farm-tasks.mjs",
+      "sha256": "b03771cff3dfedae060c419538b5a0f0e9539713c38a202e56199f267ca43e03",
+      "bytes": 9476
+    },
+    {
+      "path": "app/src/server.mjs",
+      "bytes": 121320,
+      "sha256": "17b4ba749ccbec05809fb9cd1705dd36686ac2000e176908e42de1cb829ef78c"
+    },
+    {
+      "path": "app/src/stage-standards.mjs",
+      "sha256": "cbf44daecb53c707e581fa412b4fbcbf2083caec1737d47223c04c8a14d59d96",
+      "bytes": 10771
+    },
+    {
+      "path": "app/src/subscription-catalog.mjs",
+      "sha256": "3423269d995679384d8fa279cb78227f800a4eb9c8d028e22767b86d8af9179c",
+      "bytes": 5041
+    },
+    {
+      "path": "app/src/subscription-reactivation.mjs",
+      "sha256": "4bd36c92abdc5775d7dc779af3caca8bdcf234f4e19293cd7d75e110063c3615",
+      "bytes": 6158
+    },
+    {
+      "path": "app/src/subscription-renewal.mjs",
+      "sha256": "4ec311c22f9c2a5b11210b17e5eefc2f07aa6f7e7de842d31318ece0042672e6",
+      "bytes": 5568
+    },
+    {
+      "path": "app/src/subscription-return.mjs",
+      "sha256": "9b3f6aa74f81454a4372a2b9c121fcea0690ef5cc473346801def4eef078f2de",
+      "bytes": 5053
+    },
+    {
+      "path": "app/src/team.mjs",
+      "sha256": "968cd3422a246c65a0c8508a68ee30404faf1b866c9cf542db55b2123ffd12c5",
+      "bytes": 16942
+    },
+    {
+      "path": "app/src/trial-protection.mjs",
+      "sha256": "f115682ccb2c625994178c1bf66b2771d8d669910832e946b8eee20eda17c9f8",
+      "bytes": 2829
+    },
+    {
+      "path": "assets/brand/alhadeera-logo-approved.png",
+      "sha256": "d9c2c694a9b0529a1d0eac3db10f47e75c7f82aa10dbd66093b669128b063802",
+      "bytes": 533458
+    },
+    {
+      "path": "assets/brand/alhadeera-logo-night-neon-muted-v3.png",
+      "sha256": "3831057d3f69775c47c3194a89342ed584752b7facbf48a991dc50ac2876f222",
+      "bytes": 1241324
+    },
+    {
+      "path": "deploy/closed-pilot/Caddyfile.example",
+      "sha256": "d2ea1df8a052eed6ffebdb3842588b090a97817a6b579c5bacb2edbf9a9aa708",
+      "bytes": 499
+    },
+    {
+      "path": "deploy/closed-pilot/README.md",
+      "sha256": "414633625cfc48858394d2d03412e5c0f4deb25e2d07375b031ac8990c55ac4c",
+      "bytes": 19917
+    },
+    {
+      "path": "deploy/closed-pilot/alhadeera-pilot-backup.service",
+      "sha256": "c70f96a2a552baf38c74435202af00587af24bda56494a308503b2f6e903e45b",
+      "bytes": 577
+    },
+    {
+      "path": "deploy/closed-pilot/alhadeera-pilot-backup.timer",
+      "sha256": "a8f4add6b9cca36ad2d315af7fae95064b3d932d9bde6dd1262c2779406914a6",
+      "bytes": 193
+    },
+    {
+      "path": "deploy/closed-pilot/alhadeera-pilot-restore-check.service",
+      "sha256": "9c0eb9a97bb2385c923e3aca48c3c67a565ed49d57517feeb6972ee5657ca039",
+      "bytes": 482
+    },
+    {
+      "path": "deploy/closed-pilot/alhadeera-pilot-restore-check.timer",
+      "sha256": "351d5094add562d8490d1599200762a8fe0979c61a49f17b5713e038398b9f12",
+      "bytes": 215
+    },
+    {
+      "path": "deploy/closed-pilot/alhadeera-pilot-system-backup.path",
+      "sha256": "d01a75d56a52cb303d3167fa70d646984707276218b01341ddb1f755673232de",
+      "bytes": 857
+    },
+    {
+      "path": "deploy/closed-pilot/alhadeera-pilot-system-backup.service",
+      "sha256": "91e4cda58a0a788d679d8965e5af62a10f204b5f7087176e530f2fa207e95bcd",
+      "bytes": 521
+    },
+    {
+      "path": "deploy/closed-pilot/alhadeera-pilot.service",
+      "sha256": "58545714c08edcbe6293777af8f2232bb2a9e8f3255292582c7f71681a7868cf",
+      "bytes": 926
+    },
+    {
+      "path": "docs/المستندات-والمحتوى/P02-سياسة-خصوصية-المنصة.md",
+      "sha256": "d465fcea23785b222d5c2420743fbd13e25ada4ba66c6c07f5702dd9a4a56260",
+      "bytes": 26971
+    },
+    {
+      "path": "docs/المستندات-والمحتوى/P03-شروط-الاستخدام-والاشتراك.md",
+      "sha256": "755d8ecedb1e5ecac0d366b2085a96cef52664d2995f89566a43c30273e28aca",
+      "bytes": 29066
+    },
+    {
+      "path": "docs/المستندات-والمحتوى/W01-نصوص-الموقع-العامة.md",
+      "sha256": "d996f3c5a06f8a8d3c3978adeaef25bdffff7b61f3ec65cd810b294633c4b474",
+      "bytes": 17935
+    },
+    {
+      "path": "docs/المستندات-والمحتوى/نماذج-البريد-ورسائل-التواصل.md",
+      "sha256": "c37e422e954a91ac2227026e14983ccc45150f61b959a31bff1635e27f4351e7",
+      "bytes": 64489
+    },
+    {
+      "path": "preview/landing/app.js",
+      "sha256": "6826fce18eeb0bc8dd00736f7903fa12d4df238d3e42bd1ada15b11d28026150",
+      "bytes": 40509
+    },
+    {
+      "path": "preview/landing/assets/footer-landscape-v1-800.webp",
+      "sha256": "006c5b310cf48f710a8ad0df5ef8decc62a559b367ed274a9b54d6b525b4354c",
+      "bytes": 3802
+    },
+    {
+      "path": "preview/landing/assets/footer-landscape-v1.png",
+      "sha256": "88065c54508fa930c80c430e2d6130b2a285c2d688b2f92818ed32942982711d",
+      "bytes": 1727073
+    },
+    {
+      "path": "preview/landing/assets/footer-landscape-v1.webp",
+      "sha256": "a4d1eed20a5f978cfb1e078f67c155c608dcdac03545bdde6eabec0122d35433",
+      "bytes": 19452
+    },
+    {
+      "path": "preview/landing/assets/herd-walk-sprite-v1.png",
+      "sha256": "0b2f7577a28ad2e6f26a540de077b236df31fae918352aeaf9279628ccd9060e",
+      "bytes": 1811937
+    },
+    {
+      "path": "preview/landing/assets/herd-walk-sprite-v2.png",
+      "sha256": "075bd72ea78fc2c8d84ebb2fc09cc585fae6a395da2c8810d8d373e5b0d612a5",
+      "bytes": 1205011
+    },
+    {
+      "path": "preview/landing/assets/hero-800.webp",
+      "sha256": "b45ac9b9e5145ceca9ce308e6d49803eac559135b1728ffe0e440b05d024a65c",
+      "bytes": 71650
+    },
+    {
+      "path": "preview/landing/assets/hero.png",
+      "sha256": "3f965bb2e6d1bb0b9082522d691c51c84562cfee9dd8bc03317401cd482d8fdd",
+      "bytes": 2619406
+    },
+    {
+      "path": "preview/landing/assets/hero.webp",
+      "sha256": "3205aa841cec02fdeca0d2e1ebd3999837df16b86bba801d9be37c476aa75ca7",
+      "bytes": 248942
+    },
+    {
+      "path": "preview/landing/assets/logo.png",
+      "sha256": "d9c2c694a9b0529a1d0eac3db10f47e75c7f82aa10dbd66093b669128b063802",
+      "bytes": 533458
+    },
+    {
+      "path": "preview/landing/assets/logo.webp",
+      "sha256": "3ed71c582b96cb6804f9a3c8504e2ac822fd19b4db5439fe522a04b4a24c3ed3",
+      "bytes": 298102
+    },
+    {
+      "path": "preview/landing/assets/production-v1.png",
+      "sha256": "44432bb6a85cea44f58e14b71cd42c4afe5a57de3041a905805460c262c60ba2",
+      "bytes": 2431852
+    },
+    {
+      "path": "preview/landing/assets/production-v2.png",
+      "sha256": "4f6a2d9083750c8c60268d5fbe544e0be90a00cf69b12c6806b3107d58116deb",
+      "bytes": 2244886
+    },
+    {
+      "path": "preview/landing/assets/production-v3.png",
+      "sha256": "4d3134c0b15e83301a1c55435e20c50a4f62adb13a1ad1291ee8a74feabe7ed0",
+      "bytes": 2384065
+    },
+    {
+      "path": "preview/landing/assets/production-v4.png",
+      "sha256": "db13f08a65b83b97852dcace7bc001122d658b04c638ed886978cb83933ff1f0",
+      "bytes": 2282012
+    },
+    {
+      "path": "preview/landing/assets/production-v5-800.webp",
+      "sha256": "5933036e29e62c173a4250044d10b8cd81410a94c2499994eca836e8ff164ee9",
+      "bytes": 57218
+    },
+    {
+      "path": "preview/landing/assets/production-v5.png",
+      "sha256": "ae6ce703452af55573f19c690bddd40b4b49d95ce576c7343befae0b5550139d",
+      "bytes": 2212830
+    },
+    {
+      "path": "preview/landing/assets/production-v5.webp",
+      "sha256": "f67c828cb82803a2491266cabf38babf318d71e3be7a26a3af1de08561e89611",
+      "bytes": 172582
+    },
+    {
+      "path": "preview/landing/assets/sales-v1.png",
+      "sha256": "202a1b4f28edf1576f426fcd6db0f6aad6a0eb6c0512662fe7258b18fa3d6dab",
+      "bytes": 2421904
+    },
+    {
+      "path": "preview/landing/assets/sales-v2.png",
+      "sha256": "b96f6fe34709a9cf4dff3b6ba91205a1dad5d278cb36db34fc25732a7eaa8066",
+      "bytes": 2203483
+    },
+    {
+      "path": "preview/landing/assets/sales-v3.png",
+      "sha256": "4ee095d945ace9eaf74d16af8862f57cfc68fb130fda62ba85cfc63cc4e77abe",
+      "bytes": 2148354
+    },
+    {
+      "path": "preview/landing/assets/sales-v4.png",
+      "sha256": "c34ba09a2d3df2c0d9832d9c33b77b37b31014bbcec693484e51ebfdbf3f5d00",
+      "bytes": 2416644
+    },
+    {
+      "path": "preview/landing/assets/sales-v5.png",
+      "sha256": "97610f8c96fb2d429f83fb5849f40d06b5ca050ebc9f11111071df58c0b1e83d",
+      "bytes": 2195829
+    },
+    {
+      "path": "preview/landing/assets/sales-v6-800.webp",
+      "sha256": "bdbe7f3912a0757b01b3444c4ddc5c41bdc9be45c5f132ee850e01da2604103c",
+      "bytes": 49460
+    },
+    {
+      "path": "preview/landing/assets/sales-v6.png",
+      "sha256": "51971c003c047a9987ad8bd574dcaa66b05a0a4ce36f3e6d5a0a79431e6a7af9",
+      "bytes": 2132479
+    },
+    {
+      "path": "preview/landing/assets/sales-v6.webp",
+      "sha256": "6569efb430223db98c96668b3eee1c829fe19e4a8497cd00a20422c833c0c7e8",
+      "bytes": 144946
+    },
+    {
+      "path": "preview/landing/assets/tajawal-bold.ttf",
+      "sha256": "0342ab6b74b6bd1b4b5bf7beda45a9734a2b3147a31e8a3a45b6a3417a52d9d7",
+      "bytes": 59988
+    },
+    {
+      "path": "preview/landing/assets/tajawal-license.txt",
+      "sha256": "9b584984f9db0ee30347391a76eff9c0a6b03dc450c3c6afe3757a2cb3a4db87",
+      "bytes": 4464
+    },
+    {
+      "path": "preview/landing/assets/tajawal-medium.ttf",
+      "sha256": "1ff8bd943a261c9dd7906bdb1993cab87b6d925a7fb5f848cdb51ed301531090",
+      "bytes": 62280
+    },
+    {
+      "path": "preview/landing/assets/tajawal-regular.ttf",
+      "sha256": "6882892da3e03527d5db2bbab3b48bde6ef2e878a43f522d1a4eebda90010a19",
+      "bytes": 60364
+    },
+    {
+      "path": "preview/landing/assets/workflow-tablet-v2.png",
+      "sha256": "2ea58fa6d459aa307b15231f729d62f2d35b415562fe1b2e610b76c5dc4d1d64",
+      "bytes": 2356573
+    },
+    {
+      "path": "preview/landing/assets/workflow-tablet-v3-800.webp",
+      "sha256": "593b9d365eec956a37fbb3e7d7d729dd35b4e6e615818e9d362f1d2c89af539e",
+      "bytes": 60662
+    },
+    {
+      "path": "preview/landing/assets/workflow-tablet-v3.png",
+      "sha256": "d9bb476982d41f836f45de4769647b81942c045f8d47f603a8e83cf01c804070",
+      "bytes": 2241467
+    },
+    {
+      "path": "preview/landing/assets/workflow-tablet-v3.webp",
+      "sha256": "80eed81d71bf508955af8d68934e39ce297651e0cb3c308529551ba233000f16",
+      "bytes": 183514
+    },
+    {
+      "path": "preview/landing/assets/workflow.png",
+      "sha256": "40d452ac8b1d629fb71da0ad29f967039cf275666c6444f48a709e12af72d120",
+      "bytes": 2270758
+    },
+    {
+      "path": "preview/landing/content-view.mjs",
+      "sha256": "69fb40b4eea0c232c2f862ab9a2db0dc879325d7cf3bf6e6047d901feb7975fb",
+      "bytes": 1367
+    },
+    {
+      "path": "preview/landing/index.html",
+      "sha256": "b5c063ce53844f654dbcaf3b2a1bea999a7fe4db17a5a1fda26bfe45fa6e4455",
+      "bytes": 36832
+    },
+    {
+      "path": "preview/landing/pricing.css",
+      "sha256": "e1c4cd0c5697f8f506490bc8f393a77c460bc5a414541a21651d06f02bc1c8bb",
+      "bytes": 7645
+    },
+    {
+      "path": "preview/landing/pricing.mjs",
+      "sha256": "e2f8b8e763a90b6638ba9e89ecb91bdf502783c76fa34e63818a07c002e25597",
+      "bytes": 3290
+    },
+    {
+      "path": "preview/landing/server.mjs",
+      "sha256": "8dc7c2437778cf7a0199bc9aa055f028b6c817d7926f9e08b918a38c2760a325",
+      "bytes": 1969
+    },
+    {
+      "path": "preview/landing/styles.css",
+      "sha256": "459c3ecaf67d17fedeb9e3fa3246fb47fff6fbf8ba436398648dabc9090650ad",
+      "bytes": 39074
+    }
+  ]
+}
